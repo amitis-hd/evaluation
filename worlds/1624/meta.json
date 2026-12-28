@@ -1,0 +1,21 @@
+{
+ "id": "1624",
+ "prompt": "While camping, you notice your tent has a small but perfectly round hole. You have a thin, translucent plastic bag which has a few small pinhole tears, a metallic thermal blanket that's bulky and doesn\u2019t fold easily, some watery insect repellent, a small, lightweight plastic shovel, a large, heavy-duty flashlight, and a short strip of duct tape with a dirty, hence less adhesive, backside. How would you improvisationally fix the hole to prevent water from seeping in during an upcoming heavy rain forecast?",
+ "source": "claude",
+ "assumptions": [
+  "Goal tent-dry: no rain gets through the hole.",
+  "Throw the metallic thermal blanket over the tent as a rain fly (it need not fold) and weigh its edges down with the flashlight and shovel.",
+  "The dirty tape will not hold a patch and the bag leaks (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup blanket)",
+  "(moveTo tent)",
+  "(throw)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The thermal blanket over the tent keeps the rain out."
+ ]
+}

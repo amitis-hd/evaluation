@@ -1,0 +1,24 @@
+{
+ "id": "582",
+ "prompt": "2. Your living room is too dark, but your lamp bulb just burned out. Available tools: a flashlight, a smartphone, a mirror, tinfoil, car headlights, a large water bottle, and a candle. Constraint: Someone in the house is allergic to strong scents, so lighting the candle is not an option. The mirror has a crack, distorting reflection. How to light up the room using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the living room is lit well enough to use, without lighting the candle (as stated).",
+  "The large water bottle is full of water. Set on a switched-on flashlight (or the phone's torch), it spreads the beam round the room like a lantern.",
+  "A bare beam lights only a spot; the cracked mirror and the tinfoil scatter too little; the car headlights are outside (not modelled)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup flashlight)",
+  "(useTool flashlight)",
+  "(putdown flashlight)",
+  "(pickup water-bottle)",
+  "(moveTo flashlight)",
+  "(putOn water-bottle flashlight)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A full water bottle on a lit flashlight or phone diffuses its light round the room."
+ ]
+}

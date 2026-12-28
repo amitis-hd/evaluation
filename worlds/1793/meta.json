@@ -1,0 +1,21 @@
+{
+ "id": "1793",
+ "prompt": "You want to irrigate a small garden on your terrace but the water pressure from your home is low. You have a lightweight, rollable yoga mat, a garden hose, a small round lunch box, rollerblade wheels, a large rectangular plastic bin with cracks along the bottom and a lengthy, wooden broom with stiff bristles. The plastic bin has cracks that are too big to be sealed with the lunch box. How can you manage to water your plants?",
+ "source": "claude",
+ "assumptions": [
+  "Goal plants-watered. The tap is connected to the hose.",
+  "Low pressure cannot drive a sprinkler, but it still trickles: lay the hose along the base of the plants and let it run slowly, moving it from plant to plant (putdown). A soaker trickle suits low pressure.",
+  "The cracked bin does not hold water (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup hose)",
+  "(moveTo garden-bed)",
+  "(putdown hose)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A low-pressure trickle at the roots waters the plants."
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "2040",
+ "prompt": "You're in a remote area - your lighter chooses this time to refuse to spark. You need to start fire for warmth without delay. You have a flathead screwdriver, a small, silver sealed bag of potato chips, a handheld can opener, a transparent, plastic water bottle, a 2-inches diameter magnifying glass, and a newspaper. The magnifying glass, although small, is somewhat compromised since it has a crack running down its middle. Given your resources, how can you ignite a fire under these challenging circumstances?",
+ "source": "claude",
+ "assumptions": [
+  "Goal fire-lit. The sun is out.",
+  "Focus the sun through one half of the cracked magnifier onto a crumpled sheet of newspaper (useTool) until it smoulders, then feed it the chips (they burn well) and more paper.",
+  "The lighter is dead (as stated); the screwdriver and can opener make no useful spark."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup magnifier)",
+  "(useTool magnifier)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Even cracked, the lens focuses enough sun."
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "1181",
+ "prompt": "The handle on your bathroom door is loose, and you don't have any screws. You have a clothespin, a sticky gum, a blunt razor blade, a ball of yarn, a piece of string, and a brittle old toothbrush which easily snaps. How can you fix the handle?",
+ "source": "claude",
+ "assumptions": [
+  "Goal handle-fixed: the handle sits firm on its spindle.",
+  "Take the handle off (pluck), wind string tightly round the spindle (or press sticky gum round it) to take up the play, and push the handle back on.",
+  "Pushed back as it was, it stays loose; the brittle toothbrush snaps and the blunt razor cuts nothing (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup string)",
+  "(moveTo door)",
+  "(pluck handle)",
+  "(pickup handle)",
+  "(wrapAround string spindle)",
+  "(moveTo spindle)",
+  "(insertObjectIntoGap handle spindle)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "String or gum round the spindle makes the handle fit snugly."
+ ]
+}

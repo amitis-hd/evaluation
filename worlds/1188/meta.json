@@ -1,0 +1,22 @@
+{
+ "id": "1188",
+ "prompt": "A key on your laptop's keyboard is loose, and you don't have any tweezers. You have a blunt pencil, a credit card that is too thick to slide under the key, some expired Blu Tack that\u2019s not very sticky, a foam earplug, a fragile toothpick, and a metal ruler. How can you fix the key?",
+ "source": "claude",
+ "assumptions": [
+  "Goal key-fixed: the key clicks back onto its clip.",
+  "Slide the thin edge of the metal ruler under the key to line its clip up (insertObjectIntoGap), then press the key down until it clicks.",
+  "The card is too thick, the toothpick snaps, the Blu Tack is not sticky (as stated); pressed without lining it up, the key stays loose."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup ruler)",
+  "(moveTo key)",
+  "(insertObjectIntoGap ruler key)",
+  "(press key)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The metal ruler's edge lines up the key clip."
+ ]
+}

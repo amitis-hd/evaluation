@@ -1,0 +1,21 @@
+{
+ "id": "1207",
+ "prompt": "Your picnic umbrella is bent, making it unstable, and you don't have any tools. You have a hanger, a plastic straw, a toolbox, a set of chalk, some duct tape, and a ball of string. However, the umbrella is made of a thick material that the wire hanger can't penetrate. How can you fix the umbrella?",
+ "source": "claude",
+ "assumptions": [
+  "Goal umbrella-fixed: the pole is straight and stable.",
+  "Untwist the hanger and straighten it into a rod (modifyForm), lay it along the bent part of the pole and bind it tight with duct tape (or string) as a splint.",
+  "The canopy cannot be pierced (as stated), so the wire goes on the pole; a straw is too weak; the hanger in its hook shape does not brace."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup hanger)",
+  "(modifyForm hanger)",
+  "(connectTwoObjects hanger umbrella-pole)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The straightened hanger splints the pole."
+ ]
+}

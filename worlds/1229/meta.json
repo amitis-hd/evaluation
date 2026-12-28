@@ -1,0 +1,24 @@
+{
+ "id": "1229",
+ "prompt": "There's a crack in your favorite vase. You own an air freshener, a feather duster, a coaster, a small brush, soap, a sponge, and a tube of waterproof silicone adhesive. The crack is too wide for the adhesive to hold it together. How would you modify your repair method for the vase?",
+ "source": "claude",
+ "assumptions": [
+  "Goal vase-sealed: the crack is filled and watertight.",
+  "Tear a thin strip off the sponge (modifyForm), pack it into the crack as a backing, then spread the silicone over it (dab): the silicone now has something to bridge onto.",
+  "Silicone alone does not hold across the wide crack (as stated); a whole sponge does not fit."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup sponge)",
+  "(modifyForm sponge)",
+  "(pickup adhesive)",
+  "(moveTo crack)",
+  "(insertObjectIntoGap sponge crack)",
+  "(dab adhesive crack)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A sponge strip packed into the crack lets the silicone seal it."
+ ]
+}

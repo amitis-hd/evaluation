@@ -1,0 +1,67 @@
+{
+  "id": "314",
+  "prompt": "The office door keeps slamming shut on its own, and you don't have a door stopper. You have a roll of adhesive tape, a book, and a stapler. But, the book is a priceless antique and cannot be used as a door stopper. Also, the stapler is a mini size and the adhesive tape is not strong enough to hold the door. How can you keep the door from slamming?",
+  "source": "claude",
+  "assumptions": [
+    "Goal door-held-open: the door stays open, and the antique book is not damaged.",
+    "The open door has a gap under it and a gap on the hinge side.",
+    "A small rigid object in the hinge-side gap stops the door closing; under the door the smooth stapler slides out.",
+    "Tape balled up (modifyForm) is compressible and grippy, so it works as a wedge in either gap; flat tape does not."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup stapler)",
+    "(moveTo door-hinge-gap)",
+    "(insertObjectIntoGap stapler door-hinge-gap)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The stapler slides out from under the door; it only holds in the hinge-side gap.",
+    "Tape only works as a wedge once balled up.",
+    "Using the book as a stopper or wedge damages it."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 33,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup book)",
+        "(connecttwoobjects book stapler)",
+        "(moveto door-hinge-gap)",
+        "(insertobjectintogap stapler door-hinge-gap)"
+      ],
+      "hidden_init_facts": [
+        "(damaged-by book door)",
+        "(damaged-by book door-bottom-gap)",
+        "(has-property book graspable)",
+        "(has-property book heavy)",
+        "(has-property door-bottom-gap has-gap)",
+        "(has-property door-hinge-gap has-gap)",
+        "(has-property stapler graspable)",
+        "(has-property stapler metal)",
+        "(has-property stapler rigid)",
+        "(has-property tape flexible)",
+        "(has-property tape graspable)",
+        "(holds-door-open book door-bottom-gap door-held-open)",
+        "(holds-door-open stapler door-hinge-gap door-held-open)",
+        "(holds-when-wadded tape door-bottom-gap door-held-open)",
+        "(holds-when-wadded tape door-hinge-gap door-held-open)",
+        "(props-door book door door-held-open)"
+      ],
+      "oracle_only_predicates": [
+        "damaged-by",
+        "holds-door-open",
+        "holds-when-wadded",
+        "props-door"
+      ]
+    }
+  }
+}

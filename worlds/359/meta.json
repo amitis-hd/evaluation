@@ -1,0 +1,73 @@
+{
+  "id": "359",
+  "prompt": "Your cat has managed to get itself onto the top shelf of a high bookcase, and you need to get it safely down. Tools available include a laser pointer with a dead battery, a pillow, a step stool, a soft blanket, a long stick, and a backpack. The laser pointer doesn't work and your cat doesn't respond to it. How will you help the cat down using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: you hold the cat, back on the floor, unhurt (broken = hurt).",
+    "Standing on the step stool next to the bookcase brings the top shelf within reach.",
+    "A cat knocked or pulled off the shelf with the stick is hurt unless something soft lies below."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup stool)",
+    "(moveTo bookcase)",
+    "(putdown stool)",
+    "(moveTo stool)",
+    "(climbOnObject stool)",
+    "(pickup cat)",
+    "(climbDown stool)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The step stool holds your weight.",
+    "The cat is hurt if knocked onto a bare floor."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(extendarm right-arm)",
+        "(pickup stick)",
+        "(moveto bookcase)",
+        "(moveto cat)",
+        "(hook stick cat)",
+        "(moveto laser-pointer)",
+        "(pickup laser-pointer)",
+        "(throw )",
+        "(moveto bookcase)",
+        "(moveto stool)",
+        "(retractarm right-arm)",
+        "(climbonobject stool)",
+        "(pickup cat)",
+        "(climbdown stool)"
+      ],
+      "hidden_init_facts": [
+        "(has-property backpack container)",
+        "(has-property backpack graspable)",
+        "(has-property blanket graspable)",
+        "(has-property cat graspable)",
+        "(has-property laser-pointer graspable)",
+        "(has-property pillow graspable)",
+        "(has-property pillow soft)",
+        "(has-property stick graspable)",
+        "(has-property stick rigid)",
+        "(has-property stool graspable)",
+        "(has-property stool stable)",
+        "(has-property stool supports-weight)",
+        "(hurt-if-dropped cat)"
+      ],
+      "oracle_only_predicates": [
+        "hurt-if-dropped"
+      ]
+    }
+  }
+}

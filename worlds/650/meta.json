@@ -1,0 +1,87 @@
+{
+  "id": "650",
+  "prompt": "There is a pesky spider hanging high from the ceiling and you want to remove it without killing it. Tools at disposal: a plastic container, a broomstick, a roll of sticky tape, an unused pizza box, a desperation jar, a mop, a straw hat, and a small step ladder. The ceiling where the spider is hanging is arched and too high for the broomstick to reach. How could you solve this problem without killing the spider?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: the spider is caught, alive.",
+    "The broomstick does not reach from the floor (as stated), but it does from the step ladder set under the spider. With the plastic container (or the jar) taped to its end, it traps the spider unhurt.",
+    "Hitting the spider with the bare broomstick or the mop kills it."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup plastic-container)",
+    "(pickup broomstick)",
+    "(connectTwoObjects broomstick plastic-container)",
+    "(putdown plastic-container)",
+    "(pickup step-ladder)",
+    "(moveTo spider)",
+    "(putdown step-ladder)",
+    "(moveTo step-ladder)",
+    "(climbOnObject step-ladder)",
+    "(extendArm right-arm)",
+    "(sweep right-arm)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "From the step ladder the broomstick reaches; a container taped to it traps the spider."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(extendarm right-arm)",
+        "(pickup broomstick)",
+        "(connecttwoobjects broomstick jar)",
+        "(moveto spider)",
+        "(moveto step-ladder)",
+        "(climbonobject step-ladder)",
+        "(pickup step-ladder)",
+        "(climbdown step-ladder)",
+        "(moveto spider)",
+        "(putdown step-ladder)",
+        "(moveto step-ladder)",
+        "(climbonobject step-ladder)",
+        "(sweep right-arm)"
+      ],
+      "hidden_init_facts": [
+        "(catches jar spider spider-caught)",
+        "(catches plastic-container spider spider-caught)",
+        "(crushes broomstick spider)",
+        "(crushes mop spider)",
+        "(has-property broomstick graspable)",
+        "(has-property broomstick long)",
+        "(has-property broomstick rigid)",
+        "(has-property jar container)",
+        "(has-property jar fragile)",
+        "(has-property jar graspable)",
+        "(has-property mop graspable)",
+        "(has-property mop long)",
+        "(has-property pizza-box container)",
+        "(has-property pizza-box graspable)",
+        "(has-property plastic-container container)",
+        "(has-property plastic-container graspable)",
+        "(has-property step-ladder graspable)",
+        "(has-property step-ladder stable)",
+        "(has-property step-ladder supports-weight)",
+        "(has-property straw-hat graspable)",
+        "(has-property straw-hat soft)",
+        "(has-property tape graspable)",
+        "(reaches-up broomstick)"
+      ],
+      "oracle_only_predicates": [
+        "catches",
+        "crushes",
+        "reaches-up"
+      ]
+    }
+  }
+}

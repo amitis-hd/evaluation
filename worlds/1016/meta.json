@@ -1,0 +1,74 @@
+{
+  "id": "1016",
+  "prompt": "The above-ground pool in your backyard is filled with leaves, and you don't own a pool skimmer. Tools available include a large mop, a long rope, a piece of mesh fabric, a plastic bucket, scissors, pool floaties, some duct tape, a couple of pool noodles, and zip ties. However, the mop handle is too short to reach the entire pool. How can you remove the leaves from the pool with these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: the leaves are out of the pool.",
+    "Tie the mesh fabric to the long rope (zip ties or tape as fasteners), toss it across the pool and haul it back through the water: it trawls the leaves out.",
+    "The mop is too short (as stated); the bucket and noodles catch nothing."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup rope)",
+    "(pickup mesh)",
+    "(connectTwoObjects rope mesh)",
+    "(putdown mesh)",
+    "(moveTo pool)",
+    "(insertObjectIntoGap mesh pool)",
+    "(extendArm right-arm)",
+    "(sweep right-arm)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Mesh on the rope trawls the leaves out; the mop does not reach."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup rope)",
+        "(connecttwoobjects rope mesh)",
+        "(moveto pool)",
+        "(extendarm left-arm)",
+        "(insertobjectintogap mesh pool)",
+        "(sweep left-arm)"
+      ],
+      "hidden_init_facts": [
+        "(catches mesh)",
+        "(has-property bucket container)",
+        "(has-property bucket graspable)",
+        "(has-property duct-tape graspable)",
+        "(has-property duct-tape sticky)",
+        "(has-property floaties graspable)",
+        "(has-property mesh flexible)",
+        "(has-property mesh graspable)",
+        "(has-property mesh porous)",
+        "(has-property mop graspable)",
+        "(has-property noodles flexible)",
+        "(has-property noodles graspable)",
+        "(has-property pool has-gap)",
+        "(has-property rope flexible)",
+        "(has-property rope graspable)",
+        "(has-property rope long)",
+        "(has-property scissors graspable)",
+        "(has-property zip-ties flexible)",
+        "(has-property zip-ties graspable)",
+        "(has-property zip-ties long)",
+        "(tow-line rope)"
+      ],
+      "oracle_only_predicates": [
+        "catches",
+        "tow-line"
+      ]
+    }
+  }
+}

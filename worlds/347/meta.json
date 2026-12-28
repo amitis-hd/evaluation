@@ -1,0 +1,70 @@
+{
+  "id": "347",
+  "prompt": "A vital screw from your keyboard has fallen off and rolled under your heavy desk which can't be moved. The items you have are a stapler, a pen, a magnifying glass, a pile of paperclips, a charger, a straw from yesterday's lunch break, a cup, a mouse pad, your office handbook. But the straw is a flexible, bendy straw and not long enough to reach under the desk. How can you retrieve the screw?",
+  "source": "claude",
+  "assumptions": [
+    "The screw lies too far under the desk for an arm, the pen or the straw.",
+    "Paperclips unbent and linked (modifyForm) make a wire long and stiff enough to sweep it out."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup paperclips)",
+    "(modifyForm paperclips)",
+    "(moveTo desk-gap)",
+    "(insertObjectIntoGap paperclips desk-gap)",
+    "(extendArm right-arm)",
+    "(sweep right-arm)",
+    "(pickup screw)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Only the unbent, linked paperclips reach the screw."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(extendarm left-arm)",
+        "(pickup paperclips)",
+        "(moveto desk-gap)",
+        "(modifyform paperclips)",
+        "(insertobjectintogap paperclips desk-gap)",
+        "(sweep left-arm)",
+        "(pickup screw)"
+      ],
+      "hidden_init_facts": [
+        "(has-property charger graspable)",
+        "(has-property cup container)",
+        "(has-property cup graspable)",
+        "(has-property desk-gap has-gap)",
+        "(has-property handbook graspable)",
+        "(has-property magnifying-glass graspable)",
+        "(has-property mouse-pad graspable)",
+        "(has-property paperclips graspable)",
+        "(has-property paperclips metal)",
+        "(has-property paperclips small)",
+        "(has-property pen graspable)",
+        "(has-property pen rigid)",
+        "(has-property screw graspable)",
+        "(has-property screw metal)",
+        "(has-property screw small)",
+        "(has-property stapler graspable)",
+        "(has-property straw graspable)",
+        "(long-enough-when-modified paperclips desk-gap)"
+      ],
+      "oracle_only_predicates": [
+        "long-enough",
+        "long-enough-when-modified"
+      ]
+    }
+  }
+}

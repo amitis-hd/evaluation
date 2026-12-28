@@ -1,0 +1,20 @@
+{
+ "id": "1598",
+ "prompt": "You're required to submit a mural painting for your art class, but your palette of paints is completely depleted. You do have resources like a blender, a bottle of pitch-black ink, a pair of corroded scissors, an old, brittle newspaper, a bag of non-rising flour, and a vintage set of food coloring in faint hues. Unfortunately, the food coloring fails to exhibit vibrant colors and the blender is of a miniature size, barely fitting a cup of liquid. Now, how can you ingeniously create paint suitable for your art project using these challenging items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal paint-made: an opaque, strongly coloured paint. Water is to hand.",
+  "Mix the flour with water into a smooth paste and stir in the black ink (pour) for a strong paint; mix small batches in the mini blender. The faint food colouring tints extra pale shades.",
+  "Food colouring alone gives only faint colour (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup ink)",
+  "(pour ink flour)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Flour paste with ink is the paint."
+ ]
+}

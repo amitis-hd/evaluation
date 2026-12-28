@@ -1,0 +1,25 @@
+{
+ "id": "1260",
+ "prompt": "You have a shredded pillow, a hanger, a safety pin, old T-shirts, a paintbrush, a needle, no thread, a measuring spoon, shoelaces, and a pillowcase. But the shoelaces are too thick to fit through the eye of the needle. How can you mend the pillow?",
+ "source": "claude",
+ "assumptions": [
+  "Goal pillow-mended: the rips are sewn shut.",
+  "Pull a long thread out of an old T-shirt's seam (pluck), pass it through the needle's eye (wrapAround), and sew up the pillow (useTool).",
+  "The shoelaces do not go through the eye (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(moveTo t-shirts)",
+  "(pluck thread)",
+  "(pickup thread)",
+  "(moveTo room)",
+  "(pickup needle)",
+  "(wrapAround thread needle)",
+  "(useTool needle)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Thread pulled from a T-shirt goes through the needle."
+ ]
+}

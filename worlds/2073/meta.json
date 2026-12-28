@@ -1,0 +1,23 @@
+{
+ "id": "2073",
+ "prompt": "You are in a bustling park and need to erect a sign post for a forthcoming event, without any usual tools like nails or a hammer. The items you got are a pair of square-framed glasses, a thin stick about half a meter long, a large colorful picnic blanket, a woolen hat, an expansive paper map of the park, and a roll of highly adhesive duct tape. The stick is flimsy and not long enough to be affixed onto the tree. How can you creatively use the items you have to make the signpost stand upright?",
+ "source": "claude",
+ "assumptions": [
+  "Goal sign-up: the sign stands upright and visible. The tree is the post.",
+  "Write the notice on the back of the large map, hold it against the tree trunk (putOn) and run the strong duct tape right round the trunk over its edges (wrapAround).",
+  "The stick is too flimsy and short (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup map)",
+  "(pickup duct-tape)",
+  "(moveTo tree)",
+  "(putOn map tree)",
+  "(wrapAround duct-tape tree)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The map taped round the tree trunk is the signpost."
+ ]
+}

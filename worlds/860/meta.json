@@ -1,0 +1,22 @@
+{
+ "id": "860",
+ "prompt": "You need to move a heavy toolbox in your garage, but the handle is broken. The only things you have are a woolen blanket, a roll of duct tape, two baseball bats, an old dog leash, some bungee cords, an umbrella, and a pack of wet wipes. However, the toolbox is too heavy to be supported by the baseball bats or the duct tape. How do you move it without lifting the heavy box?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the toolbox is moved across the garage to the workbench.",
+  "Tip it onto the wool blanket (wrapAround) and drag the blanket along the floor; or loop the bungee cords round it and pull it along.",
+  "The bats and the duct tape cannot take its weight (as stated); the leash is too thin to grip it; the box must not be lifted."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup blanket)",
+  "(moveTo toolbox)",
+  "(wrapAround blanket toolbox)",
+  "(moveTo workbench)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The blanket or the bungee cords drag the toolbox."
+ ]
+}

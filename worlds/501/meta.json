@@ -1,0 +1,23 @@
+{
+ "id": "501",
+ "prompt": "Your kitchen sink is leaking and you don't have a wrench. Tools available: a plastic putty knife, duct tape, a bottle of dish soap, rubber bands, a large zip-tie, and a pair of rubber gloves. The hole in the sink pipe is too large for just duct tape or a zip-tie to adequately cover. How can you stop the leakage using these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal leak-stopped: the leak is stopped for now.",
+  "A rubber glove wrapped over the hole as a patch, then bound tight with duct tape, the zip-tie or the rubber bands, stops it.",
+  "Duct tape or the zip-tie alone cannot cover so large a hole (as stated); the soap and the putty knife do not seal."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup gloves)",
+  "(pickup duct-tape)",
+  "(moveTo pipe)",
+  "(wrapAround gloves pipe)",
+  "(wrapAround duct-tape pipe)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A rubber glove makes a patch over the hole; tape, the zip-tie or rubber bands hold it."
+ ]
+}

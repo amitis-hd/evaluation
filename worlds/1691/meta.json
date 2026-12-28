@@ -1,0 +1,25 @@
+{
+ "id": "1691",
+ "prompt": "Your recipe calls for finely chopped garlic, but you don't have a garlic press. You do have a shallow ceramic bowl, a flat-faced mixing spoon, a fork with bent tines, a rusty pair of scissors, a silicone spatula, a wooden rolling pin, a large, rough-surfaced rock, and an antique wooden cutting board. However, the rock is too heavy and would dent the cutting board if put with force. The bent fork and rusty scissors are not fit for food preparation. How can you finely chop your garlic?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the garlic is minced fine, without denting the board or contaminating the garlic (broken).",
+  "Lay the cloves on the board and crush and roll them fine with the rolling pin (dab); or grind them against the ceramic bowl with the flat spoon.",
+  "The rock dents the board; the bent fork and rusty scissors are not food-safe (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup garlic)",
+  "(moveTo cutting-board)",
+  "(putOn garlic cutting-board)",
+  "(moveTo kitchen)",
+  "(pickup rolling-pin)",
+  "(moveTo cutting-board)",
+  "(dab rolling-pin garlic)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The rolling pin on the board, or the spoon in the bowl, crushes it fine."
+ ]
+}

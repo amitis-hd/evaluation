@@ -1,0 +1,70 @@
+{
+  "id": "567",
+  "prompt": "You have to feed your pet fish but its food has dropped behind a heavy cabinet. Available items: Rubber gloves, skewers, masking tape, a magazine, a hand fan, a wall mirror and a bag of marshmallows. The gap between the cabinet and the wall is too narrow for the skewers to pass through. How do you retrieve the fish food using these items?",
+  "source": "claude",
+  "assumptions": [
+    "The fish food fell behind the cabinet, beyond arm's reach; the cabinet is too heavy to move.",
+    "Only a flat magazine fits the narrow gap. Slid along it alone, it just pushes the food around; with masking tape stuck on its end, sticky side out, it picks the food up and draws it out.",
+    "The skewers do not fit (as stated); the rest are too thick or too short."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup magazine)",
+    "(pickup masking-tape)",
+    "(connectTwoObjects magazine masking-tape)",
+    "(putdown masking-tape)",
+    "(moveTo cabinet-gap)",
+    "(insertObjectIntoGap magazine cabinet-gap)",
+    "(extendArm right-arm)",
+    "(sweep right-arm)",
+    "(pickup fish-food)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Only the magazine fits the gap; it needs masking tape on its end to bring the food out."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(extendarm left-arm)",
+        "(pickup magazine)",
+        "(connecttwoobjects magazine masking-tape)",
+        "(moveto cabinet-gap)",
+        "(insertobjectintogap magazine cabinet-gap)",
+        "(sweep left-arm)",
+        "(pickup fish-food)"
+      ],
+      "hidden_init_facts": [
+        "(fits-gap magazine cabinet-gap)",
+        "(has-property fan graspable)",
+        "(has-property fish-food graspable)",
+        "(has-property gloves flexible)",
+        "(has-property gloves graspable)",
+        "(has-property magazine flexible)",
+        "(has-property magazine graspable)",
+        "(has-property magazine thin)",
+        "(has-property marshmallows graspable)",
+        "(has-property marshmallows soft)",
+        "(has-property masking-tape graspable)",
+        "(has-property masking-tape sticky)",
+        "(has-property mirror fragile)",
+        "(has-property skewers graspable)",
+        "(has-property skewers long)",
+        "(has-property skewers thin)"
+      ],
+      "oracle_only_predicates": [
+        "fits-gap"
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "737",
+ "prompt": "Your pool's ladder broke and you need to get out. You have pool noodles, a pool cover, a large beach towel, a life vest, and a cooler. The pool noodles are too soft and flexible to hold any weight and the pool cover is torn. How can you get out of the pool?",
+ "source": "claude",
+ "assumptions": [
+  "Goal got-out: you climb out over the pool wall, which is too high to pull yourself over.",
+  "The cooler floats and tips if stood on. Filled with pool water (dab it in the water), it sinks and sits steady on the floor; set against the wall, it is a step up and out.",
+  "The noodles and the torn cover hold no weight (as stated); the towel and the life vest give no step."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup cooler)",
+  "(dab cooler pool-water)",
+  "(moveTo pool-wall)",
+  "(putdown cooler)",
+  "(moveTo cooler)",
+  "(climbOnObject cooler)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Filled with water, the cooler sinks and becomes a steady step."
+ ]
+}

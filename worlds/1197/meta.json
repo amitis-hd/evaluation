@@ -1,0 +1,67 @@
+{
+  "id": "1197",
+  "prompt": "Your roof has a small leak, but your ladder isn't tall enough. You have a paint roller, a piece of tarp, a roll of cling film, a bucket, a rope, a measuring tape, a long pole, and duct tape. The roof, however, is extremely slippery and steep. How will you cover the leak?",
+  "source": "claude",
+  "assumptions": [
+    "Goal leak-covered. The ladder already leans at the eaves.",
+    "Tape the tarp to the end of the long pole, climb the ladder to the eaves and push the tarp up the roof over the leak with the pole (dab).",
+    "The roof is too steep to climb (as stated); cling film is too thin to keep the rain out; from the ground the pole does not reach."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup pole)",
+    "(connectTwoObjects pole tarp)",
+    "(moveTo ladder)",
+    "(climbOnObject ladder)",
+    "(dab pole roof)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The tarp on the pole, pushed up from the ladder, covers the leak."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup pole)",
+        "(connecttwoobjects pole tarp)",
+        "(moveto eaves)",
+        "(moveto ladder)",
+        "(climbonobject ladder)",
+        "(dab pole roof)"
+      ],
+      "hidden_init_facts": [
+        "(covers tarp roof leak-covered)",
+        "(has-property bucket container)",
+        "(has-property bucket graspable)",
+        "(has-property cling-film flexible)",
+        "(has-property cling-film graspable)",
+        "(has-property cling-film thin)",
+        "(has-property duct-tape graspable)",
+        "(has-property duct-tape sticky)",
+        "(has-property ladder supports-weight)",
+        "(has-property measuring-tape graspable)",
+        "(has-property paint-roller graspable)",
+        "(has-property pole graspable)",
+        "(has-property rope flexible)",
+        "(has-property rope graspable)",
+        "(has-property tarp flexible)",
+        "(has-property tarp graspable)",
+        "(has-property tarp large)",
+        "(has-property tarp waterproof)"
+      ],
+      "oracle_only_predicates": [
+        "covers"
+      ]
+    }
+  }
+}

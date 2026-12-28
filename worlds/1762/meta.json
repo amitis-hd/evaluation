@@ -1,0 +1,21 @@
+{
+ "id": "1762",
+ "prompt": "1762   Your task is to label an assortment of corrugated storage boxes in your garage. However, you don't have a marker or labels. Your resources are an empty, cracked water bottle, dull scissors, an old magazine with faded ink, a half-used candle, a nearly-dried-up ballpoint pen, and strips of wrinkled, brightly colored duct tape. The duct tape doesn't adhere well due to the conditions in the garage and the pen's ink is too light to be seen against the colors of the tape. How would you effectively label these storage boxes under these conditions?",
+ "source": "claude",
+ "assumptions": [
+  "Goal boxes-labeled: readable labels on the boxes.",
+  "Write straight on the plain cardboard with the pen, pressing hard (dab): the faint ink plus the dent it presses into the cardboard reads well; skip the tape.",
+  "On the bright tape the light ink is invisible, and the tape does not stick (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup pen)",
+  "(moveTo boxes)",
+  "(dab pen boxes)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Writing directly on the cardboard works; the tape is the problem."
+ ]
+}

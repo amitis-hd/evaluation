@@ -1,0 +1,20 @@
+{
+ "id": "768",
+ "prompt": "You're out for sushi but left your chopsticks in the car. Tools available: a few straws, a pair of sunglasses, a make-up pencil from your purse which is very short, your phone, a hair tie which is stretched out and loose. Despite these problems, how do you use these items to eat your sushi?",
+ "source": "claude",
+ "assumptions": [
+  "Goal sushi-eaten.",
+  "Two straws held like chopsticks pick up the sushi; and nigiri is traditionally fine to eat by hand.",
+  "The make-up pencil is too short (as stated), and the sunglasses and the phone do not work as utensils."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup straws)",
+  "(useTool straws)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Straws work as chopsticks; sushi can be eaten by hand."
+ ]
+}

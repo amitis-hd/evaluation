@@ -1,0 +1,21 @@
+{
+ "id": "1237",
+ "prompt": "The lock on your suitcase is broken and you have important items inside. You have a piece of string, a hair tie, a rubber eraser, a belt, a nail file, a shoe lace, and a paperclip. The suitcase is a large industrial-size one and the belt won't wrap completely around it. How would you secure the suitcase?",
+ "source": "claude",
+ "assumptions": [
+  "Goal case-secured: the suitcase cannot be opened casually.",
+  "Thread the shoelace (or string) through both zipper pulls and knot it tight, so the zip cannot be drawn open.",
+  "The belt is too short to go round the case (as stated); the hair tie slips off."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup shoelace)",
+  "(moveTo suitcase)",
+  "(wrapAround shoelace zipper-pulls)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Tying the zipper pulls together secures it."
+ ]
+}

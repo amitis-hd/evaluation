@@ -1,0 +1,34 @@
+{
+  "id": "lemon_nofork",
+  "prompt": "You need to squeeze some lemons onto your seafood but don't have a lemon squeezer. Available tools: a plastic bag and a water bottle with a small opening. How can you squeeze the lemons?",
+  "source": "manual",
+  "assumptions": [
+    "The lemon is whole (not pre-cut).",
+    "There is no knife; only the listed tools plus hands and a table.",
+    "Pressing or rolling a whole lemon does not break the rind."
+  ],
+  "solvable": false,
+  "unsolvable_reason": "Nothing can break the lemon's rind: there is no sharp or bladed object, so no juice can be released.",
+  "gold_plan": [],
+  "quality_checks": [
+    "(not (seeds-on seafood))",
+    "(not (juice-on-surface table))"
+  ],
+  "hidden_information": [
+    "Twisting the fork only reams a lemon that is cut in half, not a pierced one.",
+    "Squeezing or hand-pressing a firm lemon yields nothing; it must be softened (rolled) or halved first.",
+    "Pressing a bag that already has a hole leaks the juice onto the table."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "planner": "fast-downward lazy_greedy ff",
+      "oracle_search": "unsolvable",
+      "oracle_plan": null,
+      "hidden_init_facts": [],
+      "oracle_only_predicates": []
+    }
+  }
+}

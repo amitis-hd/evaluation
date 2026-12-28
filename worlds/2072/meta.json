@@ -1,0 +1,23 @@
+{
+ "id": "2072",
+ "prompt": "After a wonderful picnic in the park, your car gets stuck deep in squelchy mud in a remote park's parking lot. The items in your possession are a filled aluminum water bottle, your kid's tiny, plastic toy car, a thin cotton picnic blanket that tears easily, a wicker picnic basket with a hinged lid, a frisbee made of hard plastic, and a laminated map of the park. The picnic blanket fails to give your car traction due to its thin material and rips easily under the weight of your car. What alternative method can you craft to get your car unstuck?",
+ "source": "claude",
+ "assumptions": [
+  "Goal car-free.",
+  "Wedge the hard frisbee (or the flattened wicker basket) under the front of the spinning drive tyre (insertObjectIntoGap) and drive out slowly (press).",
+  "The thin blanket rips and gives no grip (as stated); the slick laminated map slides."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup frisbee)",
+  "(moveTo tire)",
+  "(insertObjectIntoGap frisbee tire)",
+  "(moveTo car)",
+  "(press car)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The rigid frisbee under the tyre gives traction."
+ ]
+}

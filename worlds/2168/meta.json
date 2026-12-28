@@ -1,0 +1,25 @@
+{
+ "id": "2168",
+ "prompt": "In a tropical downpour, you need to fabricate a quick makeshift shelter using the thick, sturdy branches of neighbouring trees. Unfortunately, the hanging vines are dried out and brittle, proving them unsuitable for tying the branches together. You don't have a knife or an axe. However, you have an empty plastic water bottle with a screw cap, a wide-brimmed hat made of straw, a small handy umbrella with a metal frame, a heavy-duty hand saw made from hardened steel, and some malleable but brittle vine. How do you do it?",
+ "source": "claude",
+ "assumptions": [
+  "Goal shelter-made: a roof that sheds the rain.",
+  "Saw thick branches off the trees and notch them with the hardened saw (useTool), then lean them close together against a sturdy trunk so the notches interlock (putOn) and roof them with leafy boughs; no ties needed.",
+  "The brittle vines cannot tie anything (as stated); the small umbrella and straw hat cover no one."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup saw)",
+  "(moveTo branches)",
+  "(useTool saw)",
+  "(putdown saw)",
+  "(pickup branches)",
+  "(moveTo tree)",
+  "(putOn branches tree)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Sawn, notched branches leaned on a trunk."
+ ]
+}

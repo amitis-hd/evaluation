@@ -1,0 +1,20 @@
+{
+ "id": "880",
+ "prompt": "You want to erect a privacy screen for changing on the beach, but you don't have any posts. You have a tent, a roll of duct tape, a pack of straws, a sandwich, a radio, a cooler, two beach towels, and an old kite. However, the pack of straws is half empty; you don't have enough straws to make supporting posts. How do you set up the screen using these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal screen-up: somewhere private to change.",
+  "Pitch the tent (useTool) and change inside it; it is a ready-made screen that needs no extra posts.",
+  "The straws are too few to make posts (as stated); towels and the kite have nothing to hang on."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup tent)",
+  "(useTool tent)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The pitched tent serves as the changing screen."
+ ]
+}

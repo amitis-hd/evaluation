@@ -1,0 +1,63 @@
+{
+  "id": "1836",
+  "prompt": "You are trying to create realistic animal footprints in the snow for a game, but your own footprints are creating a mess on the path. You have a tub of paint which is thick and drying up, a toy of the animal which is too small and lacks detail, a cardboard box which is slightly wet, a metal ladder which is too short, a pair of ski poles, and several crumpled pages of newspaper. How can you create the convincing footprints without spoiling the path?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: convincing prints on the path, with no human footprints on it (broken = trampled).",
+    "Tear paw shapes out of the soft wet cardboard (modifyForm), push them onto the ski poles' tips (poke) and, standing at the path's edge, stamp a trail of prints along it with the long poles (dab).",
+    "Walking on the path spoils it; the small toy gives no detail (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup cardboard)",
+    "(modifyForm cardboard)",
+    "(pickup ski-poles)",
+    "(poke ski-poles cardboard)",
+    "(dab ski-poles path)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Cardboard paw stamps on the ski poles, used from the path's edge."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 33,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup cardboard)",
+        "(pickup ski-poles)",
+        "(modifyform cardboard)",
+        "(poke ski-poles cardboard)",
+        "(dab ski-poles path)"
+      ],
+      "hidden_init_facts": [
+        "(fresh-snow path)",
+        "(has-property cardboard flexible)",
+        "(has-property cardboard graspable)",
+        "(has-property ladder graspable)",
+        "(has-property newspaper graspable)",
+        "(has-property paint graspable)",
+        "(has-property ski-poles graspable)",
+        "(has-property ski-poles long)",
+        "(has-property ski-poles sharp)",
+        "(has-property toy graspable)",
+        "(print-goal path prints-made)",
+        "(stamp cardboard)"
+      ],
+      "oracle_only_predicates": [
+        "fresh-snow",
+        "mounted",
+        "print-goal",
+        "stamp"
+      ]
+    }
+  }
+}

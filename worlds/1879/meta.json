@@ -1,0 +1,25 @@
+{
+ "id": "1879",
+ "prompt": "You\u2019ve lost the cap of your exclusive fountain pen in between your very tightly placed oak bookshelf and concrete wall. You have a small magnet, a soft bristle paintbrush, a drinking straw, a piece of cotton string, a long wooden skewer, and a small piece of chewing gum. However, the chewing gum is hard and old, and not sticky enough to adhere to the pen cap. Also, the cap is made of high-grade resin which is non-magnetic and it has rolled slightly out of direct reach. How do you get the cap out?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the pen cap is back in hand.",
+  "Slide the long skewer down the gap, push its point into the open end of the hollow cap so it wedges, and lift it out (extend, hook, retract).",
+  "The cap is not magnetic and the gum is not sticky (as stated); the brush and straw cannot grip it."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup skewer)",
+  "(moveTo shelf-gap)",
+  "(extendArm right-arm)",
+  "(insertObjectIntoGap skewer shelf-gap)",
+  "(hook skewer cap)",
+  "(retractArm right-arm)",
+  "(pickup cap)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The skewer spears the hollow cap."
+ ]
+}

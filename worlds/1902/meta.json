@@ -1,0 +1,22 @@
+{
+ "id": "1902",
+ "prompt": "You need to crack an egg but you have to do it one handed, due to a temporary wrist injury. All you have are a spatula, a grater, a butter knife, a ladle, and a lemon squeezer. However, the ladle has a small handle difficult to grip, the butter knife is very dull and round-edged, making it unsuitable for cracking an egg, and the grater has small holes unsuitable for the egg. How do you go about it?",
+ "source": "claude",
+ "assumptions": [
+  "Goal egg-cracked: the egg is open into the bowl, no shell.",
+  "Rap the egg once on the flat counter edge (dab), then with that one hand hold it over the bowl and press the two halves apart with thumb and fingers (press).",
+  "The tools are not needed: the dull knife and the grater are unsuitable (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup egg)",
+  "(moveTo counter)",
+  "(dab egg counter)",
+  "(press egg)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The one-handed rap-and-press method."
+ ]
+}

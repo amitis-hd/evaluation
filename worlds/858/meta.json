@@ -1,0 +1,69 @@
+{
+  "id": "858",
+  "prompt": "A set of medium-sized dumbbells needs to be packed for a move, but you don't have a sturdy box that can hold the weight. Your tools include a lunchbox, bubble wrap, a pack of sticky notes, several old semi-hardcover books, a yoga mat, duct tape, and a pack of zip ties. However, the dumbbells are too heavy that they ruin the form of the books and the bubble wrap can't hold them securely. How can you package the dumbbells without them rolling around?",
+  "source": "claude",
+  "assumptions": [
+    "Goal dumbbells-packed: the dumbbells are wrapped so they cannot roll or bang.",
+    "Roll the dumbbells up tightly in the yoga mat, then bind the roll with duct tape or zip ties.",
+    "The books get crushed and the bubble wrap does not hold them (as stated); the lunchbox is too small."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup yoga-mat)",
+    "(pickup duct-tape)",
+    "(moveTo dumbbells)",
+    "(wrapAround yoga-mat dumbbells)",
+    "(wrapAround duct-tape dumbbells)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A yoga-mat roll bound with tape or zip ties holds the dumbbells."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup duct-tape)",
+        "(pickup yoga-mat)",
+        "(wraparound yoga-mat dumbbells)",
+        "(wraparound duct-tape dumbbells)"
+      ],
+      "hidden_init_facts": [
+        "(binds duct-tape)",
+        "(binds zip-ties)",
+        "(cushion-roll yoga-mat dumbbells)",
+        "(has-property books graspable)",
+        "(has-property bubble-wrap graspable)",
+        "(has-property bubble-wrap soft)",
+        "(has-property duct-tape graspable)",
+        "(has-property duct-tape sticky)",
+        "(has-property dumbbells graspable)",
+        "(has-property lunchbox container)",
+        "(has-property lunchbox graspable)",
+        "(has-property lunchbox small)",
+        "(has-property sticky-notes graspable)",
+        "(has-property yoga-mat flexible)",
+        "(has-property yoga-mat graspable)",
+        "(has-property yoga-mat long)",
+        "(has-property yoga-mat soft)",
+        "(has-property zip-ties flexible)",
+        "(has-property zip-ties graspable)",
+        "(pack-goal dumbbells dumbbells-packed)"
+      ],
+      "oracle_only_predicates": [
+        "binds",
+        "cushion-roll",
+        "pack-goal"
+      ]
+    }
+  }
+}

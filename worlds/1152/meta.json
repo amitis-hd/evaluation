@@ -1,0 +1,20 @@
+{
+ "id": "1152",
+ "prompt": "Your soup is too hot but you don't have a fan. You have a paper plate, a cotton swab, a sponge, a napkin, a straw, a serving spoon, a fork, and ice cubes made from fruit juice. How can you cool down the soup without altering the taste?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the soup is cool enough to eat and tastes the same (modified = taste changed).",
+  "Fan it with the paper plate (wiggleHand), or ladle it up and pour it back with the serving spoon (useTool) to let the heat out.",
+  "The fruit-juice ice cubes would change the taste (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup paper-plate)",
+  "(wiggleHand)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Fanning with the plate, or stirring with the spoon, cools it; juice ice changes the taste."
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "1149",
+ "prompt": "You dropped your keys down a narrow drain. You have a plastic bag, a paper clip, a pair of chopsticks, a toothbrush, a weak magnet, duct tape, a length of string, a spoon, and a paper cup. How do you retrieve your keys without any other things available?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the keys are back in hand. The drain is too deep for chopsticks or fingers.",
+  "Bend the paper clip into a hook (modifyForm), tie it to the string, lower it down the drain, catch the key ring and pull it up.",
+  "The weak magnet cannot lift the keys (as stated); a straight paper clip will not catch the ring."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup paper-clip)",
+  "(modifyForm paper-clip)",
+  "(pickup string)",
+  "(wrapAround string paper-clip)",
+  "(putdown paper-clip)",
+  "(moveTo drain)",
+  "(insertObjectIntoGap paper-clip drain)",
+  "(hook paper-clip keys)",
+  "(extendArm right-arm)",
+  "(retractArm right-arm)",
+  "(pickup keys)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A paper-clip hook on the string catches the key ring."
+ ]
+}

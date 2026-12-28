@@ -1,0 +1,22 @@
+{
+ "id": "821",
+ "prompt": "You have a can of beans for your picnic and realize you have forgotten your can opener. Available tools include a bread knife, a beer bottle cap, a big rock, a steel spoon. The bread knife is very dull and too thick to pierce the metal can. How can you open the can?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the can is open.",
+  "Rub the can's top face down on the rough rock (dab) until the rim seal wears thin, then squeeze the can (press) to pop the lid; or work the steel spoon's tip back and forth along the inside of the rim (poke) until it cuts through.",
+  "The bread knife cannot pierce it (as stated); the bottle cap is too small."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup can)",
+  "(moveTo rock)",
+  "(dab can rock)",
+  "(press can)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The rock wears the rim through; the spoon tip can cut it open."
+ ]
+}

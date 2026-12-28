@@ -1,0 +1,83 @@
+{
+  "id": "398",
+  "prompt": "There is a tiny spider on the ceiling of your bedroom, in the corner where the slope of the ceiling and the wall meet. You want to remove it without hurting it. Tools available: a handheld fan, a glass of water, a wrist fitness band, a roll of toilet paper, a frisbee, a candlestick, a pair of winter gloves, old Halloween costumes, a throw pillow, and a selfie stick. How can you safely remove the spider from your ceiling?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: the spider is off the ceiling and unhurt (broken = hurt).",
+    "Only the selfie stick reaches the ceiling corner. Tied to its end with the elastic fitness band, toilet paper or a glove catches the spider gently when swept against it.",
+    "The bare selfie stick, or a thrown frisbee, candlestick or pillow, squashes it; the fan only makes it hold on."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup fitness-band)",
+    "(pickup selfie-stick)",
+    "(connectTwoObjects selfie-stick toilet-paper)",
+    "(putdown fitness-band)",
+    "(moveTo spider)",
+    "(extendArm right-arm)",
+    "(sweep right-arm)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The selfie stick reaches the corner; toilet paper or a glove on its end catches the spider.",
+    "Hitting the spider with anything hard hurts it."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(extendarm left-arm)",
+        "(pickup selfie-stick)",
+        "(connecttwoobjects selfie-stick gloves)",
+        "(moveto spider)",
+        "(sweep left-arm)"
+      ],
+      "hidden_init_facts": [
+        "(catches gloves spider spider-removed)",
+        "(catches toilet-paper spider spider-removed)",
+        "(crushes candlestick spider)",
+        "(crushes frisbee spider)",
+        "(crushes pillow spider)",
+        "(crushes selfie-stick spider)",
+        "(has-property candlestick graspable)",
+        "(has-property candlestick heavy)",
+        "(has-property candlestick rigid)",
+        "(has-property costumes graspable)",
+        "(has-property costumes soft)",
+        "(has-property fan electric)",
+        "(has-property fan graspable)",
+        "(has-property fitness-band flexible)",
+        "(has-property fitness-band graspable)",
+        "(has-property fitness-band long)",
+        "(has-property frisbee graspable)",
+        "(has-property frisbee rigid)",
+        "(has-property gloves graspable)",
+        "(has-property gloves soft)",
+        "(has-property pillow graspable)",
+        "(has-property pillow soft)",
+        "(has-property selfie-stick graspable)",
+        "(has-property selfie-stick long)",
+        "(has-property selfie-stick rigid)",
+        "(has-property toilet-paper graspable)",
+        "(has-property toilet-paper soft)",
+        "(has-property water-glass container)",
+        "(has-property water-glass graspable)",
+        "(reaches-up selfie-stick)"
+      ],
+      "oracle_only_predicates": [
+        "catches",
+        "crushes",
+        "reaches-up"
+      ]
+    }
+  }
+}

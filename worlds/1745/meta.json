@@ -1,0 +1,25 @@
+{
+ "id": "1745",
+ "prompt": "You need to move several bottles of an expensive, vintage wine, but you don't have a high-quality wine carrying case and they can't jostle or come into contact with each other. You have a mildew-resistant cooler box, thin rubber bands, terry cloth towels, a pair of stretchable jeans, a flimsy shower cap, and some coarse paper plates. However, the towels you own are thin beach towels that provide minimal shock absorption, and the cooler box does not contain any sturdy dividers. The tight-fitting jeans and shower cap are too constricting to wrap around the thick wine bottles, and the paper plates could easily tear. How can you pack the bottles to prevent them from touching and possibly breaking?",
+ "source": "claude",
+ "assumptions": [
+  "Goal bottles-packed: each bottle cushioned and kept apart in the cooler.",
+  "Fold each thin towel into several layers (fold) and roll a bottle in it, held with rubber bands (wrapAround); stand the wrapped bottles snugly in the cooler so the towels keep them apart.",
+  "A single thin layer gives little cushioning (as stated); jeans and the shower cap do not fit round the bottles, and paper plates tear (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup towels)",
+  "(fold towels)",
+  "(wrapAround towels bottles)",
+  "(putdown towels)",
+  "(pickup bottles)",
+  "(moveTo cooler)",
+  "(putOn bottles cooler)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Towels folded thick round each bottle keep them apart."
+ ]
+}

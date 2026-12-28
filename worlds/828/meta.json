@@ -1,0 +1,21 @@
+{
+ "id": "828",
+ "prompt": "You're at a diner and break your only plastic spoon while eating a sundae. Available tools: a straw, paper napkin, a business card that is too small, flimsy stir sticks. How can you create a makeshift scoop?",
+ "source": "claude",
+ "assumptions": [
+  "Goal sundae-eaten.",
+  "Squash and bend the end of the straw into a small, stiff scoop (modifyForm), and eat with it.",
+  "The business card is too small and the stir sticks too flimsy (as stated); a napkin goes soggy."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup straw)",
+  "(modifyForm straw)",
+  "(useTool straw)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A straw with its end flattened into a scoop works as a spoon."
+ ]
+}

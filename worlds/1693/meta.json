@@ -1,0 +1,23 @@
+{
+ "id": "1693",
+ "prompt": "You are cooking a complex dish. The recipe requires you to make a steam bath, but you don't have a steam tray. You have a pair of identical pots, one with a long handle and another without, a three-foot square piece of heavy duty aluminum foil, a handheld cheese grater with a firm grip, a shatterproof glass lid with a small vent, a circular colander with irregular large holes making it unstable when placing the pot on top, and a whisk with a heat resistant handle. How can you create a steam bath for your cooking?",
+ "source": "claude",
+ "assumptions": [
+  "Goal steam-ready: food can sit above simmering water, covered. Water is in the pot.",
+  "Lay the cheese grater flat across the pot as a rack (or crumple the foil into three balls as a stand), put the food on it and cover it with the glass lid.",
+  "The colander rocks on the pot (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup grater)",
+  "(pickup lid)",
+  "(moveTo pot-a)",
+  "(putOn grater pot-a)",
+  "(putOn lid pot-a)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The grater (or foil balls) is the rack."
+ ]
+}

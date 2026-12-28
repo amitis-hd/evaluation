@@ -1,0 +1,21 @@
+{
+ "id": "1753",
+ "prompt": "You are planning to move a tall rubber plant in a heavier-than-usual ceramic pot, but you don't have the option of using a wagon or dolley. However, in your possession, you have a soft, stretchy piece of cloth, old disintegrating newspapers which can't support the weight, a vintage skateboard with unaligned wobbly wheels which renders it too unstable to bear the plant pot, a wicker broom, a small-sized thin plastic bag insufficient to contain the pot, and a roll of duct tape with limited adhesion strength. How can you safely maneuver this plant to your car without causing any damage?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the pot is at the car, undamaged.",
+  "Tip the pot onto the stretchy cloth, gather the cloth round its base (wrapAround) and slide it along the floor to the car on the cloth.",
+  "The newspapers tear, the skateboard wobbles, the bag is too small and the tape too weak (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup cloth)",
+  "(wrapAround cloth plant-pot)",
+  "(moveTo car)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The cloth used as a drag sheet moves the pot."
+ ]
+}

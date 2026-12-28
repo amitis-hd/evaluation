@@ -1,0 +1,67 @@
+{
+  "id": "1697",
+  "prompt": "You've discovered a rare plant potentially being a new species hidden deep in a small crevice. The crevice is too narrow for your hand, the depth is unknown, and you don't have tweezers or other picking tools. You have a basic model of a Swiss army knife, a map printed on thick paper, a half-squeezed plastic water bottle, a small LED torch without a focusing feature, a food packet with a tight vacuum seal, and a telescoping magnet with a weak magnetic end. Unfortunately, the crevice in which the plant is located is filled with small, dense gravel that fills the scoop, making it hard to retrieve the plant sample. Considering these constraints, how can you retrieve a sample of the plant?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: a sample of the plant in hand.",
+    "Fold a strip of the thick map in half into narrow paper tongs (fold), slide them into the crevice, pinch the plant and draw it out (extend, hook, retract); pinching does not scoop the gravel.",
+    "The weak magnet cannot hold anything and a scoop just fills with gravel (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup map)",
+    "(fold map)",
+    "(moveTo crevice)",
+    "(extendArm right-arm)",
+    "(insertObjectIntoGap map crevice)",
+    "(hook map plant)",
+    "(retractArm right-arm)",
+    "(pickup plant)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Folded thick-paper tongs pinch the plant out."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(extendarm left-arm)",
+        "(pickup map)",
+        "(moveto crevice)",
+        "(fold map)",
+        "(insertobjectintogap map crevice)",
+        "(moveto plant)",
+        "(hook map plant)",
+        "(retractarm left-arm)",
+        "(pickup plant)"
+      ],
+      "hidden_init_facts": [
+        "(has-property crevice has-gap)",
+        "(has-property food-packet graspable)",
+        "(has-property knife graspable)",
+        "(has-property knife sharp)",
+        "(has-property magnet graspable)",
+        "(has-property map flexible)",
+        "(has-property map graspable)",
+        "(has-property plant fragile)",
+        "(has-property plant graspable)",
+        "(has-property torch graspable)",
+        "(has-property water-bottle graspable)",
+        "(tongs-when-folded map)"
+      ],
+      "oracle_only_predicates": [
+        "tongs-when-folded"
+      ]
+    }
+  }
+}

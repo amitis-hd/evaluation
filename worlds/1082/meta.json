@@ -1,0 +1,66 @@
+{
+  "id": "1082",
+  "prompt": "You want to create a DIY bedside table but don't have any spare furniture. The available items are a pack of binder clips, a glue gun, a wooden board, a roll of decorative contact paper, a pair of scissors, a small basket, a stack of books, and a can of spray paint. However, the stack of books is not stable and may fall if the wooden board is placed on top. How can you create a functional bedside table using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal table-made: a steady surface beside the bed.",
+    "Glue the books into one solid block with the glue gun (useTool), then lay the board on top.",
+    "On the loose stack the board topples (as stated); the small basket is too small a base."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup glue-gun)",
+    "(useTool glue-gun)",
+    "(putdown glue-gun)",
+    "(pickup board)",
+    "(moveTo books)",
+    "(putOn board books)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Glued together, the books are a stable base."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup glue-gun)",
+        "(usetool glue-gun)",
+        "(pickup board)",
+        "(moveto books)",
+        "(puton board books)"
+      ],
+      "hidden_init_facts": [
+        "(glues glue-gun books)",
+        "(has-property basket container)",
+        "(has-property basket graspable)",
+        "(has-property binder-clips graspable)",
+        "(has-property board graspable)",
+        "(has-property board large)",
+        "(has-property board rigid)",
+        "(has-property books graspable)",
+        "(has-property contact-paper graspable)",
+        "(has-property contact-paper sticky)",
+        "(has-property glue-gun graspable)",
+        "(has-property scissors graspable)",
+        "(has-property scissors sharp)",
+        "(has-property spray-paint graspable)",
+        "(has-property spray-paint liquid)",
+        "(tabletop board books table-made)"
+      ],
+      "oracle_only_predicates": [
+        "glues",
+        "tabletop"
+      ]
+    }
+  }
+}

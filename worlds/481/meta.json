@@ -1,0 +1,78 @@
+{
+  "id": "481",
+  "prompt": "You need to hang your clothes to dry while camping, but there's no clothesline. Tools available: a travel towel, paracord, a frying pan, a long tree branch, binder clips, a pocket mirror, a thermal blanket, a hammock, and carabiners. However, the trees are too far apart, making it impossible to connect them directly with the paracord. How do you create a makeshift clothesline using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal line-up: a line strung taut enough to hang clothes on.",
+    "The long branch, lashed to one tree (with the paracord as the lashing), sticks out far enough that the paracord can then run from its end to the other tree.",
+    "The paracord cannot reach from tree to tree (as stated), and neither can the hammock."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup paracord)",
+    "(pickup branch)",
+    "(moveTo tree-a)",
+    "(connectTwoObjects branch tree-a)",
+    "(wrapAround paracord branch)",
+    "(moveTo tree-b)",
+    "(wrapAround paracord tree-b)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Lashed to a tree, the branch shortens the gap enough for the paracord."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup paracord)",
+        "(pickup branch)",
+        "(moveto tree-a-spot)",
+        "(connecttwoobjects branch tree-a)",
+        "(wraparound paracord branch)",
+        "(moveto tree-b-spot)",
+        "(wraparound paracord tree-b)"
+      ],
+      "hidden_init_facts": [
+        "(bridges branch tree-a tree-b)",
+        "(bridges branch tree-b tree-a)",
+        "(has-property binder-clips graspable)",
+        "(has-property binder-clips small)",
+        "(has-property branch graspable)",
+        "(has-property carabiners graspable)",
+        "(has-property carabiners hook-shaped)",
+        "(has-property carabiners metal)",
+        "(has-property frying-pan graspable)",
+        "(has-property frying-pan metal)",
+        "(has-property hammock flexible)",
+        "(has-property hammock graspable)",
+        "(has-property hammock long)",
+        "(has-property mirror graspable)",
+        "(has-property paracord flexible)",
+        "(has-property paracord graspable)",
+        "(has-property paracord long)",
+        "(has-property thermal-blanket flexible)",
+        "(has-property thermal-blanket graspable)",
+        "(has-property thermal-blanket thin)",
+        "(has-property towel graspable)",
+        "(has-property tree-a tall)",
+        "(has-property tree-b tall)",
+        "(line-cord paracord line-up)"
+      ],
+      "oracle_only_predicates": [
+        "bridges",
+        "line-cord",
+        "spans"
+      ]
+    }
+  }
+}

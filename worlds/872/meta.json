@@ -1,0 +1,70 @@
+{
+  "id": "872",
+  "prompt": "You need to cool down drinks for your party but forgot to put them in the refrigerator, and you don't have enough ice. The tools available are a bath towel, a hairdryer, a water-proof bag, a bag of frozen vegetables, a deck of cards, a bottle of mustard, a box of plastic wrap, and salt. Unfortunately, your waterproof bag is too small to hold enough frozen vegetables and the drinks at the same time. How can you improvise a solution using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal drinks-cold: the drinks are cold enough to serve.",
+    "Lay the bag of frozen vegetables over the drinks and wrap the bath towel round both to keep the cold in.",
+    "The bag is too small for both (as stated); the hairdryer blows warm air; without the towel the cold is lost to the room."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup frozen-veg)",
+    "(pickup towel)",
+    "(moveTo drinks)",
+    "(putOn frozen-veg drinks)",
+    "(wrapAround towel drinks)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Frozen vegetables on the drinks, wrapped in the towel, chill them."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup frozen-veg)",
+        "(pickup towel)",
+        "(moveto drinks)",
+        "(puton frozen-veg drinks)",
+        "(wraparound towel drinks)"
+      ],
+      "hidden_init_facts": [
+        "(chill-goal drinks drinks-cold)",
+        "(chills frozen-veg drinks)",
+        "(has-property cards graspable)",
+        "(has-property drinks container)",
+        "(has-property drinks graspable)",
+        "(has-property frozen-veg graspable)",
+        "(has-property frozen-veg soft)",
+        "(has-property hairdryer electric)",
+        "(has-property hairdryer graspable)",
+        "(has-property mustard graspable)",
+        "(has-property plastic-wrap flexible)",
+        "(has-property plastic-wrap graspable)",
+        "(has-property salt granular)",
+        "(has-property salt graspable)",
+        "(has-property towel absorbent)",
+        "(has-property towel graspable)",
+        "(has-property towel large)",
+        "(has-property waterproof-bag graspable)",
+        "(has-property waterproof-bag waterproof)",
+        "(insulates towel)"
+      ],
+      "oracle_only_predicates": [
+        "chill-goal",
+        "chills",
+        "insulates"
+      ]
+    }
+  }
+}

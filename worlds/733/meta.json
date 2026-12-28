@@ -1,0 +1,21 @@
+{
+ "id": "733",
+ "prompt": "You want to play a game of water polo but don't have a proper water polo goalpost. You have pool noodles, duct tape, flip flops, and a floating lounger. Unfortunately, the duct tape is used up and the pool noodles are too short. How can you make a makeshift goalpost?",
+ "source": "claude",
+ "assumptions": [
+  "Goal goal-made: a goal at the end of the pool to shoot at.",
+  "The floating lounger, set across the end of the pool, serves as the goal; or the two flip flops, set down there, mark the posts.",
+  "There is no duct tape left (as stated), so the short noodles cannot be joined into a frame."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup lounger)",
+  "(moveTo pool-end)",
+  "(putdown lounger)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The lounger, or a pair of flip flops, at the pool end makes the goal."
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "1645",
+ "prompt": "Your car's carburetor is dirty and needs to be cleaned, but you don't have any carb cleaner on hand. All you have is an empty sandwich box, a toothbrush with soft bristles, a small coffee mug, a rag that is heavily soiled, an umbrella with a broken rib, a can of coke that's about to freeze. Flow passages in the carburetor are too small and intricate and covered in stubborn grime. How would you clean the carburetor?",
+ "source": "claude",
+ "assumptions": [
+  "Goal carb-clean: grime is off, passages open. The carburetor is off the car.",
+  "Pour the coke into the sandwich box and soak the carburetor in it (the acid loosens grime), then clear each small passage with the thin metal umbrella rib pulled off the umbrella (poke) and brush the rest.",
+  "The soiled rag adds dirt; the soft toothbrush cannot reach the passages (as stated); poking dry grime does not shift it."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup coke)",
+  "(pour coke sandwich-box)",
+  "(putdown coke)",
+  "(pickup carburetor)",
+  "(moveTo sandwich-box)",
+  "(putOn carburetor sandwich-box)",
+  "(moveTo umbrella)",
+  "(pluck rib)",
+  "(pickup rib)",
+  "(moveTo sandwich-box)",
+  "(poke rib carburetor)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Soaked in coke, then picked clean with the umbrella rib."
+ ]
+}

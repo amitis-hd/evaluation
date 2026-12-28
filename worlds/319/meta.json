@@ -1,0 +1,82 @@
+{
+  "id": "319",
+  "prompt": "There's a high shelf in your office where some important files you urgently need are kept. Items available are a printer with heavy cartridges, a long ethernet cable, a stack of empty boxes, a laden bookshelf, an office chair without wheels, an empty drawer from a file cabinet, and a flatbed scanner. But the boxes are too weak to hold your weight, and the office chair is wobbly without wheels. How can you reach the high shelf?",
+  "source": "claude",
+  "assumptions": [
+    "The high shelf is above the laden bookshelf, so the files are 'at' the bookshelf, out of reach from the floor.",
+    "The printer is too heavy to carry; it and the drawer are too low to reach the shelf from.",
+    "Goal: holding the files without having fallen.",
+    "The wobbly chair is safe once braced against (joined to) the heavy bookshelf; joining them needs something to tie with, here the long ethernet cable."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup ethernet-cable)",
+    "(pickup chair)",
+    "(moveTo bookshelf)",
+    "(connectTwoObjects chair bookshelf)",
+    "(putdown chair)",
+    "(moveTo chair)",
+    "(climbOnObject chair)",
+    "(pickup files)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Standing on the unbraced wobbly chair makes you fall.",
+    "Climbing the laden bookshelf tips it over.",
+    "The scanner's glass top and the boxes collapse if stood on.",
+    "A floppy cable cannot knock the files off the shelf."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(moveto bookshelf)",
+        "(moveto printer)",
+        "(climbonobject printer)",
+        "(pickup ethernet-cable)",
+        "(pickup chair)",
+        "(climbdown printer)",
+        "(moveto bookshelf)",
+        "(connecttwoobjects chair bookshelf)",
+        "(throw )",
+        "(moveto chair)",
+        "(climbonobject chair)",
+        "(pickup files)"
+      ],
+      "hidden_init_facts": [
+        "(anchor bookshelf)",
+        "(has-property bookshelf heavy)",
+        "(has-property bookshelf supports-weight)",
+        "(has-property bookshelf tall)",
+        "(has-property boxes graspable)",
+        "(has-property chair graspable)",
+        "(has-property chair supports-weight)",
+        "(has-property drawer graspable)",
+        "(has-property drawer supports-weight)",
+        "(has-property ethernet-cable flexible)",
+        "(has-property ethernet-cable graspable)",
+        "(has-property files graspable)",
+        "(has-property printer supports-weight)",
+        "(has-property scanner fragile)",
+        "(has-property scanner graspable)",
+        "(tips-over bookshelf)",
+        "(too-low drawer)",
+        "(too-low printer)"
+      ],
+      "oracle_only_predicates": [
+        "anchor",
+        "tips-over",
+        "too-low"
+      ]
+    }
+  }
+}

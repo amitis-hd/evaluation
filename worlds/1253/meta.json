@@ -1,0 +1,25 @@
+{
+ "id": "1253",
+ "prompt": "There's a small leak at the bottom of your ceramic living room vase. You have a tea bag, some old newspapers, a hairdryer, a feather duster, a tiny clay piece, a spoon, clear nail polish, and a candle. But the nail polish is already dry and unusable. How would you fix the leak?",
+ "source": "claude",
+ "assumptions": [
+  "Goal leak-sealed: the vase holds water again.",
+  "Rub the candle hard over the hole from inside (dab) to pack it with wax, then warm it with the hairdryer (useTool) so the wax flows into the hole and sets watertight.",
+  "The nail polish is dry (as stated); unfired clay softens and washes out once the vase is filled. With no flame, the candle cannot be lit."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup candle)",
+  "(moveTo hole)",
+  "(dab candle hole)",
+  "(putdown candle)",
+  "(moveTo living-room)",
+  "(pickup hairdryer)",
+  "(useTool hairdryer)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Wax rubbed in and melted by the hairdryer seals the hole; clay alone washes out."
+ ]
+}

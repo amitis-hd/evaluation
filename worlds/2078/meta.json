@@ -1,0 +1,24 @@
+{
+ "id": "2078",
+ "prompt": "You've finished your picnic and started cleaning up, but the park's public bins are full. You need a way to carry your trash home. Unfortunately, you have a plastic toy car with smooth wheels, a ball of robust twine, a hardcopy of a novel, a portable radio that's playing classical music, and an unused picnic blanket made out of thin nylon material which can't support the trash's weight. Given these conditions, what would be your method to take your trash home without littering?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the trash is at home, none of it left behind.",
+  "Gather the trash together and bind it into a tight parcel with the robust twine, leaving a loop as a handle (wrapAround), then carry it home.",
+  "The thin blanket cannot take the weight (as stated); loose, the trash cannot be carried in one go."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup twine)",
+  "(wrapAround twine trash)",
+  "(putdown twine)",
+  "(pickup trash)",
+  "(moveTo home)",
+  "(putdown trash)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Twine bundles the trash with a handle."
+ ]
+}

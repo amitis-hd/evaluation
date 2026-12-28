@@ -1,0 +1,71 @@
+{
+  "id": "1258",
+  "prompt": "You have a helium-filled balloon, a ruler, a pair of scissors, some sticky notes, a paper clip, a tall bookshelf, a pendant, a piece of string, and a wine cork. The pendant turns out to be too lightweight to act as a functional weight. How can you display the balloon in a way that it doesn't float away?",
+  "source": "claude",
+  "assumptions": [
+    "Goal balloon-shown: the balloon floats on display, tethered.",
+    "Tie the string to the balloon, tie the other end to the heavy bookshelf, and let go.",
+    "Let go untied, it floats to the ceiling; tied to the pendant or cork, it carries them off (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup balloon)",
+    "(pickup string)",
+    "(moveTo bookshelf)",
+    "(wrapAround string balloon)",
+    "(wrapAround string bookshelf)",
+    "(putdown balloon)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Tethered to the bookshelf, the balloon stays."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 34,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup balloon)",
+        "(pickup string)",
+        "(wraparound string balloon)",
+        "(wraparound string bookshelf)",
+        "(putdown balloon)"
+      ],
+      "hidden_init_facts": [
+        "(anchor bookshelf)",
+        "(floats balloon)",
+        "(has-property balloon graspable)",
+        "(has-property bookshelf heavy)",
+        "(has-property cork graspable)",
+        "(has-property paper-clip graspable)",
+        "(has-property paper-clip metal)",
+        "(has-property pendant graspable)",
+        "(has-property ruler graspable)",
+        "(has-property scissors graspable)",
+        "(has-property scissors sharp)",
+        "(has-property sticky-notes graspable)",
+        "(has-property sticky-notes sticky)",
+        "(has-property string flexible)",
+        "(has-property string graspable)",
+        "(has-property string long)",
+        "(show-goal balloon balloon-shown)",
+        "(ties-to string balloon)"
+      ],
+      "oracle_only_predicates": [
+        "anchor",
+        "anchored",
+        "floats",
+        "show-goal",
+        "ties-to"
+      ]
+    }
+  }
+}

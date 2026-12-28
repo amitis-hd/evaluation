@@ -1,0 +1,20 @@
+{
+ "id": "1414",
+ "prompt": "During a beach clean-up, your designer plastic bag holder breaks. You only have a glass jar, a roll of duct tape with one last loop left but has lost its stickiness due to humidity, a sand-caked beach towel, a kitchen spatula, an empty wide-mouthed water bottle, a dog-eared paperback mystery novel soaked in saltwater making it brittle, a couple of novelty mini hula hoops, a curly thin cord, and a pair of sunglasses. How do you create a new and effective bag holder?",
+ "source": "claude",
+ "assumptions": [
+  "Goal holder-made: a bag held wide open to drop litter into. A spare trash bag is assumed (the holder held bags).",
+  "Fold the rim of the trash bag over one of the mini hula hoops all round (wrapAround): the hoop holds its mouth open; the curly cord can make a handle.",
+  "The tape does not stick (as stated); the jar and bottle are too small, the book brittle."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup trash-bag)",
+  "(wrapAround trash-bag hula-hoops)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A mini hula hoop holds the bag open."
+ ]
+}

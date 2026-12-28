@@ -1,0 +1,26 @@
+{
+ "id": "1932",
+ "prompt": "During a chemistry lab, a rubber stopper has unexpectedly fallen into a long, narrow and scuffed test tube. You have a pair of used paper clips, a crudely washed lab spatula, a malfunctioned pen, some dental floss that lost its mint flavor, safety goggles with scratched lenses, a worn-out matchbox, and a sugar-free stick of gum that has lost most of its stickiness. The inner surface of the test tube is still damp from a recent experiment in which you used a non-toxic liquid. Moreover, the rubber stopper is hard and has a smooth surface. How can you retrieve the stopper without breaking the test tube?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the stopper is out and in hand, the tube intact.",
+  "Straighten a paper clip into a long wire with a tiny hook at its tip (modifyForm), slide it down past the stopper, catch its underside and draw it up (extend, hook, retract).",
+  "The smooth, hard stopper gives the gum and a straight wire nothing to hold (as stated); the spatula does not fit."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup paper-clips)",
+  "(modifyForm paper-clips)",
+  "(moveTo test-tube)",
+  "(extendArm right-arm)",
+  "(insertObjectIntoGap paper-clips test-tube)",
+  "(hook paper-clips stopper)",
+  "(retractArm right-arm)",
+  "(pickup stopper)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A paper-clip hook slid past the stopper lifts it."
+ ]
+}

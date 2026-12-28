@@ -1,0 +1,24 @@
+{
+ "id": "502",
+ "prompt": "You want to create a centrepiece for your dining table but have no decorative items. Tools available: a glass bowl, a few candles, a piece of driftwood, some pebbles, a scarf, and a stack of old magazines. The old magazines are too fragile to be stacked and the candles are too large to fit in the glass bowl. How do you make a centrepiece using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal centrepiece-made: an arrangement on the table that works as a centrepiece.",
+  "Any of: the bowl filled with pebbles, set on the table; the scarf laid as a runner with the bowl, the driftwood or the candles on it; the candles stood along the driftwood.",
+  "Candles in the bowl do not fit, and the magazines cannot be stacked (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup glass-bowl)",
+  "(pickup pebbles)",
+  "(moveTo table)",
+  "(putOn glass-bowl table)",
+  "(moveTo glass-bowl)",
+  "(putOn pebbles glass-bowl)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Which arrangements make a centrepiece."
+ ]
+}

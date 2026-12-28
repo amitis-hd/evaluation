@@ -1,0 +1,76 @@
+{
+  "id": "2141",
+  "prompt": "You need to prepare some coffee but you don't have a coffee filter. You do have a stainless steel saucepan, a wooded tablespoon, a narrow opening cooking pot, some durable elastic bands, a clean sock, and an absorbent bandana made out of natural fibers. However, the bandana, being square and small, can only filter a small amount of coffee at a time. The cooking pot has a narrow opening, making it difficult to secure the bandana properly. Despite these constraints, how can you prepare your coffee without letting grinds into your cup?",
+  "source": "claude",
+  "assumptions": [
+    "Goal coffee-made: coffee in the cup, no grounds. Hot water is in the saucepan.",
+    "Spoon the grounds into the clean sock (putOn) and steep the sock in the saucepan's hot water like a tea bag (putOn), then lift it out and pour the coffee into the cup.",
+    "The small bandana filters only a little at a time, and it will not stay on the narrow pot (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup coffee)",
+    "(moveTo sock)",
+    "(putOn coffee sock)",
+    "(pickup sock)",
+    "(moveTo saucepan)",
+    "(putOn sock saucepan)",
+    "(pickup saucepan)",
+    "(moveTo cup)",
+    "(pour saucepan cup)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A sock as a coffee bag."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 34,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup coffee)",
+        "(moveto sock)",
+        "(puton coffee sock)",
+        "(pickup sock)",
+        "(moveto saucepan)",
+        "(puton sock saucepan)",
+        "(pickup saucepan)",
+        "(moveto cup)",
+        "(pour saucepan cup)"
+      ],
+      "hidden_init_facts": [
+        "(brew-pan saucepan)",
+        "(filter-bag sock)",
+        "(has-property bandana graspable)",
+        "(has-property coffee granular)",
+        "(has-property coffee graspable)",
+        "(has-property cup container)",
+        "(has-property elastic-bands graspable)",
+        "(has-property pot graspable)",
+        "(has-property saucepan container)",
+        "(has-property saucepan graspable)",
+        "(has-property saucepan metal)",
+        "(has-property sock flexible)",
+        "(has-property sock graspable)",
+        "(has-property sock porous)",
+        "(has-property spoon graspable)",
+        "(serve-goal cup coffee-made)"
+      ],
+      "oracle_only_predicates": [
+        "bagged",
+        "brew-pan",
+        "brewed",
+        "filter-bag",
+        "serve-goal"
+      ]
+    }
+  }
+}

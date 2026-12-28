@@ -1,0 +1,25 @@
+{
+ "id": "1898",
+ "prompt": "Your sunflower plant is sagging, but you don't have any stakes to support it. The items available to you are a garden rake, a dustpan, a bucket, a pool noodle, a hat stand, and plastic wrap. The garden rake has loose tines and tends to wobble when stood upright, the dustpan is flimsy plastic and the hat stand is very decorative and not sturdy enough to support the weight of the sunflower. How can you support your sunflower?",
+ "source": "claude",
+ "assumptions": [
+  "Goal sunflower-supported.",
+  "Push the rake's handle deep into the soil next to the sunflower, tines up (insertObjectIntoGap): buried, it no longer wobbles. Twist plastic wrap into soft ties (twist) and tie the stem to the handle (wrapAround).",
+  "The dustpan and hat stand are too weak (as stated); the rake stood loose on its tines wobbles (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup rake)",
+  "(moveTo soil)",
+  "(insertObjectIntoGap rake soil)",
+  "(moveTo garden)",
+  "(pickup plastic-wrap)",
+  "(twist plastic-wrap)",
+  "(wrapAround plastic-wrap sunflower)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The rake handle buried as a stake, plastic-wrap ties."
+ ]
+}

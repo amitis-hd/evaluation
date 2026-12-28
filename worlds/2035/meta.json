@@ -1,0 +1,22 @@
+{
+ "id": "2035",
+ "prompt": "You need to remove the pit from an avocado for your salad, but your utility knife is blunt. In your drawer, you find a stainless steel egg whisk, a wooden rolling pin, a wine bottle filled with Merlot, a heavy-duty garlic crusher, small plastic spoons, and a fork with prongs bent slightly inwards. Unfortunately, the only spoon available isn't sufficient for the task. How should you proceed to remove the pit?",
+ "source": "claude",
+ "assumptions": [
+  "Goal pit-out.",
+  "The flesh is soft, so even the blunt knife cuts round the pit: slice the avocado lengthwise (dab) and twist the halves apart, then push the pit out from the skin side with your thumbs (press).",
+  "The flimsy spoon is not up to it (as stated); hitting the pit with a blunt blade only bruises it."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup knife)",
+  "(moveTo avocado)",
+  "(dab knife avocado)",
+  "(press avocado)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Halve it with the blunt knife, then push the pit out from behind."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "603",
+ "prompt": "You need to hide valuable items in your room from a toddler. Available tools include: a shoebox, an empty DVD case, duct tape, a tall bookshelf, and a decorative pillow. Yet, the toddler is tall enough to reach the items on top of the bookshelf and he's very curious about the decorative pillow. How can you make a secret storage?",
+ "source": "claude",
+ "assumptions": [
+  "Goal valuables-hidden: a hiding place the toddler will not find or reach.",
+  "Either the valuables go in the empty DVD case, shelved on the bookshelf like any other case; or they go in the shoebox, taped with duct tape out of sight to the back of the bookshelf.",
+  "The toddler reaches the top of the shelf, and goes straight for the pillow (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup valuables)",
+  "(moveTo dvd-case)",
+  "(putOn valuables dvd-case)",
+  "(pickup dvd-case)",
+  "(moveTo bookshelf)",
+  "(putOn dvd-case bookshelf)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A DVD case on the shelf, or a shoebox taped behind it, goes unnoticed."
+ ]
+}

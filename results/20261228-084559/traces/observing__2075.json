@@ -1,0 +1,1348 @@
+{
+ "problem_id": "2075",
+ "framework": "observing",
+ "solvable": true,
+ "end_reason": "gave_up",
+ "correct": false,
+ "goal_reached": false,
+ "recovered": false,
+ "framework_calls": 39,
+ "steps_executed": 30,
+ "steps_ok": 30,
+ "steps_failed": 0,
+ "step_fail_kinds": {},
+ "plans_submitted": 27,
+ "replans": 26,
+ "observations": {
+  "atom": 51,
+  "object": 0,
+  "action": 0,
+  "invalid": 0
+ },
+ "invalid_responses": 0,
+ "first_failure_step": null,
+ "executed_plan": [
+  "(pickup pencil)",
+  "(pickup water-bottle)",
+  "(poke pencil chips)",
+  "(throw)",
+  "(pickup water-bottle)",
+  "(putdown water-bottle)",
+  "(pickup chips)",
+  "(takeapartobject chips)",
+  "(pickup water-bottle)",
+  "(poke water-bottle lock)",
+  "(extendarm right-arm)",
+  "(sweep right-arm)",
+  "(retractarm right-arm)",
+  "(putdown water-bottle)",
+  "(extendarm right-arm)",
+  "(pickup pencil)",
+  "(modifyform chips)",
+  "(moveto lock)",
+  "(insertobjectintogap chips lock)",
+  "(retractarm right-arm)",
+  "(extendarm right-arm)",
+  "(insertobjectintogap pencil lock)",
+  "(retractarm right-arm)",
+  "(insertobjectintogap pencil lock)",
+  "(extendarm right-arm)",
+  "(rotate right-hand)",
+  "(retractarm right-arm)",
+  "(insertobjectintogap chips lock)",
+  "(rotate right-hand)",
+  "(rotate right-hand)"
+ ],
+ "plan_length": 30,
+ "shortest_plan_length": 6,
+ "quality_passed": 0,
+ "quality_total": 0,
+ "feedback_detail": "detailed",
+ "quality": [],
+ "framework_stats": {
+  "llm_calls": 137,
+  "llm_cache_hits": 0,
+  "prompt_tokens": 756410,
+  "completion_tokens": 29853,
+  "recoveries": 13,
+  "checks": 39,
+  "check_mismatches": 9,
+  "tests": 6,
+  "tests_refuted": 1,
+  "looks": 0,
+  "subgoals": 19,
+  "llm_plans": 15,
+  "ff_plans": 10,
+  "steps_run": 30,
+  "tool_lesson": 13,
+  "blocked_by_model": 3,
+  "worlds_applied": 0,
+  "worlds_approved": 0,
+  "worlds_reverted": 0,
+  "lessons": 22,
+  "llm_describe_objects": 15,
+  "llm_draft_plan": 15,
+  "llm_propose_subgoals": 21,
+  "llm_monitor_states": 14,
+  "llm_instrument_plan": 26,
+  "llm_learn_from_mismatch": 9,
+  "llm_choose_tools": 13,
+  "llm_tool_input": 13,
+  "llm_design_test": 7,
+  "llm_verify_goal": 4
+ },
+ "seconds": 302.65,
+ "error": null,
+ "final_state": [
+  "(actor-at lock)",
+  "(fits-key key lock)",
+  "(has-property blanket graspable)",
+  "(has-property chips graspable)",
+  "(has-property key graspable)",
+  "(has-property key metal)",
+  "(has-property lock has-gap)",
+  "(has-property pencil graspable)",
+  "(has-property phone electric)",
+  "(has-property phone graspable)",
+  "(has-property sunglasses graspable)",
+  "(has-property water-bottle container)",
+  "(has-property water-bottle graspable)",
+  "(has-property water-bottle metal)",
+  "(holding chips)",
+  "(holding pencil)",
+  "(in-hand chips left-hand)",
+  "(in-hand pencil right-hand)",
+  "(in-state chips disassembled)",
+  "(in-state chips modified)",
+  "(in-state lock broken)",
+  "(inserted chips lock)",
+  "(lock-goal lock bike-unlocked)",
+  "(lubricant pencil)",
+  "(on-ground)",
+  "(placed-at blanket park)",
+  "(placed-at key park)",
+  "(placed-at lock park)",
+  "(placed-at phone park)",
+  "(placed-at sunglasses park)",
+  "(placed-at water-bottle park)",
+  "(poked pencil chips)",
+  "(poked water-bottle lock)",
+  "(rotated right-hand)",
+  "(struck park pencil)",
+  "(struck park water-bottle)"
+ ],
+ "trace": [
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "(has-property pencil graspable)"
+    ],
+    "note": "before (pickup pencil): are its preconditions met?"
+   },
+   "seconds": 32.306
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "(has-property pencil graspable)",
+     "answer": "true",
+     "value": true
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(pickup pencil)"
+    ],
+    "note": "goal 2, step 0"
+   },
+   "seconds": 0.002
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(pickup pencil)",
+   "success": true,
+   "message": "(pickup pencil) succeeded",
+   "added": [
+    "(holding pencil)",
+    "(in-hand pencil left-hand)"
+   ],
+   "deleted": [
+    "(free left-hand)",
+    "(placed-at pencil park)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "(in-state chips disassembled)",
+     "(in-state lock modified)",
+     "(holding chips)",
+     "(holding lock)"
+    ],
+    "note": "check after step 0 of goal 2"
+   },
+   "seconds": 0.0
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "(in-state chips disassembled)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(in-state lock modified)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(holding chips)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(holding lock)",
+     "answer": "false",
+     "value": false
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "(has-property water-bottle graspable)"
+    ],
+    "note": "before (pickup water-bottle): are its preconditions met?"
+   },
+   "seconds": 20.278
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "(has-property water-bottle graspable)",
+     "answer": "true",
+     "value": true
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(pickup water-bottle)"
+    ],
+    "note": "goal 2, step 0"
+   },
+   "seconds": 0.002
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(pickup water-bottle)",
+   "success": true,
+   "message": "(pickup water-bottle) succeeded",
+   "added": [
+    "(holding water-bottle)",
+    "(in-hand water-bottle right-hand)"
+   ],
+   "deleted": [
+    "(free right-hand)",
+    "(placed-at water-bottle park)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(poke pencil chips)"
+    ],
+    "note": "goal 5, step 0"
+   },
+   "seconds": 18.422
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(poke pencil chips)",
+   "success": true,
+   "message": "(poke pencil chips) succeeded",
+   "added": [
+    "(poked pencil chips)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(throw)"
+    ],
+    "note": "goal 6, step 0"
+   },
+   "seconds": 18.535
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(throw)",
+   "success": true,
+   "message": "(throw) succeeded",
+   "added": [
+    "(free left-hand)",
+    "(free right-hand)",
+    "(placed-at pencil park)",
+    "(placed-at water-bottle park)",
+    "(struck park pencil)",
+    "(struck park water-bottle)"
+   ],
+   "deleted": [
+    "(holding pencil)",
+    "(holding water-bottle)",
+    "(in-hand pencil left-hand)",
+    "(in-hand water-bottle right-hand)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(pickup water-bottle)"
+    ],
+    "note": "goal 2, step 1: preparing (putdown water-bottle)"
+   },
+   "seconds": 0.772
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(pickup water-bottle)",
+   "success": true,
+   "message": "(pickup water-bottle) succeeded",
+   "added": [
+    "(holding water-bottle)",
+    "(in-hand water-bottle left-hand)"
+   ],
+   "deleted": [
+    "(free left-hand)",
+    "(placed-at water-bottle park)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(putdown water-bottle)",
+     "(pickup chips)"
+    ],
+    "note": "goal 2, step 1"
+   },
+   "seconds": 0.001
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(putdown water-bottle)",
+   "success": true,
+   "message": "(putdown water-bottle) succeeded",
+   "added": [
+    "(free left-hand)",
+    "(placed-at water-bottle park)"
+   ],
+   "deleted": [
+    "(holding water-bottle)",
+    "(in-hand water-bottle left-hand)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "(has-property chips graspable)"
+    ],
+    "note": "before (pickup chips): are its preconditions met?"
+   },
+   "seconds": 0.002
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "(has-property chips graspable)",
+     "answer": "true",
+     "value": true
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Continue",
+   "data": {
+    "note": "goal 2, step 2"
+   },
+   "seconds": 0.001
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(pickup chips)",
+   "success": true,
+   "message": "(pickup chips) succeeded",
+   "added": [
+    "(holding chips)",
+    "(in-hand chips left-hand)"
+   ],
+   "deleted": [
+    "(free left-hand)",
+    "(placed-at chips park)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(takeapartobject chips)"
+    ],
+    "note": "goal 7, step 0"
+   },
+   "seconds": 4.541
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(takeapartobject chips)",
+   "success": true,
+   "message": "(takeapartobject chips) succeeded",
+   "added": [
+    "(in-state chips disassembled)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(pickup water-bottle)"
+    ],
+    "note": "goal 9, step 0"
+   },
+   "seconds": 14.648
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(pickup water-bottle)",
+   "success": true,
+   "message": "(pickup water-bottle) succeeded",
+   "added": [
+    "(holding water-bottle)",
+    "(in-hand water-bottle right-hand)"
+   ],
+   "deleted": [
+    "(free right-hand)",
+    "(placed-at water-bottle park)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(poke water-bottle lock)"
+    ],
+    "note": "goal 8, step 1"
+   },
+   "seconds": 1.536
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(poke water-bottle lock)",
+   "success": true,
+   "message": "(poke water-bottle lock) succeeded",
+   "added": [
+    "(poked water-bottle lock)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(extendarm right-arm)"
+    ],
+    "note": "goal 11, step 0"
+   },
+   "seconds": 22.22
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(extendarm right-arm)",
+   "success": true,
+   "message": "(extendarm right-arm) succeeded",
+   "added": [
+    "(extended right-arm)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(sweep right-arm)"
+    ],
+    "note": "goal 8, step 1"
+   },
+   "seconds": 0.004
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(sweep right-arm)",
+   "success": true,
+   "message": "(sweep right-arm) succeeded",
+   "added": [],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(retractarm right-arm)",
+     "(putdown water-bottle)",
+     "(extendarm right-arm)",
+     "(pickup lock)"
+    ],
+    "note": "goal 8, step 0"
+   },
+   "seconds": 17.099
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(retractarm right-arm)",
+   "success": true,
+   "message": "(retractarm right-arm) succeeded",
+   "added": [],
+   "deleted": [
+    "(extended right-arm)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Continue",
+   "data": {
+    "note": "goal 8, step 1"
+   },
+   "seconds": 0.001
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(putdown water-bottle)",
+   "success": true,
+   "message": "(putdown water-bottle) succeeded",
+   "added": [
+    "(free right-hand)",
+    "(placed-at water-bottle park)"
+   ],
+   "deleted": [
+    "(holding water-bottle)",
+    "(in-hand water-bottle right-hand)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Continue",
+   "data": {
+    "note": "goal 8, step 2"
+   },
+   "seconds": 0.001
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(extendarm right-arm)",
+   "success": true,
+   "message": "(extendarm right-arm) succeeded",
+   "added": [
+    "(extended right-arm)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "(has-property lock graspable)"
+    ],
+    "note": "before (pickup lock): are its preconditions met?"
+   },
+   "seconds": 3.161
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "(has-property lock graspable)",
+     "answer": "false",
+     "value": false
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(pickup pencil)"
+    ],
+    "note": "goal 12, step 0"
+   },
+   "seconds": 26.112
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(pickup pencil)",
+   "success": true,
+   "message": "(pickup pencil) succeeded",
+   "added": [
+    "(holding pencil)",
+    "(in-hand pencil right-hand)"
+   ],
+   "deleted": [
+    "(free right-hand)",
+    "(placed-at pencil park)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "(poked lock pencil)"
+    ],
+    "note": "check after step 0 of goal 13"
+   },
+   "seconds": 26.213
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "(poked lock pencil)",
+     "answer": "false",
+     "value": false
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(modifyform chips)"
+    ],
+    "note": "goal 15, step 0"
+   },
+   "seconds": 23.039
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(modifyform chips)",
+   "success": true,
+   "message": "(modifyform chips) succeeded",
+   "added": [
+    "(in-state chips modified)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "(actor-at lock)",
+     "(has-property lock has-gap)"
+    ],
+    "note": "before (insertobjectintogap chips lock): are its preconditions met?"
+   },
+   "seconds": 2.868
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "(actor-at lock)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property lock has-gap)",
+     "answer": "true",
+     "value": true
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(moveto lock)"
+    ],
+    "note": "test of 'The lock needs to be physically poked or manipulated for the required effect.': preparing (insertobjectintogap chips lock)"
+   },
+   "seconds": 0.072
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(moveto lock)",
+   "success": true,
+   "message": "(moveto lock) succeeded",
+   "added": [
+    "(actor-at lock)"
+   ],
+   "deleted": [
+    "(actor-at park)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(insertobjectintogap chips lock)"
+    ],
+    "note": "test of 'The lock needs to be physically poked or manipulated for the required effect.'"
+   },
+   "seconds": 0.001
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(insertobjectintogap chips lock)",
+   "success": true,
+   "message": "(insertobjectintogap chips lock) succeeded",
+   "added": [
+    "(inserted chips lock)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(retractarm right-arm)"
+    ],
+    "note": "test of 'The lock needs to be physically poked or manipulated for the required effect.'"
+   },
+   "seconds": 0.005
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(retractarm right-arm)",
+   "success": true,
+   "message": "(retractarm right-arm) succeeded",
+   "added": [],
+   "deleted": [
+    "(extended right-arm)",
+    "(inserted chips lock)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "(actor-at blanket)",
+     "(actor-at chips)",
+     "(actor-at key)",
+     "(actor-at pencil)",
+     "(actor-at phone)",
+     "(actor-at sunglasses)",
+     "(actor-at water-bottle)",
+     "(has-property blanket flexible)",
+     "(has-property blanket long)",
+     "(has-property blanket sticky)",
+     "(has-property chips flexible)",
+     "(has-property chips long)",
+     "(has-property chips sticky)",
+     "(has-property key flexible)",
+     "(has-property key long)",
+     "(has-property key sticky)",
+     "(has-property lock flexible)",
+     "(has-property lock long)",
+     "(has-property lock sticky)",
+     "(has-property pencil flexible)",
+     "(has-property pencil long)",
+     "(has-property pencil sticky)",
+     "(has-property phone flexible)",
+     "(has-property phone long)",
+     "(has-property phone sticky)",
+     "(has-property sunglasses flexible)",
+     "(has-property sunglasses long)",
+     "(has-property sunglasses sticky)",
+     "(has-property water-bottle flexible)",
+     "(has-property water-bottle long)",
+     "(has-property water-bottle sticky)",
+     "(holding blanket)",
+     "(holding key)",
+     "(holding phone)",
+     "(holding sunglasses)",
+     "(placed-at blanket blanket)",
+     "(placed-at blanket chips)",
+     "(placed-at blanket key)",
+     "(placed-at blanket lock)",
+     "(placed-at blanket pencil)"
+    ],
+    "note": "before (connecttwoobjects chips lock): are its preconditions met?"
+   },
+   "seconds": 2.477
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "(actor-at blanket)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(actor-at chips)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(actor-at key)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(actor-at pencil)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(actor-at phone)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(actor-at sunglasses)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(actor-at water-bottle)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property blanket flexible)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property blanket long)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property blanket sticky)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property chips flexible)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property chips long)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property chips sticky)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property key flexible)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property key long)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property key sticky)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property lock flexible)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property lock long)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property lock sticky)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property pencil flexible)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property pencil long)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property pencil sticky)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property phone flexible)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property phone long)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property phone sticky)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property sunglasses flexible)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property sunglasses long)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property sunglasses sticky)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property water-bottle flexible)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property water-bottle long)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(has-property water-bottle sticky)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(holding blanket)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(holding key)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(holding phone)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(holding sunglasses)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(placed-at blanket blanket)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(placed-at blanket chips)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(placed-at blanket key)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(placed-at blanket lock)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(placed-at blanket pencil)",
+     "answer": "false",
+     "value": false
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(extendarm right-arm)"
+    ],
+    "note": "goal 13, step 1"
+   },
+   "seconds": 17.507
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(extendarm right-arm)",
+   "success": true,
+   "message": "(extendarm right-arm) succeeded",
+   "added": [
+    "(extended right-arm)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(insertobjectintogap pencil lock)"
+    ],
+    "note": "goal 13, step 3"
+   },
+   "seconds": 0.001
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(insertobjectintogap pencil lock)",
+   "success": true,
+   "message": "(insertobjectintogap pencil lock) succeeded",
+   "added": [
+    "(inserted pencil lock)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(retractarm right-arm)"
+    ],
+    "note": "test of 'The lock needs to be physically poked or manipulated for the required effect.'"
+   },
+   "seconds": 2.257
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(retractarm right-arm)",
+   "success": true,
+   "message": "(retractarm right-arm) succeeded",
+   "added": [],
+   "deleted": [
+    "(extended right-arm)",
+    "(inserted pencil lock)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(insertobjectintogap pencil lock)"
+    ],
+    "note": "test of 'The lock needs to be physically poked or manipulated for the required effect.'"
+   },
+   "seconds": 0.001
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(insertobjectintogap pencil lock)",
+   "success": true,
+   "message": "(insertobjectintogap pencil lock) succeeded",
+   "added": [
+    "(inserted pencil lock)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(extendarm right-arm)"
+    ],
+    "note": "goal 21, step 0"
+   },
+   "seconds": 24.256
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(extendarm right-arm)",
+   "success": true,
+   "message": "(extendarm right-arm) succeeded",
+   "added": [
+    "(extended right-arm)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(rotate right-hand)"
+    ],
+    "note": "goal 22, step 0"
+   },
+   "seconds": 2.252
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(rotate right-hand)",
+   "success": true,
+   "message": "(rotate right-hand) succeeded",
+   "added": [
+    "(rotated right-hand)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(retractarm right-arm)"
+    ],
+    "note": "goal 13, step 2"
+   },
+   "seconds": 0.006
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(retractarm right-arm)",
+   "success": true,
+   "message": "(retractarm right-arm) succeeded",
+   "added": [],
+   "deleted": [
+    "(extended right-arm)",
+    "(inserted pencil lock)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(insertobjectintogap chips lock)"
+    ],
+    "note": "goal 24, step 0"
+   },
+   "seconds": 19.75
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(insertobjectintogap chips lock)",
+   "success": true,
+   "message": "(insertobjectintogap chips lock) succeeded",
+   "added": [
+    "(inserted chips lock)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(rotate right-hand)"
+    ],
+    "note": "test of 'The chips remain in a modified form suitable for insertion'"
+   },
+   "seconds": 2.255
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(rotate right-hand)",
+   "success": true,
+   "message": "(rotate right-hand) succeeded",
+   "added": [],
+   "deleted": [
+    "(rotated right-hand)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(rotate right-hand)"
+    ],
+    "note": "test of 'The chips remain in a modified form suitable for insertion'"
+   },
+   "seconds": 0.0
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(rotate right-hand)",
+   "success": true,
+   "message": "(rotate right-hand) succeeded",
+   "added": [
+    "(rotated right-hand)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "GiveUp",
+   "data": {
+    "reason": "the step or call budget is spent"
+   },
+   "seconds": 0.001
+  }
+ ]
+}

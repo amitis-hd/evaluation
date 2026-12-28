@@ -1,0 +1,22 @@
+{
+ "id": "1632",
+ "prompt": "You noticed a persistent, musty smell in your room and would like to freshen it up, but your electric oil diffuser is out of commission. In your possession are a single, fresh mint tea bag, a small, shallow stainless-steel pot, a ripe, juicy orange, a rainbow-colored, scratch-free compact disc, a liter of distilled water, a worn, cotton sock, and some powdery cinnamon. Yet the pot can't boil large quantities of water due to its size and design. Considering these materials, how can you create a continuous, pleasantly smelling environment in your room?",
+ "source": "claude",
+ "assumptions": [
+  "Goal room-fresh: a steady pleasant scent, with no tending.",
+  "Fill the cotton sock with the cinnamon, the mint tea leaves and strips of orange peel (pour), tie it off and hang it up: a sachet that keeps releasing scent.",
+  "The small pot cannot simmer water for long (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup cinnamon)",
+  "(pickup sock)",
+  "(pour cinnamon sock)",
+  "(putdown sock)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A sock sachet of cinnamon, mint and peel scents the room."
+ ]
+}

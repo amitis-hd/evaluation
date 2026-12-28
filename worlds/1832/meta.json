@@ -1,0 +1,57 @@
+{
+  "id": "1832",
+  "prompt": "You're in the middle of making a monumental snowball to start building a snowman, but the snow texture is disappointingly dry and powdery. You have a large, already damp towel, a slightly rusty ice cream scoop, a large perforated plastic bag, a heavy gardening rake, a small bucket, and an empty spray bottle with a failing nozzle. How can you work tactfully with these somewhat challenging items to make a sizeable snowball?",
+  "source": "claude",
+  "assumptions": [
+    "Goal snowball-made: a packed core that rolls up into a big ball.",
+    "Wring the damp towel out over a patch of snow (twist) to moisten it, pack that into a hard core (press) and roll it, wetting more snow the same way.",
+    "Dry powder will not pack; the spray bottle fails (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup towel)",
+    "(twist towel)",
+    "(press snow)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Water wrung from the towel makes the snow pack."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup towel)",
+        "(twist towel)",
+        "(press snow)"
+      ],
+      "hidden_init_facts": [
+        "(ball-goal snow snowball-made)",
+        "(has-property bag graspable)",
+        "(has-property bucket container)",
+        "(has-property bucket graspable)",
+        "(has-property rake graspable)",
+        "(has-property rake heavy)",
+        "(has-property scoop graspable)",
+        "(has-property spray-bottle graspable)",
+        "(has-property towel absorbent)",
+        "(has-property towel graspable)",
+        "(wrings towel)"
+      ],
+      "oracle_only_predicates": [
+        "ball-goal",
+        "damp",
+        "wrings"
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "949",
+ "prompt": "You must cross a shallow pool of water but the bottom is filled with sharp rocks. You have a ski pole, a bird watching guide, a roll of tin foil, a sleeping bag, a lighter, and a hammock. The sleeping bag is a mummy-style one, which does not spread out widely enough to cover the pool. How do you get across without stepping on the rocks?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: you reach the far bank. Walking straight through cuts your feet on the rocks.",
+  "Lay the sleeping bag and the hammock end to end in the shallow water: together they pad a path across the rocks (the ski pole can help balance).",
+  "The sleeping bag alone does not cover the pool (as stated); tin foil tears on the rocks."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup sleeping-bag)",
+  "(pickup hammock)",
+  "(moveTo pool)",
+  "(putdown sleeping-bag)",
+  "(putdown hammock)",
+  "(moveTo far-bank)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The sleeping bag and the hammock together pad a path across."
+ ]
+}

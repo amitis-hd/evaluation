@@ -1,0 +1,71 @@
+{
+  "id": "1063",
+  "prompt": "You want to grow your own seedlings, but you don't have small pots. Tools available include a cup, a spoon, a marker, a roll of plastic wrap, a small kitchen knife, a pair of scissors, an egg carton, a plate, and a bottle of water. The seeds need to be planted very deep, deeper than the wells in an egg carton. How can you grow seedlings using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal seedlings-planted: the seeds are sown deep in soil in a pot that drains. There is soil to hand.",
+    "Poke drainage holes in the bottom of the cup with the knife (or scissors), fill it with soil and sow the seeds deep in it.",
+    "The egg carton's wells are too shallow (as stated); an undrained cup waterlogs the seeds."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup knife)",
+    "(pickup seeds)",
+    "(poke knife cup)",
+    "(moveTo cup)",
+    "(putOn seeds cup)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The cup is deep enough once it has drainage holes."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup knife)",
+        "(poke knife cup)",
+        "(pickup seeds)",
+        "(moveto cup)",
+        "(puton seeds cup)"
+      ],
+      "hidden_init_facts": [
+        "(deep-pot cup seeds seedlings-planted)",
+        "(has-property cup container)",
+        "(has-property cup graspable)",
+        "(has-property egg-carton container)",
+        "(has-property egg-carton graspable)",
+        "(has-property knife graspable)",
+        "(has-property knife sharp)",
+        "(has-property marker graspable)",
+        "(has-property plastic-wrap flexible)",
+        "(has-property plastic-wrap graspable)",
+        "(has-property plate graspable)",
+        "(has-property plate rigid)",
+        "(has-property scissors graspable)",
+        "(has-property scissors sharp)",
+        "(has-property seeds graspable)",
+        "(has-property seeds small)",
+        "(has-property spoon graspable)",
+        "(has-property water-bottle container)",
+        "(has-property water-bottle graspable)",
+        "(pierces knife)",
+        "(pierces scissors)"
+      ],
+      "oracle_only_predicates": [
+        "deep-pot",
+        "drained",
+        "pierces"
+      ]
+    }
+  }
+}

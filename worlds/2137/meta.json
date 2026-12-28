@@ -1,0 +1,23 @@
+{
+ "id": "2137",
+ "prompt": "You're planning to light up a fire in the camp but you only have one matchstick left and the wind is quite ferocious. You have a blunt knife, a plastic bag that is perforated, an empty glass jar with a tiny opening, a cotton beach towel that is quite damp, a tin can with sharp and rusty edges, and some paper trash that is not fully dry. How can you shield your matchstick from the wind and still light up the fire?",
+ "source": "claude",
+ "assumptions": [
+  "Goal fire-lit, with the single match.",
+  "Tear the paper into thin strips and crumple them loosely inside the tin can, whose walls block the wind (putOn); strike the match down inside the can and light the paper (useTool), then feed the flame. Mind the sharp rim.",
+  "The jar's mouth is too small and the bag is holed (as stated); out in the open the wind blows the match out."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup paper)",
+  "(pickup match)",
+  "(moveTo tin-can)",
+  "(putOn paper tin-can)",
+  "(useTool match)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The tin can is the windbreak."
+ ]
+}

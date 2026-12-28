@@ -1,0 +1,23 @@
+{
+ "id": "875",
+ "prompt": "You want to fill up balloons with water for a party game, but you don\u2019t have a faucet or a garden hose nearby. You do have a transistor radio, a sponge, a water bottle with a squeeze top, a plastic cup, a cooler with ice, a large bucket of water, a set of napkins, and a washing-up detergent bottle. However, the squeeze top of the water bottle is broken and cannot control the flow of the water. How can you fill the balloons using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal balloons-filled.",
+  "Fill the washing-up detergent bottle from the bucket (dab it in), then fit a balloon over its spout and squeeze: its nozzle gives a controlled stream.",
+  "The water bottle's broken top floods (as stated); the cup and the sponge cannot pour into a balloon's narrow neck."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup detergent-bottle)",
+  "(moveTo bucket)",
+  "(dab detergent-bottle bucket)",
+  "(moveTo balloons)",
+  "(pour detergent-bottle balloons)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The detergent bottle's nozzle fills the balloons."
+ ]
+}

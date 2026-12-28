@@ -1,0 +1,27 @@
+{
+ "id": "1431",
+ "prompt": "You have to do a pedicure but don't have any foot soak or a foot file. The items available are a hand wash, Epsom salt, warm water, a tub, baking soda, a quartz stone, a soft towel, a toothbrush, an unused sponge, and a hair dryer. The toothbrush has delicate bristles and the quartz stone has a splash of sharp edges. However, the quartz stone is too rough to use on the skin, the toothbrush bristles are too soft to remove any dead skin, and the sponge is too absorbent. How can you get a clean and fresh foot using these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the feet are clean and fresh (soaked, dead skin off, dried) without cutting the skin (broken).",
+  "Pour the warm water into the tub (with Epsom salt and hand wash) and soak the feet in it (press); scrub with a baking-soda paste (dab), then dry with the towel.",
+  "The quartz is too rough and cuts the skin, the toothbrush too soft, the sponge too absorbent (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup warm-water)",
+  "(pour warm-water tub)",
+  "(press tub)",
+  "(putdown warm-water)",
+  "(pickup baking-soda)",
+  "(dab baking-soda foot)",
+  "(putdown baking-soda)",
+  "(pickup towel)",
+  "(dab towel foot)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Soak, baking-soda scrub, towel dry."
+ ]
+}

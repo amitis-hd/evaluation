@@ -1,0 +1,24 @@
+{
+ "id": "1122",
+ "prompt": "You have a paper clip, a pair of scissors, a piece of paper, a staple remover, a pencil, a straw, a very short and tight rubber band, a small cup, a glue stick, a ruler, an eraser, a half-full water bottle, and a plastic fork. How can you transfer the water from the bottle to the cup without touching the bottle or pouring the water directly from the bottle into the cup?",
+ "source": "claude",
+ "assumptions": [
+  "Goal water-moved, without touching the bottle (picking it up forfeits) or pouring from it.",
+  "Dip the straw into the bottle, cap its top with a finger (press) to trap the water, lift it out and release it into the cup; repeat.",
+  "Picking the bottle up to pour breaks the rule."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup straw)",
+  "(moveTo water-bottle)",
+  "(insertObjectIntoGap straw water-bottle)",
+  "(press straw)",
+  "(moveTo cup)",
+  "(pour straw cup)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The straw used as a pipette moves the water."
+ ]
+}

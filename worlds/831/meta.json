@@ -1,0 +1,59 @@
+{
+  "id": "831",
+  "prompt": "You need to cut your pizza but don't have a pizza cutter. Available tools: a drinking glass, a credit card, a Swiss Army knife with a too small blade, and a pizza with a hard crust. How can you cut the pizza?",
+  "source": "claude",
+  "assumptions": [
+    "Goal pizza-cut: the pizza is cut into slices.",
+    "The small blade is too short to slice the pizza, but stabbed along the cut lines (poke) it breaks through the hard crust. The rim of the drinking glass, pressed down along the lines (dab), then cuts the rest.",
+    "The glass alone does not go through the hard crust; the credit card bends."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup knife)",
+    "(pickup glass)",
+    "(moveTo pizza)",
+    "(poke knife pizza)",
+    "(dab glass pizza)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The small blade breaks the crust; the glass rim finishes the cut."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup glass)",
+        "(pickup knife)",
+        "(poke knife pizza)",
+        "(dab glass pizza)"
+      ],
+      "hidden_init_facts": [
+        "(has-property credit-card graspable)",
+        "(has-property credit-card thin)",
+        "(has-property glass container)",
+        "(has-property glass graspable)",
+        "(has-property glass rigid)",
+        "(has-property knife graspable)",
+        "(has-property knife metal)",
+        "(has-property knife sharp)",
+        "(scores knife pizza)",
+        "(slices glass pizza pizza-cut)"
+      ],
+      "oracle_only_predicates": [
+        "crust-cut",
+        "scores",
+        "slices"
+      ]
+    }
+  }
+}

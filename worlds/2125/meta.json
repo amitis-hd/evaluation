@@ -1,0 +1,24 @@
+{
+ "id": "2125",
+ "prompt": "A mid-size cylindrical jar, filled to the brim with multi-colored pens, seems to have been sealed shut and doesn't budge to your efforts. To solve this dilemma, you have a robust-looking metal stapler, some elastic bands that have unfortunately lost their elasticity over time, a generous portion of different sizes of paperclips, a thick roll of duct tape which seems to have compromised adhesive properties due to high humidity levels in the room, a lightly worn leather shoe, and a stainless steel spoon with a long handle. How can you negotiate this stubborn jar open with the items available?",
+ "source": "claude",
+ "assumptions": [
+  "Goal jar-open.",
+  "Work the end of the steel spoon's handle under the lid's rim and lever gently in a few places to break the seal (insertObjectIntoGap), then twist the lid off (twist).",
+  "Twisted while sealed it does not budge (as stated); the dead elastic bands and damp tape give no grip (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup spoon)",
+  "(moveTo jar)",
+  "(insertObjectIntoGap spoon jar)",
+  "(putdown spoon)",
+  "(pickup jar)",
+  "(twist jar)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The spoon handle breaks the seal."
+ ]
+}

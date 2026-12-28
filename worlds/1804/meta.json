@@ -1,0 +1,24 @@
+{
+ "id": "1804",
+ "prompt": "You are stuck in a desert storm, and you need to create an emergency shelter. You have a small floral-patterned umbrella, a long but frail stick, a pair of blunt-end scissors, a hollow can, a bunch of small, round rocks, and a thin, fragile emergency blanket that tears easily. However, the blanket is not sufficient to provide shelter against the escalating wind and sand particles. How will you create your shelter?",
+ "source": "claude",
+ "assumptions": [
+  "Goal shelter-made: a low, covered spot out of the wind.",
+  "Scoop out a shallow trench to lie in, below the wind (dig), lay the blanket over it (putdown) and pin its edges down with the rocks so the wind cannot get under and tear it.",
+  "Above ground the wind tears the blanket (as stated); unweighted, it blows away; the frail stick and small umbrella cannot hold a tent."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup blanket)",
+  "(pickup rocks)",
+  "(moveTo hollow)",
+  "(dig)",
+  "(putdown blanket)",
+  "(putdown rocks)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A dug trench covered by the weighted blanket."
+ ]
+}

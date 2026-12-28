@@ -1,0 +1,65 @@
+{
+  "id": "701",
+  "prompt": "You accidentally drop a note deep into a tightly filled bookshelf and can't reach it with your hands. Available tools: a broom without bristles, a mouse pad, a retractable pen, a rolling pin, and a metal spatula. Here's the catch - the spatula is too wide for the narrow gaps between the books on the shelf. How will you retrieve the note?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: the note is retrieved.",
+    "Taking a few books off the shelf opens the space so the note can be reached. Or the slim pen fits between the books, and its clip catches the note to pull it up.",
+    "The spatula is too wide (as stated); the broom handle, rolling pin and mouse pad do not fit."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(moveTo bookshelf)",
+    "(pickup books)",
+    "(moveTo shelf-gap)",
+    "(pickup note)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Removing books frees the note; the pen fits the gap and can hook it."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(moveto books)",
+        "(pickup books)",
+        "(moveto shelf-gap)",
+        "(pickup note)"
+      ],
+      "hidden_init_facts": [
+        "(fits-gap pen shelf-gap)",
+        "(has-property books graspable)",
+        "(has-property broom graspable)",
+        "(has-property broom long)",
+        "(has-property broom rigid)",
+        "(has-property mouse-pad flexible)",
+        "(has-property mouse-pad graspable)",
+        "(has-property note graspable)",
+        "(has-property note thin)",
+        "(has-property pen graspable)",
+        "(has-property pen rigid)",
+        "(has-property pen thin)",
+        "(has-property rolling-pin graspable)",
+        "(has-property rolling-pin rigid)",
+        "(has-property spatula graspable)",
+        "(has-property spatula metal)",
+        "(has-property spatula thin)",
+        "(packs books shelf-gap)"
+      ],
+      "oracle_only_predicates": [
+        "fits-gap",
+        "packs"
+      ]
+    }
+  }
+}

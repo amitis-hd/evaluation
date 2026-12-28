@@ -1,0 +1,27 @@
+{
+ "id": "1873",
+ "prompt": "Your window is stuck halfway open and it's starting to rain. The handle is positioned high and you can't reach it. You have a pair of leather gloves, a bit cracked due to wear and tear; a skateboard with no wheels; a mop with a circular head, covered in microfiber strips, which can't reach between the window and its frame; a thin, flexible, metal coat hanger; a plush pair of slippers that provide no extended reach; and a cardboard box, pair of which the sides are a bit wilted from excessive use. How do you close the window?",
+ "source": "claude",
+ "assumptions": [
+  "Goal window-closed.",
+  "Bend the hanger into a hook (modifyForm), twist its end tightly round the end of the mop handle (wrapAround), reach up, hook the window handle and pull it down (extend, hook, retract), then push the window shut (press).",
+  "The mop alone has nothing to catch the handle with; the hanger alone is too short; slippers and box give no reach (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup hanger)",
+  "(modifyForm hanger)",
+  "(pickup mop)",
+  "(wrapAround hanger mop)",
+  "(moveTo handle)",
+  "(extendArm right-arm)",
+  "(hook mop handle)",
+  "(retractArm right-arm)",
+  "(press handle)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A hanger hook on the end of the mop pulls the handle down."
+ ]
+}

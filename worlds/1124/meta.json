@@ -1,0 +1,23 @@
+{
+ "id": "1124",
+ "prompt": "You have a rubber eraser, a magnet, a paper clip, a ruler, a piece of paper, a can opener, a pencil sharpener, a short string, a pen, a highlighter, a pair of scissors, a coin, and a glue stick. How can you determine if the coin is made of a magnetic material without directly touching it with the magnet?",
+ "source": "claude",
+ "assumptions": [
+  "Goal coin-tested: it is known whether the coin is magnetic, without the magnet touching it (direct contact forfeits).",
+  "Lay the sheet of paper over the coin and bring the magnet down on the paper (dab): if the coin is magnetic it lifts or drags with the paper.",
+  "Touching the coin with the magnet directly breaks the rule."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup magnet)",
+  "(pickup paper)",
+  "(moveTo coin)",
+  "(putOn paper coin)",
+  "(dab magnet paper)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The magnet through the paper tests the coin."
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "1871",
+ "prompt": "A precious diamond ring fell behind the heavy living room couch made of cast iron and Egyptian leather, and the gap is too narrow to fit your hand in. You have a small flashlight with dim light, a stunted umbrella with torn fabric, a long bendy plastic straw, a piece of thick string that is only a meter long, duct tape that has lost much of its stickiness, and a spaghetti spoon made of silicon with a curved handle that is too big to tape to the umbrella handle. How do you get the ring out?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the ring is back in hand.",
+  "Slide the spaghetti spoon, prong end first, down the narrow gap, catch the ring on a prong and draw it out (extend, hook, retract).",
+  "The umbrella is too bulky; the straw bends; the tape does not stick (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup spaghetti-spoon)",
+  "(moveTo couch-gap)",
+  "(extendArm right-arm)",
+  "(insertObjectIntoGap spaghetti-spoon couch-gap)",
+  "(hook spaghetti-spoon ring)",
+  "(retractArm right-arm)",
+  "(pickup ring)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The spaghetti spoon's prongs catch the ring."
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "1723",
+ "prompt": "You want to do a wall ball workout, but don't have a medicine ball. The available items are a deflated soccer ball, a lightweight foam ball, duct tape, several small and hard tennis balls, a thin fabric bag, fine-grain sand, and empty water bottles. The soccer ball has a hole in it, so it cannot maintain its shape when you put the sandbag in it. The duct tape is flimsy, so it cannot sustain extensive, heavy use. How can you prepare your own wall ball for exercise?",
+ "source": "claude",
+ "assumptions": [
+  "Goal ball-made: a heavy ball that keeps a round shape.",
+  "Fill the fabric bag with the sand (pour) and tie it, push it in through the soccer ball's hole as a weighted core, then pack the tennis balls in round it (insertObjectIntoGap) so the ball keeps its shape.",
+  "The sandbag alone leaves the ball misshapen (as stated); the foam ball is too light; the flimsy tape will not last (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup sand)",
+  "(pour sand fabric-bag)",
+  "(putdown sand)",
+  "(pickup fabric-bag)",
+  "(pickup tennis-balls)",
+  "(moveTo soccer-ball)",
+  "(insertObjectIntoGap fabric-bag soccer-ball)",
+  "(insertObjectIntoGap tennis-balls soccer-ball)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Sand core inside the ball, tennis balls packed round it."
+ ]
+}

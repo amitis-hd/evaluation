@@ -1,0 +1,28 @@
+{
+ "id": "1083",
+ "prompt": "You want to mount a curtain rod in your bedroom, but the available wall space is limited. The available items are a step ladder, a piece of rope, a pair of scissors, a pack of adhesive hooks, a small broomstick, curtain rings, a roll of double-sided tape, and a tension rod. However, the tension rod is too small compared to the wall's width. How can you successfully mount the curtain rod using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal rod-up: a line across the top of the window to hang the curtain rings on.",
+  "Set the step ladder under the spot, climb it, stick the adhesive hooks either side (dab), and tie the rope tight between them as a curtain wire.",
+  "The tension rod is too short and the broomstick too small (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup step-ladder)",
+  "(moveTo wall-top)",
+  "(putdown step-ladder)",
+  "(moveTo bedroom)",
+  "(pickup rope)",
+  "(pickup hooks)",
+  "(moveTo step-ladder)",
+  "(climbOnObject step-ladder)",
+  "(dab hooks wall-top)",
+  "(wrapAround rope hooks)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Adhesive hooks stuck up high hold a rope as the curtain rail."
+ ]
+}

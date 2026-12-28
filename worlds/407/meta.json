@@ -1,0 +1,60 @@
+{
+  "id": "407",
+  "prompt": "An iron is missing, and you have a shirt with a stubborn wrinkle. Tools available: a bottle of lotion, a kitchen pot with a lid, a pair of shoes, a hand towel, a toy ball, and a stack of books. The kitchen pot, though, is made of plastic material, so it can't be heated to drive the wrinkle out of the shirt. How can you rid your shirt of the wrinkle with no iron?",
+  "source": "claude",
+  "assumptions": [
+    "Goal wrinkle-gone: the wrinkle is pressed out.",
+    "Laid flat, with the heavy stack of books on top for a while, the shirt loses the wrinkle.",
+    "The plastic pot cannot be heated (as stated), the lotion would stain, and the rest is too light."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup books)",
+    "(moveTo shirt)",
+    "(putOn books shirt)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The stack of books presses the wrinkle out."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup books)",
+        "(moveto shirt)",
+        "(puton books shirt)"
+      ],
+      "hidden_init_facts": [
+        "(flattens books shirt wrinkle-gone)",
+        "(has-property books graspable)",
+        "(has-property books heavy)",
+        "(has-property lotion graspable)",
+        "(has-property lotion liquid)",
+        "(has-property pot container)",
+        "(has-property pot graspable)",
+        "(has-property pot-lid graspable)",
+        "(has-property shirt flexible)",
+        "(has-property shirt graspable)",
+        "(has-property shoes graspable)",
+        "(has-property towel absorbent)",
+        "(has-property towel graspable)",
+        "(has-property towel soft)",
+        "(has-property toy-ball graspable)",
+        "(has-property toy-ball soft)"
+      ],
+      "oracle_only_predicates": [
+        "flattens"
+      ]
+    }
+  }
+}

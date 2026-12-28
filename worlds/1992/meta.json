@@ -1,0 +1,62 @@
+{
+  "id": "1992",
+  "prompt": "The metal chalk holder in your classroom is jammed, and you need to write on a dusty chalkboard. The tools you currently have are a felt eraser of modest size, an assorted pack of rubber bands, a gray Swingline stapler, sharp rust-free scissors, and a roll of transparent Scotch tape. However, the rubber bands in the pack are either too small to hold the pale cylindrical chalk or too large that slip off the chalk. Moreover, they are of a single loop design, so they can't be entwined to wrap the chalk snugly. How can you invent a temporary chalk holder, considering this predicament?",
+  "source": "claude",
+  "assumptions": [
+    "Goal board-written: writing on the board with the chalk held cleanly.",
+    "Wrap several layers of the Scotch tape round the lower part of the chalk as a sleeve (wrapAround), leaving the tip bare, and write with it (dab).",
+    "The rubber bands are the wrong size and slip (as stated); the jammed holder is unusable (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup chalk)",
+    "(pickup tape)",
+    "(wrapAround tape chalk)",
+    "(moveTo chalkboard)",
+    "(dab chalk chalkboard)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A tape sleeve holds the chalk."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 33,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup chalk)",
+        "(pickup tape)",
+        "(wraparound tape chalk)",
+        "(dab chalk chalkboard)"
+      ],
+      "hidden_init_facts": [
+        "(chalk-of chalk)",
+        "(has-property chalk fragile)",
+        "(has-property chalk graspable)",
+        "(has-property eraser graspable)",
+        "(has-property rubber-bands graspable)",
+        "(has-property scissors graspable)",
+        "(has-property scissors sharp)",
+        "(has-property stapler graspable)",
+        "(has-property tape graspable)",
+        "(has-property tape sticky)",
+        "(sleeve tape)",
+        "(write-goal chalkboard board-written)"
+      ],
+      "oracle_only_predicates": [
+        "chalk-of",
+        "sleeve",
+        "sleeved",
+        "write-goal"
+      ]
+    }
+  }
+}

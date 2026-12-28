@@ -1,0 +1,21 @@
+{
+ "id": "469",
+ "prompt": "You accidentally dropped a glass in your kitchen, and small shards are scattered on the floor. Your vacuum cleaner is out of order. Tools available to you include a lint roller, a wet cloth, a pair of tongs, a sticky tape, and a broom with broken bristles. However, the glass was shattered into extremely fine pieces that are too small to be picked up by the sticky tape. How do you clean up the glass shards using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal shards-cleaned: the fine glass is off the floor.",
+  "Dabbing the wet cloth over the area picks up the fine shards, and so does rolling the lint roller over it (a stronger adhesive than tape).",
+  "The tape cannot pick them up (as stated), the broken broom leaves them behind, and the tongs are far too coarse."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup wet-cloth)",
+  "(moveTo shards)",
+  "(dab wet-cloth shards)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The wet cloth or the lint roller picks up the fine shards."
+ ]
+}

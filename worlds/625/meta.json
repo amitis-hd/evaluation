@@ -1,0 +1,63 @@
+{
+  "id": "625",
+  "prompt": "You have a corked wine bottle but no corkscrew. Tools available include: a too short pair of paperclips, a hammer with a broken head, a screw that is too short to reach the cork, a plastic bag, a pen, a frying pan, and a hair straightener. With these conditions, how will you open the bottle?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: the bottle is open enough to pour from.",
+    "Pressed hard with the pen, the cork slides down into the bottle.",
+    "The short screw and paper clips cannot pull it (as stated), the broken hammer is no help, and banging the bottle with the pan risks breaking it."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup pen)",
+    "(moveTo cork)",
+    "(poke pen cork)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The pen pushes the cork into the bottle."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup pen)",
+        "(moveto cork)",
+        "(poke pen cork)"
+      ],
+      "hidden_init_facts": [
+        "(cork-of cork bottle)",
+        "(has-property bottle container)",
+        "(has-property bottle fragile)",
+        "(has-property bottle graspable)",
+        "(has-property frying-pan graspable)",
+        "(has-property frying-pan heavy)",
+        "(has-property hair-straightener electric)",
+        "(has-property hair-straightener graspable)",
+        "(has-property hammer graspable)",
+        "(has-property paperclips graspable)",
+        "(has-property paperclips metal)",
+        "(has-property pen graspable)",
+        "(has-property pen rigid)",
+        "(has-property pen thin)",
+        "(has-property plastic-bag graspable)",
+        "(has-property screw graspable)",
+        "(has-property screw metal)",
+        "(pushes-in pen cork)"
+      ],
+      "oracle_only_predicates": [
+        "cork-of",
+        "pushes-in"
+      ]
+    }
+  }
+}

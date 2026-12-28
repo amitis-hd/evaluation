@@ -1,0 +1,22 @@
+{
+ "id": "862",
+ "prompt": "You need to level a shelf in your garage, but your spirit level is missing. All you have are a liter of water, a flashlight, a broom, two soda cans, a rigid and angular clear plastic tube, some duct tape, and a carpenter's square. The tube can't hold water across a distance without spilling. You need to level a shelf in your garage, but your spirit level is missing. How do you ensure the shelf is level?",
+ "source": "claude",
+ "assumptions": [
+  "Goal shelf-level. The shelf slopes slightly, but which way is not known until tested.",
+  "Lay a soda can on its side on the shelf: it rolls downhill and shows the slope (or pour a little water on it and watch it run). Then push the low end up into place (press).",
+  "Adjusting it without first finding the slope gets it no more level; the carpenter's square gives right angles, not level; the tube spills (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup soda-can-a)",
+  "(moveTo shelf)",
+  "(putOn soda-can-a shelf)",
+  "(press shelf)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The shelf slopes; a can laid on it, or water poured on it, shows which way."
+ ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "1940",
+  "prompt": "1940 In your luxury hotel suite, the air conditioner unit is chillingly too cold and there appears to be no way to adjust or temper the temperature. The room is quite large and the AC unit is mounted very high, making it unreachable.  You have a hard-shelled suitcase, a broadsheet newspaper, a compact hair dryer that only emits warm air, a small hand towel, a basic sewing kit, and a thin plastic wrapper from the in-room snacks. To add to your predicament, the AC remote is mysteriously missing. How can you comfortably adjust the temperature in your room?",
+  "source": "claude",
+  "assumptions": [
+    "Goal room-comfortable: the cold blast is cut down.",
+    "Stand the hard-shelled suitcase under the AC, climb on it, and tuck the folded broadsheet into the vent louvres (insertObjectIntoGap) to block most of the outflow.",
+    "The small warm hair dryer cannot heat a large room (as stated); from the floor the unit is out of reach (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup suitcase)",
+    "(moveTo ac)",
+    "(putdown suitcase)",
+    "(moveTo suite)",
+    "(pickup newspaper)",
+    "(fold newspaper)",
+    "(moveTo suitcase)",
+    "(climbOnObject suitcase)",
+    "(insertObjectIntoGap newspaper ac)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Standing on the suitcase, block the vent with folded newspaper."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup newspaper)",
+        "(moveto ac)",
+        "(moveto suitcase)",
+        "(climbonobject suitcase)",
+        "(fold newspaper)",
+        "(pickup suitcase)",
+        "(climbdown suitcase)",
+        "(moveto ac)",
+        "(putdown suitcase)",
+        "(moveto suitcase)",
+        "(climbonobject suitcase)",
+        "(insertobjectintogap newspaper ac)"
+      ],
+      "hidden_init_facts": [
+        "(deflector-when-folded newspaper)",
+        "(has-property ac has-gap)",
+        "(has-property hair-dryer graspable)",
+        "(has-property hand-towel graspable)",
+        "(has-property newspaper flexible)",
+        "(has-property newspaper graspable)",
+        "(has-property newspaper large)",
+        "(has-property sewing-kit graspable)",
+        "(has-property suitcase graspable)",
+        "(has-property suitcase supports-weight)",
+        "(has-property wrapper graspable)",
+        "(vent-goal ac room-comfortable)"
+      ],
+      "oracle_only_predicates": [
+        "deflector-when-folded",
+        "vent-goal"
+      ]
+    }
+  }
+}

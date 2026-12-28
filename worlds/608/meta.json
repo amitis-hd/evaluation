@@ -1,0 +1,28 @@
+{
+ "id": "608",
+ "prompt": "You need to water a tall plant that's hard to reach, but you don't have a watering can with a long neck. Items available: garden hose, large soda bottle, duct tape, and a ladder. However, the garden hose has some small holes, causing water leakage. How will you water the plant using these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: water reaches the plant's soil; the plant is too tall to water from the ground with a bottle.",
+  "Either fill the soda bottle at the tap, set the ladder by the plant, climb it and pour; or wrap the holes in the hose with duct tape and spray the plant from the ground.",
+  "The unpatched hose leaks too much to reach the top of the plant."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup soda-bottle)",
+  "(pickup ladder)",
+  "(moveTo tap)",
+  "(dab soda-bottle tap)",
+  "(moveTo plant)",
+  "(putdown ladder)",
+  "(moveTo ladder)",
+  "(climbOnObject ladder)",
+  "(pour soda-bottle plant)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The tap gives water; standing on the ladder by the plant, you can pour into it.",
+  "Duct tape seals the hose, which then sprays up to the plant."
+ ]
+}

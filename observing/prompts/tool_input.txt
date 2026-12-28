@@ -1,0 +1,25 @@
+Write the input for one recovery tool. Answer with one JSON object only, in the tool's format.
+
+Tool: {tool}
+What it does: {description}
+
+Input format:
+{format}
+
+Why you chose it:
+{explanation}
+
+What happens after the tools run: {afterwards}
+
+Results of the tools that already ran in this recovery:
+{previous}
+
+Failure report:
+{report}
+
+What the robot believes now (PDDL problem; facts not listed are unknown, not false):
+{problem}
+
+Use names exactly as they appear in the domain and the report.
+
+{feedback}

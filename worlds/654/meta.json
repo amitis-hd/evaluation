@@ -1,0 +1,29 @@
+{
+ "id": "654",
+ "prompt": "4. You accidentally dropped your gold ring in a tiny narrow gap between your wooden floorboards. At disposal: a magnet, a shoelace, a strip of duct tape, a thin notebook, a hairdryer, a fine paintbrush, a piece of gum, and some twine. The flooring is rough and the gap between the boards is really narrow and deep. What's the resolution?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the ring is back in hand.",
+  "Only the twine or the fine paintbrush fits down the gap. With chewed gum (modifyForm) stuck on its end, it picks the ring up and draws it out.",
+  "Gold is not magnetic; duct tape, the notebook and the shoelace do not fit; unchewed gum does not stick."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup gum)",
+  "(modifyForm gum)",
+  "(pickup twine)",
+  "(connectTwoObjects twine gum)",
+  "(putdown gum)",
+  "(moveTo floor-gap)",
+  "(insertObjectIntoGap twine floor-gap)",
+  "(extendArm right-arm)",
+  "(hook twine ring)",
+  "(retractArm right-arm)",
+  "(pickup ring)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Only twine or the paintbrush fits; chewed gum on its end picks the ring up."
+ ]
+}

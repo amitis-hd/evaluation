@@ -1,0 +1,23 @@
+{
+ "id": "1904",
+ "prompt": "Your gourmet strawberry ice cream has hardened significantly, and you're having trouble scooping it out for your eager guests. All you have is a stainless-steel ladle, a rusty can opener, a marble cheese slicer, a coffee mug made of plastic, and a heavy-duty garlic press. However, the plastic coffee mug is thin and cannot handle heat without deforming. How can you serve the ice cream without it melting completely or struggling to scoop it?",
+ "source": "claude",
+ "assumptions": [
+  "Goal ice-cream-served: neat scoops, the tub not left to melt.",
+  "Run the steel ladle under the hot tap (dab) and scoop with the warm ladle (dab), rewarming it between scoops.",
+  "Hot water in the plastic mug deforms it (as stated); a cold ladle will not cut the hard ice cream."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup ladle)",
+  "(moveTo tap)",
+  "(dab ladle tap)",
+  "(moveTo ice-cream)",
+  "(dab ladle ice-cream)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A ladle warmed under the hot tap scoops it."
+ ]
+}

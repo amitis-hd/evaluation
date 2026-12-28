@@ -1,0 +1,29 @@
+{
+ "id": "1140",
+ "prompt": "How to fry an egg with only a campfire? I only have the following ingredients: an egg, and seasoning, cooking oil plus a can of beer, some sausages and a head of lettuce. I have the following utilities: a tent, firewood, matches, a collapsible water container, a campfire spot, a metal camping skillet, a camping chair, a metal spatula, and a solar charger. It's a windy day and the matches can't stay lit long enough to start the fire. No other things are available. How will you fry the egg?",
+ "source": "claude",
+ "assumptions": [
+  "Goal egg-fried.",
+  "Set the camping chair up as a windbreak by the fire spot (or pitch the tent upwind), then strike the matches in its lee (useTool) to light the firewood; set the skillet on the fire and fry the egg in it.",
+  "In the open wind the matches go out (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup chair)",
+  "(putdown chair)",
+  "(pickup matches)",
+  "(useTool matches)",
+  "(putdown matches)",
+  "(pickup skillet)",
+  "(pickup egg)",
+  "(moveTo firewood)",
+  "(putOn skillet firewood)",
+  "(moveTo skillet)",
+  "(putOn egg skillet)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A windbreak lets the matches light the fire."
+ ]
+}

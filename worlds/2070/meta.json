@@ -1,0 +1,24 @@
+{
+ "id": "2070",
+ "prompt": "You are out enjoying a sunny picnic in the park when a round, lightweight plastic ball gets tangled in a tree. The branches are dense and cluttered, making it impossible to throw anything through to knock the ball down. Your picnic supplies include a family-sized, foil-sealed bag of potato chips; a 10-meter long, sturdy rope; a 1-liter empty water bottle; a broom with a 5 ft long wooden handle and soft, synthetic bristles; a 9-inch diameter, lightweight, orange frisbee; and a large, cotton picnic blanket with waterproof backing. What can you do to retrieve the ball with these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the ball is back in hand.",
+  "Reach up with the 5 ft broom handle through the gaps and poke the light ball free (sweep), catching it as it drops.",
+  "Nothing can be thrown through the dense branches (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup broom)",
+  "(moveTo ball)",
+  "(extendArm right-arm)",
+  "(sweep right-arm)",
+  "(putdown broom)",
+  "(pickup ball)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The long broom handle pokes the ball down."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "1951",
+ "prompt": "You're outside enjoying a concert in the park, but you need to leave your spot for a while. You have a radio, an umbrella, a backpack, a bag of chips, and a beach blanket. However, it's an extremely windy day and your umbrella, being lightweight and flimsy, isn't likely to stay put. Furthermore, your radio is a vintage model of significant value, and your backpack contains important personal items. Losing either would be catastrophic. How do you effectively retain your spot?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the spot stays marked while you are away, and the radio and backpack go with you (left behind = lost, broken).",
+  "Spread the blanket on the spot, close the umbrella (fold) and drive its tip through the blanket into the ground as a peg (insertObjectIntoGap) so the wind cannot lift it; take the valuables with you.",
+  "An open umbrella blows away (as stated); leaving the radio or backpack risks losing them (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup blanket)",
+  "(pickup umbrella)",
+  "(moveTo spot)",
+  "(putdown blanket)",
+  "(fold umbrella)",
+  "(insertObjectIntoGap umbrella spot)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The closed umbrella pegs the blanket down."
+ ]
+}

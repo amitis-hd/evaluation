@@ -1,0 +1,22 @@
+{
+ "id": "2110",
+ "prompt": "You wish to film a bubbling science experiment for your project, but you don't have a sturdy smartphone tripod. The resources available to you are a desk lamp with a flexible stem, large rubber bands used for packing, a box of thumbtacks with sharp points, a roll of grey duct tape, a wire coat hanger made from a stiff metal, and a tall stack of textbooks with rough cover surfaces, slightly flexible due to the pile height. The stack of textbooks is not steady, and there is a high danger of it toppling due to the slightest movement or wind. One hand needs to be devoted to handling the experiment. How can you film your experiment hands-free, ensuring your smartphone stays stable and safe?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the experiment is filmed hands-free, and the phone does not fall (broken).",
+  "Strap the phone to the head of the flexible desk lamp with the big rubber bands (connectTwoObjects), bend the stem to aim it at the experiment, let go (putdown) and tap record (press).",
+  "On the tottering textbooks the phone falls (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup phone)",
+  "(connectTwoObjects phone lamp)",
+  "(putdown phone)",
+  "(press phone)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The flexible lamp is the tripod."
+ ]
+}

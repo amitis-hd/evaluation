@@ -1,0 +1,21 @@
+{
+ "id": "1415",
+ "prompt": "You're preparing a beach picnic, but realize you forgot the tongs to flip your burgers on the grill. The only additional items you have are a Chinese paper fan, a bag of seashells, a kite, hulking metal coat hangers too thick to shape by hand, a thin roll of baking foil, a partially deflated beach ball, sunblock lotion SPF 100, a smartphone, and a pair of industrial safety gloves that quickly overheat and melt when exposed to a heat source. How can you invent a tool to flip the burgers effectively?",
+ "source": "claude",
+ "assumptions": [
+  "Goal burgers-flipped.",
+  "Fold the foil over on itself many times into a stiff flat paddle (fold) and slide it under each burger to flip it (dab).",
+  "Single foil is too thin; the hangers cannot be shaped (as stated); the gloves melt (as stated); the burgers are too hot to pick up."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup foil)",
+  "(fold foil)",
+  "(dab foil burgers)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Foil folded into many layers is a spatula."
+ ]
+}

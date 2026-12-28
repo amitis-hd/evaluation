@@ -1,0 +1,24 @@
+{
+ "id": "1953",
+ "prompt": "You are enjoying a peaceful picnic and notice a small bee is stuck in a tiny hole in the tree. In your picnic basket, you have a slim straw made of biodegradable material, a spoon with a somewhat sharp edge, a tiny ice cube that is quickly melting under the hot summer sun, a piece of strong but rough hemp string, and a paperclip that is rusted and bent out of shape. The ice cube is quite small so it may melt before the bee has a chance to slow down. Using the spoon or the sharply bent paperclip might potentially injure the bee. How can you safely and swiftly free the bee without causing it harm?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the bee is out of the hole and unhurt (broken).",
+  "Hold the slim straw at the hole and ease it in gently so the bee climbs onto it (insertObjectIntoGap, hook), then draw it slowly out (retract) and let the bee fly off.",
+  "The sharp spoon and bent paperclip could hurt the bee (as stated); the ice melts too fast (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup straw)",
+  "(moveTo tree-hole)",
+  "(extendArm right-arm)",
+  "(insertObjectIntoGap straw tree-hole)",
+  "(hook straw bee)",
+  "(retractArm right-arm)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The bee climbs out on the straw."
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "1917",
+ "prompt": "In the middle of a reading marathon, the small screw on your eyeglasses loosens off and needs tightening, but you lack an appropriately sized screwdriver. On your table lie a pair of tweezers with some stickiness on the tip, a potato peeler with a thick roundish blade, a full set of round handle kitchen knives, an old bronze coin, a key with embellishments, and a ballpoint pen. The kitchen knife has a too thick and blunt blade to fit into the minuscule screw head and the tweezers are too rusted coupled with stickiness to close at the tip. How could you manage to fix your glasses?",
+ "source": "claude",
+ "assumptions": [
+  "Goal glasses-fixed: the screw is tight.",
+  "Fit the potato peeler's pointed eye-removing tip into the tiny screw slot (insertObjectIntoGap) and turn it (twist).",
+  "The knives are too thick (as stated); the coin and key edges are far too big for the screw."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup peeler)",
+  "(moveTo screw)",
+  "(insertObjectIntoGap peeler screw)",
+  "(twist peeler)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The peeler's eye-remover tip fits the screw."
+ ]
+}

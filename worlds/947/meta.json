@@ -1,0 +1,24 @@
+{
+ "id": "947",
+ "prompt": "The voice-guided directions through the cave are getting muffled due to water dripping from the ceiling on your smartphone. You have a safety pin, a power bank, an emergency whistle, a travel journal, a string, and a Ziploc bag. The Ziploc bag has a small hole in it. How can you keep your smartphone dry and workable?",
+ "source": "claude",
+ "assumptions": [
+  "Goal phone-dry: the phone stays dry and its voice directions can still be heard through the plastic.",
+  "Twist the corner of the Ziploc that has the hole in it shut (twist), then seal the phone inside.",
+  "In the bag with its hole open, drips get in; the journal soaks through."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup ziploc)",
+  "(twist ziploc)",
+  "(putdown ziploc)",
+  "(pickup smartphone)",
+  "(moveTo ziploc)",
+  "(putOn smartphone ziploc)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Twisting the holed corner shut makes the bag watertight."
+ ]
+}

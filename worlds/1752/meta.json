@@ -1,0 +1,26 @@
+{
+ "id": "1752",
+ "prompt": "You're packing your range of china dolls for removal, but you're out of foam peanuts. You have cling wrap, beautifully-embroidered clothes, sturdy cardboard boxes, scented tissue paper, multi-colored rubber bands, shiny wrapping paper, and rice-filled socks with fun prints. The dolls boast intricate, fine details that could falsely be portrayed as etched by the coarse fabric of the detailed clothes. How can you safely package the china dolls?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the dolls are boxed, cushioned and unmarked (broken = scratched or chipped).",
+  "Wrap each doll in the soft tissue paper, lay them in the sturdy box, and pack the rice-filled socks round them so nothing moves.",
+  "The coarse embroidered clothes scratch the fine details (as stated); unpadded, the dolls knock together."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup tissue-paper)",
+  "(wrapAround tissue-paper dolls)",
+  "(putdown tissue-paper)",
+  "(pickup dolls)",
+  "(pickup rice-socks)",
+  "(moveTo boxes)",
+  "(putOn dolls boxes)",
+  "(putOn rice-socks boxes)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Tissue paper, then rice socks as padding in the box."
+ ]
+}

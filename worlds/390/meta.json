@@ -1,0 +1,76 @@
+{
+  "id": "390",
+  "prompt": "A small family of rodents has made a nest in your living room couch's lining. Tools available: a pair of tongs, a golf club, a feather duster, a piece of string, a shoebox, a jar of peanuts, a plastic water bottle, a candle, a notebook, and a pencil eraser. The rodents are peanut allergic. How do you remove them without harming them?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: the rodents end up in the shoebox, unharmed (broken = harmed).",
+    "Gently prodded with the soft feather duster, held in the hand, they run out into a box set by the opening.",
+    "The golf club and the tongs hurt them; peanuts harm them, so the peanuts are no bait."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup shoebox)",
+    "(pickup duster)",
+    "(moveTo lining)",
+    "(putdown shoebox)",
+    "(insertObjectIntoGap duster lining)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The feather duster coaxes them out into the box.",
+    "The golf club, the tongs and peanuts harm them."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup duster)",
+        "(pickup shoebox)",
+        "(moveto lining)",
+        "(putdown shoebox)",
+        "(insertobjectintogap duster lining)"
+      ],
+      "hidden_init_facts": [
+        "(coaxes duster rodents)",
+        "(harms golf-club rodents)",
+        "(harms peanuts rodents)",
+        "(harms tongs rodents)",
+        "(has-property candle graspable)",
+        "(has-property candle hot)",
+        "(has-property duster graspable)",
+        "(has-property duster long)",
+        "(has-property duster soft)",
+        "(has-property eraser graspable)",
+        "(has-property golf-club graspable)",
+        "(has-property golf-club long)",
+        "(has-property golf-club metal)",
+        "(has-property golf-club rigid)",
+        "(has-property lining has-gap)",
+        "(has-property notebook graspable)",
+        "(has-property peanuts graspable)",
+        "(has-property shoebox container)",
+        "(has-property shoebox graspable)",
+        "(has-property shoebox openable)",
+        "(has-property string flexible)",
+        "(has-property string graspable)",
+        "(has-property tongs graspable)",
+        "(has-property tongs metal)",
+        "(has-property water-bottle container)",
+        "(has-property water-bottle graspable)"
+      ],
+      "oracle_only_predicates": [
+        "coaxes",
+        "harms"
+      ]
+    }
+  }
+}

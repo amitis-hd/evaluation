@@ -1,0 +1,28 @@
+{
+ "id": "1967",
+ "prompt": "You need to cool a bottle of champagne quickly for a last-minute celebration, but you don't have any ice. However, you do have some rock salt, a hole-free plastic bag, a freezer crammed with food, a dry sponge, paper towels which are thin, and a ceramic bowl filled with fruits. Paradoxically, the freezer is ice-filled but doesn't have enough space for the champagne bottle, the bowl is already occupied, and the sponge, even when soaked in cold water, cannot be refrigerated due to its large size. What could you do?",
+ "source": "claude",
+ "assumptions": [
+  "Goal champagne-cold, quickly.",
+  "Take ice out of the freezer into the plastic bag (putOn), add the rock salt and a little water (pour), and wrap the bag of salted ice round the bottle (wrapAround); the salt brine chills it within minutes.",
+  "There is no room in the freezer or bowl and the sponge is too big (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(moveTo freezer)",
+  "(pickup ice)",
+  "(moveTo bag)",
+  "(putOn ice bag)",
+  "(moveTo kitchen)",
+  "(pickup rock-salt)",
+  "(pour rock-salt bag)",
+  "(putdown rock-salt)",
+  "(pickup bag)",
+  "(wrapAround bag champagne)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Freezer ice with rock salt in the bag, wrapped round the bottle."
+ ]
+}

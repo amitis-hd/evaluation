@@ -1,0 +1,73 @@
+{
+  "id": "1011",
+  "prompt": "You need to start a small water flow on top of a hill to observe the erosion patterns, but there is no natural water source nearby. Tools available: a hammer, a bucket, a big plastic bottle filled with water, a nail, duct tape, a shovel, a rope, an empty paint can, and a long garden hose with one end sealed. However, the hose is crimped or damaged, preventing water from flowing evenly down the hill. How can you perform this task using these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal flow-started: a small, steady trickle runs down from the hilltop.",
+    "Punch a hole near the base of the full plastic bottle with the nail (poke), carry it to the top and set it down: it lets out a steady trickle.",
+    "The crimped hose gives no even flow (as stated); pouring dumps the water in one gush."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup nail)",
+    "(pickup water-bottle)",
+    "(poke nail water-bottle)",
+    "(putdown nail)",
+    "(moveTo hilltop)",
+    "(putdown water-bottle)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A nail hole in the bottle gives a steady trickle."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup nail)",
+        "(poke nail water-bottle)",
+        "(pickup water-bottle)",
+        "(moveto hilltop)",
+        "(putdown water-bottle)"
+      ],
+      "hidden_init_facts": [
+        "(drips-when-pierced water-bottle)",
+        "(has-property bucket container)",
+        "(has-property bucket graspable)",
+        "(has-property duct-tape graspable)",
+        "(has-property duct-tape sticky)",
+        "(has-property hammer graspable)",
+        "(has-property hammer heavy)",
+        "(has-property hose graspable)",
+        "(has-property hose long)",
+        "(has-property nail graspable)",
+        "(has-property nail sharp)",
+        "(has-property nail small)",
+        "(has-property paint-can container)",
+        "(has-property paint-can graspable)",
+        "(has-property rope flexible)",
+        "(has-property rope graspable)",
+        "(has-property shovel graspable)",
+        "(has-property water-bottle container)",
+        "(has-property water-bottle graspable)",
+        "(has-property water-bottle large)",
+        "(hilltop-of hilltop flow-started)",
+        "(pierces nail)"
+      ],
+      "oracle_only_predicates": [
+        "drips-when-pierced",
+        "hilltop-of",
+        "pierces"
+      ]
+    }
+  }
+}

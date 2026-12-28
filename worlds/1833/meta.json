@@ -1,0 +1,21 @@
+{
+ "id": "1833",
+ "prompt": "You want to remove lightweight, sticky snow from a metal swing to allow for safe play, but you don't have a shovel. You have an extension cord that is too short (only about 3 feet long) to reach the swing, a plastic bucket with a small hole at the bottom, a long broomstick that is somewhat flexible, a simple dust pan with no handle, a large tarp that is partially ripped, and a hairdryer that only works on a low setting. How can you clear the snow from the swing?",
+ "source": "claude",
+ "assumptions": [
+  "Goal swing-clear.",
+  "Knock the snow off the chains and frame with the broomstick, and scrape the seat clean with the dust pan (dab).",
+  "The hairdryer's cord does not reach (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup dust-pan)",
+  "(moveTo swing)",
+  "(dab dust-pan swing)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The broomstick and dust pan clear the snow."
+ ]
+}

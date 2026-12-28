@@ -1,0 +1,25 @@
+{
+ "id": "1860",
+ "prompt": "You are exploring through a zoo, and there's a giraffe that requires feeding. However, the sturdy ladder used to reach the giraffe\u2019s height passed its prime time and lay broken. Thankfully, you have a coil of strong hemp rope, a sturdy metallic bucket, a polished long wooden plank, a neon hoop, an incredibly light bamboo stick that lacks robustness, a deflated soccer ball, and a basket full of fresh vegetables. The long stick droops pathetically under the weight of a filled bucket and thus can't be relied upon. What's the best solution to feed the giraffe without causing it discomfort?",
+ "source": "claude",
+ "assumptions": [
+  "Goal giraffe-fed: food offered at the giraffe's head height. The broken ladder lies by the enclosure.",
+  "Put the vegetables in the bucket, lash the bucket to one end of the long sturdy plank with the hemp rope (connectTwoObjects), and raise the plank, resting it on the fence top, so the bucket reaches the giraffe's mouth (useTool).",
+  "The bamboo droops under a filled bucket (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup vegetables)",
+  "(moveTo bucket)",
+  "(putOn vegetables bucket)",
+  "(moveTo zoo)",
+  "(pickup plank)",
+  "(connectTwoObjects plank bucket)",
+  "(useTool plank)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The bucket lashed to the plank is raised to the giraffe."
+ ]
+}

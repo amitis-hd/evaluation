@@ -1,0 +1,58 @@
+{
+  "id": "1051",
+  "prompt": "You need a magnifying glass for your school science fair project to show small details of botanical samples, but you\u2019ve forgotten yours. You have a paperclip, a balloon that is already inflated with air and has a tiny hole in it, some plastic wrap, a rubber band, some water, a cardboard and cookies. How can you create a makeshift magnifying glass with these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal lens-made: something that magnifies the samples.",
+    "Bend the end of the paperclip into a tiny round loop (modifyForm) and dip it in the water (dab): the drop that clings in the loop is a strong lens.",
+    "A straight paperclip holds no drop; the leaky balloon and flat plastic wrap do not magnify."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup paperclip)",
+    "(modifyForm paperclip)",
+    "(dab paperclip water)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A water drop in a paperclip loop is a lens."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup paperclip)",
+        "(modifyform paperclip)",
+        "(dab paperclip water)"
+      ],
+      "hidden_init_facts": [
+        "(has-property balloon graspable)",
+        "(has-property cardboard graspable)",
+        "(has-property cardboard rigid)",
+        "(has-property cookies graspable)",
+        "(has-property paperclip graspable)",
+        "(has-property paperclip metal)",
+        "(has-property paperclip thin)",
+        "(has-property plastic-wrap flexible)",
+        "(has-property plastic-wrap graspable)",
+        "(has-property plastic-wrap thin)",
+        "(has-property rubber-band flexible)",
+        "(has-property rubber-band graspable)",
+        "(has-property water liquid)",
+        "(lens-when-modified paperclip water lens-made)"
+      ],
+      "oracle_only_predicates": [
+        "lens-when-modified"
+      ]
+    }
+  }
+}

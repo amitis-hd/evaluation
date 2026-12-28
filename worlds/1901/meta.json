@@ -1,0 +1,21 @@
+{
+ "id": "1901",
+ "prompt": "You spotted a snake in your garden but you're out of snake repellent. You have a squirt bottle, garlic, an umbrella, mothballs, a loud whistle, and a broom. However, the snake in question prefers a more urban habitat and is used to noise pollution, making the sound of the whistle less effective and it is a snake species that is not repelled by the smell of garlic. The broom bristles are soft and the umbrella has a torn fabric. How do you attempt to repel the snake?",
+ "source": "claude",
+ "assumptions": [
+  "Goal snake-gone: the snake leaves the garden. The squirt bottle has water in it.",
+  "From a safe distance, squirt the snake with water (useTool) until it moves off; or nudge it gently away with the long soft broom (dab).",
+  "The whistle and garlic do not work on it (as stated); mothballs are toxic and do not repel snakes."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup squirt-bottle)",
+  "(moveTo snake)",
+  "(useTool squirt-bottle)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A water squirt or a gentle broom nudge drives it off."
+ ]
+}

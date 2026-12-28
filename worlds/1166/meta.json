@@ -1,0 +1,25 @@
+{
+ "id": "1166",
+ "prompt": "One of the legs of your kitchen table is loose but you don't have any wood glue. You have a ball of yarn, a butter knife, some chewing gum that is sugar-free and doesn't get sticky enough to hold the table leg in place, a thick book, a roll of twine, a mop, and a bottle of cooking oil. How can you fix the table leg?",
+ "source": "claude",
+ "assumptions": [
+  "Goal leg-fixed: the leg sits tight in its socket again.",
+  "Pull the loose leg out (pluck), wind twine (or yarn) tightly round its end to pack it, and push it back into the socket (insertObjectIntoGap): it now fits snugly.",
+  "The gum is not sticky enough (as stated); pushed back bare, the leg is as loose as before."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup twine)",
+  "(moveTo table)",
+  "(pluck table-leg)",
+  "(pickup table-leg)",
+  "(wrapAround twine table-leg)",
+  "(moveTo socket)",
+  "(insertObjectIntoGap table-leg socket)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Twine or yarn wound round the leg's end packs the joint."
+ ]
+}

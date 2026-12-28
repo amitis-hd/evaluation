@@ -1,0 +1,62 @@
+{
+  "id": "602",
+  "prompt": "One of your drawer handles broke off, and you need to open it. On hand, you have: a fork, a suction cup, a strong magnet, a thick shoelace and a paper clip. The problem is that the drawer is flush with the cabinet, leaving no space to insert a fork or paperclip. How to solve this problem?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: the drawer is pulled open.",
+    "The drawer front is smooth wood: the suction cup, pressed onto it (dab) and pulled (extend, then retract the arm), opens it.",
+    "There is no gap for the fork or the paper clip (as stated); the magnet does not hold on wood; the shoelace has nothing to tie to."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup suction-cup)",
+    "(moveTo drawer)",
+    "(extendArm right-arm)",
+    "(dab suction-cup drawer)",
+    "(retractArm right-arm)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The suction cup grips the drawer front; the magnet does not."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(extendarm left-arm)",
+        "(pickup suction-cup)",
+        "(moveto drawer)",
+        "(hook suction-cup drawer)",
+        "(retractarm left-arm)"
+      ],
+      "hidden_init_facts": [
+        "(flush drawer)",
+        "(grips suction-cup drawer)",
+        "(has-property drawer rigid)",
+        "(has-property fork graspable)",
+        "(has-property fork metal)",
+        "(has-property magnet graspable)",
+        "(has-property paper-clip graspable)",
+        "(has-property paper-clip metal)",
+        "(has-property paper-clip thin)",
+        "(has-property shoelace flexible)",
+        "(has-property shoelace graspable)",
+        "(has-property shoelace long)",
+        "(has-property suction-cup graspable)"
+      ],
+      "oracle_only_predicates": [
+        "flush",
+        "grips"
+      ]
+    }
+  }
+}

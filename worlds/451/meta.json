@@ -1,0 +1,21 @@
+{
+ "id": "451",
+ "prompt": "You just baked cookies, but your oven mitts and tongs are nowhere to be found, and the baking sheet is still too hot to touch. Armed with a magazine, a silicone baking mat, a dish towel, a hot water bottle, and a plastic cutting board you need to come up with a solution. However, the dish towel is wet. How would you go about removing the hot baking sheet from the oven?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the baking sheet is out of the oven.",
+  "The silicone baking mat is heat-proof and works as a pot holder; the magazine does too, folded thick, for a few seconds.",
+  "A wet towel passes the heat straight through (steam burns); the plastic cutting board would melt, and the hot water bottle is no help."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup silicone-mat)",
+  "(moveTo oven)",
+  "(pickup baking-sheet)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The silicone mat, or the magazine folded thick, protects the hand from the hot sheet."
+ ]
+}

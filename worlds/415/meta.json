@@ -1,0 +1,64 @@
+{
+  "id": "415",
+  "prompt": "A potted plant in your garden has become root-bound, but you don't have a suitable larger pot to transfer it to. Items available include a lunch bag, a wooden ruler that is too thick to pierce through plastic, a wicker basket, a transparent plastic storage container, and an ice bucket. The plant requires good drainage to grow. How can you repot the plant using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal plant-repotted: the plant is in a roomier container that drains.",
+    "The wicker basket is roomy, and water drains through its weave.",
+    "The plastic storage container and the ice bucket hold water and cannot be pierced (as stated); the lunch bag is too small and flimsy."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(moveTo old-pot)",
+    "(pickup plant)",
+    "(moveTo basket)",
+    "(putOn plant basket)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Only the wicker basket both fits the roots and drains."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(moveto basket)",
+        "(moveto plant)",
+        "(pickup plant)",
+        "(moveto basket)",
+        "(puton plant basket)"
+      ],
+      "hidden_init_facts": [
+        "(has-property basket container)",
+        "(has-property basket graspable)",
+        "(has-property basket porous)",
+        "(has-property ice-bucket container)",
+        "(has-property ice-bucket graspable)",
+        "(has-property ice-bucket waterproof)",
+        "(has-property lunch-bag container)",
+        "(has-property lunch-bag flexible)",
+        "(has-property lunch-bag graspable)",
+        "(has-property old-pot container)",
+        "(has-property plant graspable)",
+        "(has-property ruler graspable)",
+        "(has-property ruler rigid)",
+        "(has-property storage-box container)",
+        "(has-property storage-box graspable)",
+        "(has-property storage-box waterproof)",
+        "(repots-into plant basket plant-repotted)"
+      ],
+      "oracle_only_predicates": [
+        "repots-into"
+      ]
+    }
+  }
+}

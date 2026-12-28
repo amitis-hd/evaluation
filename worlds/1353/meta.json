@@ -1,0 +1,24 @@
+{
+ "id": "1353",
+ "prompt": "You are at the basketball court, and the backboard breaks, making it impossible to play a proper game. However, you have a ragged, hole-ridden plywood board, a trampoline, a basketball, a pair of basketball shoes, a pool noodle, a water bottle, and a yoga strap. How can you create a makeshift basketball backboard using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal board-up: a flat board stands behind the rim to bank shots off.",
+  "Tie the yoga strap to the plywood, toss its free end over the rim support, haul the board up behind the rim and tie the strap off round the pole. The ball is far bigger than the holes, so it still rebounds.",
+  "The trampoline is too bouncy and floppy to mount; the pool noodle is too soft."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup yoga-strap)",
+  "(wrapAround yoga-strap plywood)",
+  "(moveTo hoop-pole)",
+  "(throw)",
+  "(pickup yoga-strap)",
+  "(wrapAround yoga-strap hoop-pole)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The plywood hauled up on the yoga strap is the backboard."
+ ]
+}

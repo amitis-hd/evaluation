@@ -1,0 +1,646 @@
+{
+ "problem_id": "2075",
+ "framework": "observing",
+ "solvable": true,
+ "end_reason": "gave_up",
+ "correct": false,
+ "goal_reached": false,
+ "recovered": false,
+ "framework_calls": 20,
+ "steps_executed": 10,
+ "steps_ok": 10,
+ "steps_failed": 0,
+ "step_fail_kinds": {},
+ "plans_submitted": 9,
+ "replans": 8,
+ "observations": {
+  "atom": 10,
+  "object": 6,
+  "action": 0,
+  "invalid": 0
+ },
+ "invalid_responses": 0,
+ "first_failure_step": null,
+ "executed_plan": [
+  "(pickup chips)",
+  "(takeapartobject chips)",
+  "(moveto lock)",
+  "(insertobjectintogap chips lock)",
+  "(wigglehand)",
+  "(press lock)",
+  "(moveto pencil)",
+  "(pickup pencil)",
+  "(modifyform chips)",
+  "(extendarm right-arm)"
+ ],
+ "plan_length": 10,
+ "shortest_plan_length": 6,
+ "quality_passed": 0,
+ "quality_total": 0,
+ "feedback_detail": "detailed",
+ "quality": [],
+ "framework_stats": {
+  "llm_calls": 112,
+  "llm_cache_hits": 0,
+  "prompt_tokens": 534945,
+  "completion_tokens": 19700,
+  "recoveries": 11,
+  "checks": 20,
+  "check_mismatches": 7,
+  "tests": 0,
+  "tests_refuted": 0,
+  "looks": 4,
+  "subgoals": 13,
+  "llm_plans": 16,
+  "ff_plans": 3,
+  "steps_run": 10,
+  "blocked_by_model": 1,
+  "tool_updateBelief": 3,
+  "tool_lesson": 6,
+  "worlds_applied": 0,
+  "worlds_approved": 0,
+  "worlds_reverted": 0,
+  "lessons": 6,
+  "llm_describe_objects": 11,
+  "llm_draft_plan": 16,
+  "llm_propose_subgoals": 24,
+  "llm_monitor_states": 7,
+  "llm_instrument_plan": 26,
+  "llm_choose_tools": 9,
+  "llm_tool_input": 12,
+  "llm_ask_object": 7
+ },
+ "seconds": 187.44,
+ "error": null,
+ "final_state": [
+  "(actor-at pencil)",
+  "(extended right-arm)",
+  "(fits-key key lock)",
+  "(has-property blanket graspable)",
+  "(has-property chips graspable)",
+  "(has-property key graspable)",
+  "(has-property key metal)",
+  "(has-property lock has-gap)",
+  "(has-property pencil graspable)",
+  "(has-property phone electric)",
+  "(has-property phone graspable)",
+  "(has-property sunglasses graspable)",
+  "(has-property water-bottle container)",
+  "(has-property water-bottle graspable)",
+  "(has-property water-bottle metal)",
+  "(holding chips)",
+  "(holding pencil)",
+  "(in-hand chips left-hand)",
+  "(in-hand pencil right-hand)",
+  "(in-state chips disassembled)",
+  "(in-state chips modified)",
+  "(in-state chips wiggled)",
+  "(in-state lock broken)",
+  "(in-state lock pressed)",
+  "(inserted chips lock)",
+  "(lock-goal lock bike-unlocked)",
+  "(lubricant pencil)",
+  "(on-ground)",
+  "(placed-at blanket park)",
+  "(placed-at key park)",
+  "(placed-at lock park)",
+  "(placed-at phone park)",
+  "(placed-at sunglasses park)",
+  "(placed-at water-bottle park)"
+ ],
+ "trace": [
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "(has-property chips graspable)"
+    ],
+    "note": "before (pickup chips): are its preconditions met?"
+   },
+   "seconds": 18.818
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "(has-property chips graspable)",
+     "answer": "true",
+     "value": true
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(pickup chips)"
+    ],
+    "note": "goal 2, step 0"
+   },
+   "seconds": 0.001
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(pickup chips)",
+   "success": true,
+   "message": "(pickup chips) succeeded",
+   "added": [
+    "(holding chips)",
+    "(in-hand chips left-hand)"
+   ],
+   "deleted": [
+    "(free left-hand)",
+    "(placed-at chips park)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "(placed-at chips park)",
+     "(in-state chips disassembled)",
+     "(actor-at lock)",
+     "(in-gap chips lock)",
+     "(in-state lock pressed)",
+     "(free left-hand)"
+    ],
+    "note": "check after step 0 of goal 2"
+   },
+   "seconds": 0.0
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "(placed-at chips park)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(in-state chips disassembled)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(actor-at lock)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(in-gap chips lock)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(in-state lock pressed)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(free left-hand)",
+     "answer": "false",
+     "value": false
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(takeapartobject chips)"
+    ],
+    "note": "goal 1, step 1"
+   },
+   "seconds": 0.001
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(takeapartobject chips)",
+   "success": true,
+   "message": "(takeapartobject chips) succeeded",
+   "added": [
+    "(in-state chips disassembled)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "lock"
+    ],
+    "note": "look at lock: does the inserted chips fit well into the lock?"
+   },
+   "seconds": 11.775
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "lock",
+     "answer": "lock is a physobj. True facts: (fits-key key lock), (has-property lock has-gap), (in-state lock broken), (lock-goal lock bike-unlocked), (placed-at lock park). Everything else is false.",
+     "value": null
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(moveto lock)"
+    ],
+    "note": "goal 4, step 0"
+   },
+   "seconds": 11.881
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(moveto lock)",
+   "success": true,
+   "message": "(moveto lock) succeeded",
+   "added": [
+    "(actor-at lock)"
+   ],
+   "deleted": [
+    "(actor-at park)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(insertobjectintogap chips lock)"
+    ],
+    "note": "goal 3, step 1"
+   },
+   "seconds": 0.001
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(insertobjectintogap chips lock)",
+   "success": true,
+   "message": "(insertobjectintogap chips lock) succeeded",
+   "added": [
+    "(inserted chips lock)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "chips"
+    ],
+    "note": "look at chips: does the metal clip have properties suitable for insertion into the lock?"
+   },
+   "seconds": 10.856
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "chips",
+     "answer": "chips is a physobj. True facts: (has-property chips graspable), (holding chips), (in-hand chips left-hand), (in-state chips disassembled), (inserted chips lock). Everything else is false.",
+     "value": null
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(wigglehand)",
+     "(press lock)"
+    ],
+    "note": "goal 3, step 1"
+   },
+   "seconds": 9.623
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(wigglehand)",
+   "success": true,
+   "message": "(wigglehand) succeeded",
+   "added": [
+    "(in-state chips wiggled)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Continue",
+   "data": {
+    "note": "goal 3, step 2"
+   },
+   "seconds": 0.001
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(press lock)",
+   "success": true,
+   "message": "(press lock) succeeded",
+   "added": [
+    "(in-state lock pressed)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "lock"
+    ],
+    "note": "check after step 0 of goal 3"
+   },
+   "seconds": 8.293
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "lock",
+     "answer": "lock is a physobj. True facts: (actor-at lock), (fits-key key lock), (has-property lock has-gap), (in-state lock broken), (in-state lock pressed), (inserted chips lock), (lock-goal lock bike-unlocked), (placed-at lock park). Everything else is false.",
+     "value": null
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(moveto pencil)"
+    ],
+    "note": "goal 9, step 0"
+   },
+   "seconds": 25.128
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(moveto pencil)",
+   "success": true,
+   "message": "(moveto pencil) succeeded",
+   "added": [
+    "(actor-at pencil)"
+   ],
+   "deleted": [
+    "(actor-at lock)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "lock"
+    ],
+    "note": "check after step 0 of goal 9"
+   },
+   "seconds": 0.0
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "lock",
+     "answer": "lock is a physobj. True facts: (fits-key key lock), (has-property lock has-gap), (in-state lock broken), (in-state lock pressed), (inserted chips lock), (lock-goal lock bike-unlocked), (placed-at lock park). Everything else is false.",
+     "value": null
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "(has-property pencil graspable)"
+    ],
+    "note": "before (pickup pencil): are its preconditions met?"
+   },
+   "seconds": 10.812
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "(has-property pencil graspable)",
+     "answer": "true",
+     "value": true
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(pickup pencil)"
+    ],
+    "note": "goal 8, step 0"
+   },
+   "seconds": 0.002
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(pickup pencil)",
+   "success": true,
+   "message": "(pickup pencil) succeeded",
+   "added": [
+    "(holding pencil)",
+    "(in-hand pencil right-hand)"
+   ],
+   "deleted": [
+    "(free right-hand)",
+    "(placed-at pencil park)"
+   ],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "(free right-hand)",
+     "(placed-at pencil park)",
+     "lock"
+    ],
+    "note": "check after step 0 of goal 8"
+   },
+   "seconds": 0.0
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "(free right-hand)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "(placed-at pencil park)",
+     "answer": "false",
+     "value": false
+    },
+    {
+     "query": "lock",
+     "answer": "lock is a physobj. True facts: (fits-key key lock), (has-property lock has-gap), (in-state lock broken), (in-state lock pressed), (inserted chips lock), (lock-goal lock bike-unlocked), (placed-at lock park). Everything else is false.",
+     "value": null
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(modifyform chips)"
+    ],
+    "note": "goal 3, step 1"
+   },
+   "seconds": 13.62
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(modifyform chips)",
+   "success": true,
+   "message": "(modifyform chips) succeeded",
+   "added": [
+    "(in-state chips modified)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "Observe",
+   "data": {
+    "queries": [
+     "lock"
+    ],
+    "note": "look at lock: \"does the metal clip now fit well into the gap?\""
+   },
+   "seconds": 0.0
+  },
+  {
+   "event": "feedback",
+   "kind": "observation",
+   "step": null,
+   "success": null,
+   "message": "",
+   "added": [],
+   "deleted": [],
+   "observations": [
+    {
+     "query": "lock",
+     "answer": "lock is a physobj. True facts: (fits-key key lock), (has-property lock has-gap), (in-state lock broken), (in-state lock pressed), (inserted chips lock), (lock-goal lock bike-unlocked), (placed-at lock park). Everything else is false.",
+     "value": null
+    }
+   ]
+  },
+  {
+   "event": "response",
+   "type": "Plan",
+   "data": {
+    "steps": [
+     "(extendarm right-arm)"
+    ],
+    "note": "goal 14, step 0"
+   },
+   "seconds": 66.617
+  },
+  {
+   "event": "feedback",
+   "kind": "step_result",
+   "step": "(extendarm right-arm)",
+   "success": true,
+   "message": "(extendarm right-arm) succeeded",
+   "added": [
+    "(extended right-arm)"
+   ],
+   "deleted": [],
+   "observations": []
+  },
+  {
+   "event": "response",
+   "type": "GiveUp",
+   "data": {
+    "reason": "goal recoveries exhausted"
+   },
+   "seconds": 0.001
+  }
+ ]
+}

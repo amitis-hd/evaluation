@@ -1,0 +1,75 @@
+{
+  "id": "383",
+  "prompt": "You accidentally dropped your phone under a large bookshelf, and the phone is too far to reach. Tools available: a piece of chewing gum, a hanger, a shopping bag, a ruler, a nail file, a yardstick, a small magnet, a feather duster, a lint roller, a flat plastic spatula, a pair of glasses, and a fishing line. The phone has a non-metallic case. How do you retrieve your phone from under the bookshelf using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "The phone lies deep under the bookshelf: the yardstick, or the hanger bent straight, reaches it; shorter items do not.",
+    "The magnet is useless: the case is not metal."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup yardstick)",
+    "(moveTo shelf-gap)",
+    "(insertObjectIntoGap yardstick shelf-gap)",
+    "(extendArm right-arm)",
+    "(sweep right-arm)",
+    "(pickup phone)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Only the yardstick, or the straightened hanger, reaches the phone."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(extendarm left-arm)",
+        "(pickup yardstick)",
+        "(moveto phone)",
+        "(moveto shelf-gap)",
+        "(insertobjectintogap yardstick shelf-gap)",
+        "(sweep left-arm)",
+        "(pickup phone)"
+      ],
+      "hidden_init_facts": [
+        "(has-property duster graspable)",
+        "(has-property fishing-line flexible)",
+        "(has-property fishing-line graspable)",
+        "(has-property fishing-line long)",
+        "(has-property glasses graspable)",
+        "(has-property gum graspable)",
+        "(has-property gum sticky)",
+        "(has-property hanger graspable)",
+        "(has-property hanger metal)",
+        "(has-property lint-roller graspable)",
+        "(has-property lint-roller sticky)",
+        "(has-property magnet graspable)",
+        "(has-property nail-file graspable)",
+        "(has-property phone graspable)",
+        "(has-property ruler graspable)",
+        "(has-property ruler rigid)",
+        "(has-property shelf-gap has-gap)",
+        "(has-property shopping-bag graspable)",
+        "(has-property spatula graspable)",
+        "(has-property yardstick graspable)",
+        "(has-property yardstick long)",
+        "(has-property yardstick rigid)",
+        "(long-enough yardstick shelf-gap)",
+        "(long-enough-when-modified hanger shelf-gap)"
+      ],
+      "oracle_only_predicates": [
+        "long-enough",
+        "long-enough-when-modified"
+      ]
+    }
+  }
+}

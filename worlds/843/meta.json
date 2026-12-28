@@ -1,0 +1,22 @@
+{
+ "id": "843",
+ "prompt": "Recently, your desk at the library has begun to wobble interrupting your workflow. You have a stack of old magazines, an unused yoga mat, a roll of packing tape, and a small box of screws at your disposal. However, the stack of old magazines is not thick enough to stop the desk from wobbling. How will you stabilize your desk with these tools?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the desk stands steady. It wobbles because one leg is short, leaving a gap under it.",
+  "The yoga mat, folded several times into a thick pad (fold) and wedged under the short leg, levels it.",
+  "The magazines are not thick enough (as stated); with no screwdriver the screws are no use; tape does not level a leg."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup yoga-mat)",
+  "(fold yoga-mat)",
+  "(moveTo leg-gap)",
+  "(insertObjectIntoGap yoga-mat leg-gap)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Folded thick, the yoga mat shims the short leg."
+ ]
+}

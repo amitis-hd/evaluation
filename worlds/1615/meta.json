@@ -1,0 +1,25 @@
+{
+ "id": "1615",
+ "prompt": "You spot a valuable small, slimy lost item in an unreachable narrow vent at the sidewalk. You have a tapemeasure that recoils quickly, a sticky putty that loses its stickiness fast, a small facial mirror with a broken handle, a selfie stick which only extends up to 6 inches, a small piece of candy and a non-functional flashlight whose brightness can't be adjusted at all. How can you retrieve it?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the item is back in hand.",
+  "Run the tape measure out into the vent, holding it so it cannot recoil, catch the item with the tape's end hook and draw it out (extend, hook, retract).",
+  "Putty will not stick to a slimy item and soon dries (as stated); the selfie stick is too short (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup tape-measure)",
+  "(moveTo vent)",
+  "(extendArm right-arm)",
+  "(insertObjectIntoGap tape-measure vent)",
+  "(hook tape-measure item)",
+  "(retractArm right-arm)",
+  "(pickup item)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The tape measure's end hook drags the item out."
+ ]
+}

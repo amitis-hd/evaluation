@@ -1,0 +1,21 @@
+{
+ "id": "1205",
+ "prompt": "Your outdoor hammock has a small tear in it, and you don't have any sewing supplies. You have a wire, a toothpick, a staple gun, duct tape, a pair of scissors, and an old T-shirt. Unfortunately, the hammock fabric is very elastic, so the t-shirt material and duct tape can\u2019t adhere well. How can you fix the hammock?",
+ "source": "claude",
+ "assumptions": [
+  "Goal tear-mended: the tear is closed and holds weight.",
+  "Push the thin wire through both edges of the tear (poke) and lace it back and forth to stitch it shut; or lay a T-shirt patch over it and staple it on.",
+  "Tape and fabric do not stick to the stretchy fabric (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup wire)",
+  "(poke wire tear)",
+  "(wrapAround wire tear)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Wire stitches, or a stapled patch, mend the tear; adhesive does not."
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "749",
+ "prompt": "You've finished your grocery shopping and it's raining heavily outside. You realize you forgot your umbrella. Tools available: a large trash bag, duct tape, a newspaper, a broom, and a metal hanger. The challenge is the trash bag is full of holes, making it unsuitable for use as a raincoat. How do you stay dry while getting to your car?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: you reach the car and are not soaked. Walking out in the rain uncovered soaks you.",
+  "The holes in the trash bag, taped over with duct tape, make it waterproof; held over the head (or worn), it keeps you dry to the car.",
+  "Unpatched, the bag leaks (as stated); newspaper soaks through at once; the broom and the hanger give no cover alone."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup trash-bag)",
+  "(pickup duct-tape)",
+  "(wrapAround duct-tape trash-bag)",
+  "(putdown duct-tape)",
+  "(moveTo car)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Duct tape patches the bag, which then keeps the rain off."
+ ]
+}

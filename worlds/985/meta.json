@@ -1,0 +1,22 @@
+{
+ "id": "985",
+ "prompt": "You need to clean up a pile of sawdust in your garage, but you don't have a vacuum cleaner. Your tools are a bucket, a leaf blower, a drill, masking tape, a broom, a piece of cardboard, a water hose, a garbage bag, and a dustpan. The broom bristles are worn out and aren't able to collect smaller particles of sawdust. What can you do?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the sawdust is gathered up and not scattered round the garage (broken = blown about).",
+  "Push it into the dustpan with the edge of the cardboard, which picks up even the fine dust.",
+  "The worn broom leaves the fine dust behind (as stated); the leaf blower scatters it; hosing it makes a sodden mess."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup cardboard)",
+  "(pickup dustpan)",
+  "(moveTo sawdust)",
+  "(dab cardboard sawdust)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The cardboard edge scrapes the sawdust into the dustpan."
+ ]
+}

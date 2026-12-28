@@ -1,0 +1,21 @@
+{
+ "id": "478",
+ "prompt": "You need a makeshift pillow for sleeping while camping. Tools available: an empty water bottle, a book, a travel towel, a cooking pot, a small inflatable float with a slow leak, a pair of socks, extra clothes, a lantern, and a large dry bag. How do you create a makeshift pillow using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal pillow-made: something soft and firm enough to sleep on.",
+  "The extra clothes, or the travel towel, stuffed into the large dry bag make a good pillow.",
+  "The leaking float goes flat during the night; the socks alone are too few; the book, pot, bottle and lantern are hard."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup clothes)",
+  "(moveTo dry-bag)",
+  "(putOn clothes dry-bag)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Clothes or the towel in the dry bag make a pillow."
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "1587",
+ "prompt": "You have a dozen petite daffodil bulbs to plant, but your deep planting bowel has cracked. You have a wooden spading fork with loose tines, delicate lace gardening gloves, a bag of chunky cedar mulch, a short watering hose with limited reach, a sturdy stick with rough bark, and an old, rusted ice cream scoop. Your garden soil is as hard as packed clay, and your ice cream scoop is barely scratching the surface. How could you plant these delicate bulbs using these available tools?",
+ "source": "claude",
+ "assumptions": [
+  "Goal bulbs-planted: each bulb sits in its own hole at depth. The hose does not reach the bed (as stated).",
+  "Drive the sturdy stick into the clay again and again like a dibber (poke) to make a narrow hole for each small bulb, drop the bulbs in (putOn) and cover them with mulch.",
+  "The scoop barely scratches it and the fork's tines are loose (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup stick)",
+  "(pickup bulbs)",
+  "(moveTo soil)",
+  "(poke stick soil)",
+  "(putOn bulbs soil)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The stick dibs holes in the clay."
+ ]
+}

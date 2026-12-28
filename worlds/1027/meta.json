@@ -1,0 +1,62 @@
+{
+  "id": "1027",
+  "prompt": "You've anchored your boat near a small island for picnic and suddenly discover a leak. Your repair kit is unfortunately back at home. The only items on board are a book about marine biology, a large beach towel, a fishing rod, a snorkeling gear, an empty soda can, a bottle of sunblock, a lunchbox filled with sandwiches, and a wooden cutting board with a large crack in it. How can you temporarily fix the leak?",
+  "source": "claude",
+  "assumptions": [
+    "Goal leak-fixed: the water stops coming in, for long enough to get back.",
+    "Wad the beach towel up tightly (fold) and jam it into the leak: the swelling cloth plugs it.",
+    "Spread flat, the towel lets water past; the cracked board, the can and the book do not seal."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup towel)",
+    "(fold towel)",
+    "(moveTo leak)",
+    "(insertObjectIntoGap towel leak)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A wadded towel plugs the leak."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup towel)",
+        "(fold towel)",
+        "(moveto leak)",
+        "(insertobjectintogap towel leak)"
+      ],
+      "hidden_init_facts": [
+        "(has-property book graspable)",
+        "(has-property cutting-board graspable)",
+        "(has-property fishing-rod graspable)",
+        "(has-property leak has-gap)",
+        "(has-property lunchbox container)",
+        "(has-property lunchbox graspable)",
+        "(has-property snorkel graspable)",
+        "(has-property soda-can graspable)",
+        "(has-property soda-can metal)",
+        "(has-property sunblock graspable)",
+        "(has-property sunblock liquid)",
+        "(has-property towel absorbent)",
+        "(has-property towel flexible)",
+        "(has-property towel graspable)",
+        "(has-property towel large)",
+        "(plugs-when-folded towel leak leak-fixed)"
+      ],
+      "oracle_only_predicates": [
+        "plugs-when-folded"
+      ]
+    }
+  }
+}

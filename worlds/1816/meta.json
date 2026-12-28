@@ -1,0 +1,21 @@
+{
+ "id": "1816",
+ "prompt": "You're enjoying a solo ride on your boat when the handle attached to the rudder snaps, leaving you adrift. Your available resources include a handheld mirror with a plastic frame, a silicone snorkeling mask, a signal flare gun without any flares, a roll of duct tape, a compact rubber duck, and a small handheld broom with stiff, artificial bristles. Duct tape fails to stick when exposed to water and the silicone snorkeling mask is flexible and can't hold a fixed position. How can you steer the boat?",
+ "source": "claude",
+ "assumptions": [
+  "Goal boat-steered: you can turn the rudder again.",
+  "Jam the broom's handle into the rudder head's socket where the tiller broke off (insertObjectIntoGap) and steer with it as a new tiller.",
+  "Tape will not hold in the wet and the mask is floppy (as stated); the flare gun is too short to lever the rudder."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup broom)",
+  "(moveTo rudder-socket)",
+  "(insertObjectIntoGap broom rudder-socket)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The broom handle is a new tiller."
+ ]
+}

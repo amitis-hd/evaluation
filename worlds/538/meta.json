@@ -1,0 +1,24 @@
+{
+ "id": "538",
+ "prompt": "It's your friend's birthday tomorrow, but all the shops are closed. You want to make them a birthday card. Tools available: a pillow, a room service butter knife, a bottle of nail polish, a hotel guide book, a hotel brochure, a pack of colored pencils, an empty water bottle, a menu card, a roll of toilet paper. Constraint: The brochure and menu card contain dark and busy prints, making it difficult to draw anything over them. How do you make the card using these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal card-made: a folded card with a drawing and message on it.",
+  "The guide book has a blank page (front or back endpaper). Torn out (pluck) and folded, it takes a drawing in coloured pencil (or nail polish).",
+  "The brochure and the menu card are too busy to draw on (as stated); toilet paper tears."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup pencils)",
+  "(moveTo guide-book)",
+  "(pluck guide-book-page)",
+  "(pickup guide-book-page)",
+  "(fold guide-book-page)",
+  "(useTool pencils)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The guide book has a blank page to draw on."
+ ]
+}

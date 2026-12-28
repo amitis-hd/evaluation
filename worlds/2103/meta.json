@@ -1,0 +1,27 @@
+{
+ "id": "2103",
+ "prompt": "Bold, local birds are ruining your garden by feasting on your newly planted sunflower seeds, leaving no hope for a summer bloom. You don't have a scarecrow or any netting to keep them at bay. You have a small metal handheld mirror which reflects sunlight very brightly, a long, maple stick, a pile of old data CDs and rusted tin cans, a shiny, round bell, an unused bird feeder, and a ball of thick, remainders yarn string. How do you solve this problem?",
+ "source": "claude",
+ "assumptions": [
+  "Goal seeds-guarded: birds stay off the seed bed.",
+  "Push the maple stick upright into the bed (insertObjectIntoGap), string the old CDs on the yarn (wrapAround) and hang them from the stick so they spin and flash in the wind (wrapAround); add the cans to rattle.",
+  "The mirror is static and hand-held (as stated); filling the feeder would draw more birds."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup stick)",
+  "(moveTo seed-bed)",
+  "(insertObjectIntoGap stick seed-bed)",
+  "(putdown stick)",
+  "(moveTo garden)",
+  "(pickup yarn)",
+  "(wrapAround yarn cds)",
+  "(moveTo stick)",
+  "(wrapAround yarn stick)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Flashing CDs hung on a pole scare the birds."
+ ]
+}

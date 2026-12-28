@@ -1,0 +1,25 @@
+{
+ "id": "1581",
+ "prompt": "1581    You want to tie up your sprawling climbing roses, but you've run out of soft garden wire. You do have a bundle of bamboo stakes that are a foot long each, a pocket knife with a somewhat dull blade, a box of multi-colored plastic straws that are flexible, a pair of worn-out garden gloves, an empty watering can, and a rusty paperclip. However, the straws are snap easily and the pocket knife is nowhere near splitting them. How can you properly support your rose plant without causing harm to it?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the roses are tied to supports without damaging the canes (broken).",
+  "Push the bamboo stakes into the soil by the roses, tear the worn-out gloves into soft strips by hand (modifyForm), and tie the canes loosely to the stakes with them.",
+  "The straws snap and the knife cannot split anything (as stated); the rusty paperclip cuts into the canes."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup stakes)",
+  "(moveTo soil)",
+  "(insertObjectIntoGap stakes soil)",
+  "(moveTo garden)",
+  "(pickup gloves)",
+  "(modifyForm gloves)",
+  "(wrapAround gloves roses)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Strips torn from the worn gloves are soft ties."
+ ]
+}

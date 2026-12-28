@@ -1,0 +1,66 @@
+{
+  "id": "1631",
+  "prompt": "There's a heavy, ornate picture you've been wanting to hang up, but unfortunately, your regular hammer is out of sight. You have a streamlined, metal clothes hanger, a sturdy, flathead screwdriver, a delicate, porcelain dinner plate, a rubber-soled running shoe, a large paddle hairbrush, and a thick, antique hardcover book. However, the book may crumble under the stress of being used to bang a nail into a wall because its binding is extremely delicate. With these items on hand, how can you still manage to hang up the picture?",
+  "source": "claude",
+  "assumptions": [
+    "Goal picture-hung: on a nail driven firmly into the wall. The nail and the picture's hanging wire are to hand.",
+    "Grip the sturdy screwdriver by the shaft and use the butt of its handle as a hammer to drive the nail in (dab), then hang the picture on it.",
+    "The book's binding crumbles and the plate shatters (as stated); the rubber sole and plastic brush are too soft."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup screwdriver)",
+    "(moveTo nail)",
+    "(dab screwdriver nail)",
+    "(putdown screwdriver)",
+    "(moveTo room)",
+    "(pickup picture)",
+    "(moveTo nail)",
+    "(putOn picture nail)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The screwdriver's handle drives the nail."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup picture)",
+        "(pickup screwdriver)",
+        "(moveto nail)",
+        "(dab screwdriver nail)",
+        "(puton picture nail)"
+      ],
+      "hidden_init_facts": [
+        "(hang-goal nail picture-hung)",
+        "(has-property book graspable)",
+        "(has-property hairbrush graspable)",
+        "(has-property hanger graspable)",
+        "(has-property picture graspable)",
+        "(has-property plate fragile)",
+        "(has-property plate graspable)",
+        "(has-property screwdriver graspable)",
+        "(has-property screwdriver metal)",
+        "(has-property screwdriver rigid)",
+        "(has-property shoe graspable)",
+        "(has-property shoe soft)",
+        "(striker screwdriver)"
+      ],
+      "oracle_only_predicates": [
+        "driven",
+        "hang-goal",
+        "striker"
+      ]
+    }
+  }
+}

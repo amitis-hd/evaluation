@@ -1,0 +1,78 @@
+{
+  "id": "1971",
+  "prompt": "In your modernized kitchen, you need to refill minimalist-designed, wide-mouth ceramic salt and pepper grinders but don't have a funnel. You have a crisp, unsealed letter envelope, a sharp safety pin, a pair of stainless steel kitchen scissors, a polka dotted square of cotton fabric, a sturdy metal binder clip, and a neon-colored sticky note square. The sheet of paper is too small to form a functional funnel for refilling the grinders. How do you refill them without leaving a trail of salt and pepper grains?",
+  "source": "claude",
+  "assumptions": [
+    "Goal grinder-filled, with no grains spilled.",
+    "Snip a small corner off the envelope with the scissors (modifyForm), set the cut corner in the grinder's mouth (insertObjectIntoGap) and pour the salt (or pepper) in through it.",
+    "The sticky note is too small (as stated); pouring straight in scatters grains."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup envelope)",
+    "(pickup scissors)",
+    "(modifyForm envelope)",
+    "(putdown scissors)",
+    "(moveTo grinder)",
+    "(insertObjectIntoGap envelope grinder)",
+    "(putdown envelope)",
+    "(moveTo kitchen)",
+    "(pickup salt)",
+    "(moveTo grinder)",
+    "(pour salt grinder)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The envelope's snipped corner is a funnel."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 33,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup envelope)",
+        "(pickup scissors)",
+        "(moveto grinder)",
+        "(modifyform envelope)",
+        "(insertobjectintogap envelope grinder)",
+        "(putdown scissors)",
+        "(moveto salt)",
+        "(moveto kitchen)",
+        "(pickup salt)",
+        "(pour salt grinder)"
+      ],
+      "hidden_init_facts": [
+        "(fill-goal grinder grinder-filled)",
+        "(funnel-when-cut envelope)",
+        "(has-property binder-clip graspable)",
+        "(has-property envelope flexible)",
+        "(has-property envelope graspable)",
+        "(has-property envelope openable)",
+        "(has-property fabric graspable)",
+        "(has-property grinder container)",
+        "(has-property grinder has-gap)",
+        "(has-property safety-pin graspable)",
+        "(has-property salt granular)",
+        "(has-property salt graspable)",
+        "(has-property scissors graspable)",
+        "(has-property scissors sharp)",
+        "(has-property sticky-note graspable)",
+        "(needs-cutting envelope)"
+      ],
+      "oracle_only_predicates": [
+        "fill-goal",
+        "funnel-in",
+        "funnel-when-cut",
+        "needs-cutting"
+      ]
+    }
+  }
+}

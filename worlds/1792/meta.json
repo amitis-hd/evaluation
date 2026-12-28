@@ -1,0 +1,24 @@
+{
+ "id": "1792",
+ "prompt": "You're at the park and want to make a tiny fountain in a pond. You have a frisbee, a piece of foam board, a water bottle, a small garden pump, a baseball cap and a pair of sunglasses. The water bottle has a small opening, not allowing the pump to fit in. The foam board is incredibly thin and bendable, unable to support the weight of the pump. How can you create a fountain?",
+ "source": "claude",
+ "assumptions": [
+  "Goal fountain-on: the pump floats in the pond, spraying upward.",
+  "Set the pump on the upturned frisbee (putOn), carry the frisbee to the pond and float it there with the outlet pointing up (putdown).",
+  "The bottle does not take the pump and the foam board sags under it (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup pump)",
+  "(moveTo frisbee)",
+  "(putOn pump frisbee)",
+  "(pickup frisbee)",
+  "(moveTo pond)",
+  "(putdown frisbee)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The frisbee floats the pump."
+ ]
+}

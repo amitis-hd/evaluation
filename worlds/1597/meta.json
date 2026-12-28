@@ -1,0 +1,22 @@
+{
+ "id": "1597",
+ "prompt": "You need to punch holes in copies of your assignment to file them in different ring binders but you don't own a hole puncher. What you do have is a roughly hewn piece of circular wood, a sleek sharp mechanical pencil with a brittle lead, a frayed end roll of duct tape, a jam-prone stapler, a pair of safety scissors with a dull blade, and a rubberized fiberglass hammer. Sadly, the pencil's lead is too fragile and keeps breaking off; plus the wood block is unevenly shaped. Given these constraints, how can you prepare your papers to be filed away in the folders?",
+ "source": "claude",
+ "assumptions": [
+  "Goal papers-punched: clean holes at the binder spacing. The papers lie on the desk.",
+  "Retract the lead, stand the mechanical pencil's metal tip on the mark (poke) and tap it through the stack with the hammer (useTool), on the desk rather than the uneven block.",
+  "The dull scissors and jammed stapler make no holes (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup pencil)",
+  "(pickup hammer)",
+  "(poke pencil papers)",
+  "(useTool hammer)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The pencil's metal tip hammered through is a punch."
+ ]
+}

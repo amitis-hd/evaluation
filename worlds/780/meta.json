@@ -1,0 +1,56 @@
+{
+  "id": "780",
+  "prompt": "A tree limb is blocking a path in the park. Tools available to you include a bicycle, a picnic blanket, a cooler box, a badminton racket, and a deck of playing cards. The limb is too large and heavy to be moved with the bicycle, and the bicycle tires are flat, minimizing its traction and pushing power. How can you move the limb aside?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: the limb is moved aside, to the side of the path.",
+    "Too heavy to lift, the limb can be rolled onto the picnic blanket (wrapAround) and dragged off the path with it.",
+    "The bicycle cannot push it (as stated); the racket, the cooler and the cards cannot move it."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup blanket)",
+    "(moveTo limb)",
+    "(wrapAround blanket limb)",
+    "(moveTo path-side)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The blanket wrapped round the limb drags it."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup blanket)",
+        "(wraparound blanket limb)",
+        "(moveto path-side)"
+      ],
+      "hidden_init_facts": [
+        "(drags blanket limb)",
+        "(has-property bicycle graspable)",
+        "(has-property blanket flexible)",
+        "(has-property blanket graspable)",
+        "(has-property blanket large)",
+        "(has-property cards graspable)",
+        "(has-property cards thin)",
+        "(has-property cooler container)",
+        "(has-property cooler graspable)",
+        "(has-property racket graspable)",
+        "(has-property racket long)"
+      ],
+      "oracle_only_predicates": [
+        "drags"
+      ]
+    }
+  }
+}

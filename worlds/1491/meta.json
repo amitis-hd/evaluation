@@ -1,0 +1,21 @@
+{
+ "id": "1491",
+ "prompt": "Your hair has turned extremely frisky but your hair serum is empty. You have a plastic wrap (which is very thin and easily torn), mayonnaise, a hair straightener, avocado (which is over-ripened and mushy), a blender, and a hairdryer. However, your blender is broken and you cannot use it and neither the hairdryer nor the straightener can help resolve the problem. How can you make a hair mask to tame your frizz?",
+ "source": "claude",
+ "assumptions": [
+  "Goal frizz-tamed: a nourishing mask is worked through the hair.",
+  "Mash the over-ripe avocado with a hand (press) and mix in the mayonnaise, work it through the hair (dab), leave it on, then wash it out.",
+  "The blender is broken; the straightener and hairdryer do not help (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup avocado)",
+  "(press avocado)",
+  "(dab avocado hair)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Mashed avocado, or mayonnaise, makes the mask."
+ ]
+}

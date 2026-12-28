@@ -1,0 +1,21 @@
+{
+ "id": "659",
+ "prompt": "9. You have a squeaky wooden floorboard in your bedroom. Your tools: a bar of soap, a handful of coins, a tube of superglue, a poker card, several sheets of newspaper, a bottle of talcum powder, a roll of double-sided tape, and a serving spoon. The floorboard can't be lifted to apply the talcum powder or soap underneath. How could you silence the floorboard?",
+ "source": "claude",
+ "assumptions": [
+  "Goal squeak-gone: the board no longer squeaks when stepped on.",
+  "Talcum powder poured over the seams and worked in from above stops the boards rubbing; or the poker card wedged into the seam stops the board moving.",
+  "The coins are too thick for the seam, rubbing soap on top does not reach it, and superglue would not hold a wooden board."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup talc)",
+  "(moveTo floorboard)",
+  "(pour talc floorboard)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Talc in the seams, or the poker card wedged in, silences the board."
+ ]
+}

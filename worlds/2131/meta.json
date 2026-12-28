@@ -1,0 +1,26 @@
+{
+ "id": "2131",
+ "prompt": "You need to measure a 10-foot distance on a city sidewalk but you only have a one-foot ruler. You also have a cylindrical soda bottle with a height exactly equal to the ruler, a small flat rock about palm-sized, a piece of chalk only an inch long, a leather wallet nearly the same length as the ruler, chewing gum in a pack of five sticks, and shoelaces approximately two feet long but very flexible. However, the chalk is too crumbly and doesn't mark well on the rough concrete sidewalk, the shoelaces are too stretchy and keep changing their length under tension, and the metal ruler is curved due to a prior accident rather than perfectly straight. How will you accurately measure the full 10-foot distance?",
+ "source": "claude",
+ "assumptions": [
+  "Goal distance-measured: both ends of exactly 10 ft are marked.",
+  "Mark the start with a stuck piece of chewed gum, then tip the rigid one-foot soda bottle end over end along the sidewalk ten times (dab), and set the rock down at the end (putdown).",
+  "The curved ruler, stretchy laces and inexact wallet give the wrong length, and the chalk will not mark (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup soda-bottle)",
+  "(moveTo sidewalk)",
+  "(dab soda-bottle sidewalk)",
+  "(putdown soda-bottle)",
+  "(moveTo street)",
+  "(pickup rock)",
+  "(moveTo sidewalk)",
+  "(putdown rock)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The foot-high bottle flipped ten times measures 10 ft."
+ ]
+}

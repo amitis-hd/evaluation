@@ -1,0 +1,21 @@
+{
+ "id": "839",
+ "prompt": "Writing on the thousands of book pages in the library has now become a daunting task as you don't have a pen. You are left with eyeliner, a watercolor set, a cut-up soda can, and a piece of coal. Unfortunately, the piece of coal is too large and clumsily shaped for precision, and the eyeliner has dried out. What is your strategy to number the pages?",
+ "source": "claude",
+ "assumptions": [
+  "Goal pages-numbered.",
+  "Break a small, pointed piece off the coal (modifyForm) and write with it like a pencil; or use a sliver of the cut soda can as a nib, dipped in the watercolours (dab).",
+  "The dried eyeliner does not write, and the whole lump of coal is too clumsy (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup coal)",
+  "(modifyForm coal)",
+  "(useTool coal)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A broken-off point of coal writes; so does a can sliver dipped in watercolour."
+ ]
+}

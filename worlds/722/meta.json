@@ -1,0 +1,21 @@
+{
+ "id": "722",
+ "prompt": "A bird snatched away your only hair tie while setting up a picnic. You need to keep your hair up. The items available - picnic blanket, wet wipes, a plastic bag, sunglasses and a bandana. Unfortunately, your bandana is small, more a decorative item than a practical head wrap. What can you use to tie your hair back?",
+ "source": "claude",
+ "assumptions": [
+  "Goal hair-up: the hair is tied back and stays up.",
+  "A strip torn from the plastic bag (modifyForm), wrapped round the ponytail and knotted, holds it.",
+  "The bandana is too small (as stated); a wet wipe tears; the sunglasses only hold the front back; the blanket is far too big."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup plastic-bag)",
+  "(modifyForm plastic-bag)",
+  "(wrapAround plastic-bag hair)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A strip of plastic bag ties the hair up."
+ ]
+}

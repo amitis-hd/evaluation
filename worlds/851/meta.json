@@ -1,0 +1,91 @@
+{
+  "id": "851",
+  "prompt": "You have a large comforter that needs to be fit into a small suitcase for travel, but it's too big. Tools available are two yoga blocks, a pack of gel pens, a pair of scissors, a vacuum cleaner, a hair tie, a garbage bag and a roll of aluminum foil. However, the garbage bag is weak and gets torn easily. How can you pack the comforter into the suitcase using these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal comforter-packed: the comforter is in the suitcase.",
+    "Put the comforter in the garbage bag, wrap the bag in aluminium foil to reinforce it, and suck the air out with the vacuum cleaner: the comforter shrinks to fit.",
+    "Without the foil the weak bag tears under the suction (as stated); folded or tied, the comforter is still too big."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup comforter)",
+    "(pickup foil)",
+    "(moveTo garbage-bag)",
+    "(putOn comforter garbage-bag)",
+    "(wrapAround foil garbage-bag)",
+    "(putdown foil)",
+    "(moveTo bedroom)",
+    "(pickup vacuum)",
+    "(moveTo garbage-bag)",
+    "(useTool vacuum)",
+    "(putdown vacuum)",
+    "(pickup comforter)",
+    "(moveTo suitcase)",
+    "(putOn comforter suitcase)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Foil keeps the bag from tearing while the vacuum compresses the comforter."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 34,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup comforter)",
+        "(pickup foil)",
+        "(moveto garbage-bag)",
+        "(puton comforter garbage-bag)",
+        "(wraparound foil garbage-bag)",
+        "(moveto vacuum)",
+        "(pickup vacuum)",
+        "(moveto garbage-bag)",
+        "(usetool vacuum)",
+        "(throw )",
+        "(pickup comforter)",
+        "(moveto suitcase)",
+        "(puton comforter suitcase)"
+      ],
+      "hidden_init_facts": [
+        "(has-property comforter graspable)",
+        "(has-property comforter soft)",
+        "(has-property foil flexible)",
+        "(has-property foil graspable)",
+        "(has-property foil metal)",
+        "(has-property garbage-bag container)",
+        "(has-property garbage-bag flexible)",
+        "(has-property garbage-bag graspable)",
+        "(has-property gel-pens graspable)",
+        "(has-property hair-tie flexible)",
+        "(has-property hair-tie graspable)",
+        "(has-property scissors graspable)",
+        "(has-property scissors sharp)",
+        "(has-property suitcase container)",
+        "(has-property suitcase graspable)",
+        "(has-property vacuum electric)",
+        "(has-property vacuum graspable)",
+        "(has-property yoga-blocks graspable)",
+        "(packs-into comforter suitcase comforter-packed)",
+        "(reinforces foil garbage-bag)",
+        "(sucks vacuum)",
+        "(vacuum-bag garbage-bag)"
+      ],
+      "oracle_only_predicates": [
+        "compressed",
+        "packs-into",
+        "reinforces",
+        "sucks",
+        "vacuum-bag"
+      ]
+    }
+  }
+}

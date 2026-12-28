@@ -1,0 +1,26 @@
+{
+ "id": "993",
+ "prompt": "You've received a large ice sculpture for the party that needs to be kept cold, but the refrigerator is not big enough. You have access to a large quilt, a folding chair, a picnic cooler, a garden hose, a flashlight, a small plastic pool, and a roll of aluminium foil. The small plastic pool has a hole in it and leaks water. How do you keep the ice sculpture cold using these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal sculpture-cold: the sculpture stays frozen until the party.",
+  "Wrap it in aluminium foil to reflect the heat, then in the large quilt to insulate it (either order).",
+  "The cooler is too small for it; the pool leaks (as stated); the foil or the quilt alone lets it melt too fast."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup foil)",
+  "(moveTo ice-sculpture)",
+  "(wrapAround foil ice-sculpture)",
+  "(putdown foil)",
+  "(moveTo yard)",
+  "(pickup quilt)",
+  "(moveTo ice-sculpture)",
+  "(wrapAround quilt ice-sculpture)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Foil and the quilt together keep it frozen."
+ ]
+}

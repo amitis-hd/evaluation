@@ -1,0 +1,23 @@
+{
+ "id": "1156",
+ "prompt": "You need to start a fire to stay warm, but you have no matches and it's cloudy outside. You have a wooden spoon, a metal fork, twigs, tin can, newspaper, glasses, a paper bag, and char cloth. How can you start the fire?",
+ "source": "claude",
+ "assumptions": [
+  "Goal fire-lit. It is cloudy, so the glasses cannot focus the sun.",
+  "Lay the char cloth on a dry twig as a hearth and spin the wooden spoon's handle hard against it between your palms (twist), like a hand drill: the friction ember catches in the char cloth, and newspaper and twigs take it up.",
+  "The glasses need sun; the fork and can make no spark."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup char-cloth)",
+  "(pickup wooden-spoon)",
+  "(moveTo twigs)",
+  "(putOn char-cloth twigs)",
+  "(twist wooden-spoon)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Spinning the spoon onto char cloth makes an ember."
+ ]
+}

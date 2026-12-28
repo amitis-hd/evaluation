@@ -1,0 +1,22 @@
+{
+ "id": "1756",
+ "prompt": "Your old, rusty garage shelf, heavily loaded with greased, heavy engine parts, is dangerously close to crashing. Unfortunately, you don't have sturdy clamps to secure it. However, you do have access to a lightweight, inflatable volleyball, a spare tire that cannot withstand the weight of the shelf, a wooden garden hoe with a porous and splintered handle, an old threadbare rug, a thin rope insufficient to support the shelf's weight, and a sizeable but warped piece of plywood. Can you prevent the looming disaster using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the heavy engine parts are off the shelf and set down safely, so it no longer bears the load.",
+  "Take the engine parts down from the shelf and set them on the floor (on the old rug to catch the grease), a piece at a time.",
+  "None of the items can brace the shelf: the tire, rope and warped plywood are too weak, the hoe splintered (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(moveTo shelf)",
+  "(pickup engine-parts)",
+  "(moveTo garage)",
+  "(putdown engine-parts)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Unloading the shelf removes the danger."
+ ]
+}

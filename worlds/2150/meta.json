@@ -1,0 +1,64 @@
+{
+  "id": "2150",
+  "prompt": "Your favorite cashmere sweater has a worrisomely loose thread and you have to fix it without any needle or thread. You do have a sturdy yet flexible paper clip, waxed dental floss that's too slippery for a knot, a thin plastic drinking straw, a ballpoint pen with invisible ink, a vibrant sharpie, and a tiny safety pin that's too small to be used as a needle. Your safety pin appears too tiny to be an effective needle and the wax on the dental floss makes it difficult to secure a knot. How can you prevent the thread from loosening further using the tools at your disposal?",
+  "source": "claude",
+  "assumptions": [
+    "Goal thread-secured: the loose loop is pulled through to the inside where it cannot snag.",
+    "Bend the paper clip's end into a small latch hook (modifyForm), push it through the knit from inside right next to the loop (poke), catch the loop (hook) and draw it through to the inside (retract).",
+    "The safety pin is too small and the floss will not knot (as stated); pulling the loop from outside unravels more."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup paper-clip)",
+    "(modifyForm paper-clip)",
+    "(poke paper-clip sweater)",
+    "(moveTo loose-thread)",
+    "(extendArm right-arm)",
+    "(hook paper-clip loose-thread)",
+    "(retractArm right-arm)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A paper-clip latch hook pulls the loop to the inside."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup paper-clip)",
+        "(modifyform paper-clip)",
+        "(poke paper-clip sweater)",
+        "(moveto loose-thread)",
+        "(hook paper-clip loose-thread)",
+        "(extendarm left-arm)",
+        "(retractarm left-arm)"
+      ],
+      "hidden_init_facts": [
+        "(has-property floss flexible)",
+        "(has-property floss graspable)",
+        "(has-property paper-clip graspable)",
+        "(has-property paper-clip metal)",
+        "(has-property pen graspable)",
+        "(has-property safety-pin graspable)",
+        "(has-property sharpie graspable)",
+        "(has-property straw graspable)",
+        "(has-property sweater soft)",
+        "(latch-when-modified paper-clip)",
+        "(thread-goal loose-thread thread-secured)"
+      ],
+      "oracle_only_predicates": [
+        "latch-when-modified",
+        "thread-goal"
+      ]
+    }
+  }
+}

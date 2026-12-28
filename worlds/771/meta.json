@@ -1,0 +1,25 @@
+{
+ "id": "771",
+ "prompt": "At a food truck park, your takeout food is getting cold and you want to reheat it. Tools available: car engine, foil paper that is very thin and tears easily, a rock, a can of soda, a cloth bag. How do you reheat the food taking into account the condition of available tools?",
+ "source": "claude",
+ "assumptions": [
+  "Goal food-hot: the food is warmed through.",
+  "The engine is still hot from driving. Fold the thin foil double (fold) so it does not tear, wrap the food in it, and set it on the engine.",
+  "A single layer of foil tears (as stated) and the food would spill onto the engine; the rock and the cloth bag do not heat it."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup foil)",
+  "(fold foil)",
+  "(pickup food)",
+  "(wrapAround foil food)",
+  "(putdown foil)",
+  "(moveTo engine)",
+  "(putOn food engine)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Wrapped in foil folded double, the food warms on the engine."
+ ]
+}

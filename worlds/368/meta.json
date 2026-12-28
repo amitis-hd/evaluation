@@ -1,0 +1,83 @@
+{
+  "id": "368",
+  "prompt": "Your dog's food bowl has fallen on the floor and rolled under your wardrobe, but it's too heavy and wedged in to be moved. Tools available to you include a flexible metal ruler, a broomstick, a set of pipe cleaners, a pool noodle, a crochet hook, a crowbar, a lava lamp, a stapler, a yoga mat, a roll of plastic wrap, and a CD case. The catch is that the broomstick is not long enough to reach the bowl. How can you retrieve the food bowl using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "The bowl is too far under the wardrobe for any single item, the broomstick included.",
+    "The broomstick joined end to end with the metal ruler or the crowbar reaches it; joining needs a tie (pipe cleaners) or something sticky (plastic wrap)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup pipe-cleaners)",
+    "(pickup broomstick)",
+    "(connectTwoObjects broomstick ruler)",
+    "(putdown pipe-cleaners)",
+    "(moveTo wardrobe-gap)",
+    "(insertObjectIntoGap broomstick wardrobe-gap)",
+    "(extendArm right-arm)",
+    "(sweep right-arm)",
+    "(pickup bowl)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "No single item reaches the bowl; the broomstick extended with the ruler or the crowbar does."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(extendarm left-arm)",
+        "(pickup broomstick)",
+        "(connecttwoobjects broomstick crowbar)",
+        "(moveto bowl)",
+        "(moveto wardrobe-gap)",
+        "(insertobjectintogap crowbar wardrobe-gap)",
+        "(sweep left-arm)",
+        "(pickup bowl)"
+      ],
+      "hidden_init_facts": [
+        "(combined-reaches broomstick crowbar wardrobe-gap)",
+        "(combined-reaches broomstick ruler wardrobe-gap)",
+        "(combined-reaches crowbar broomstick wardrobe-gap)",
+        "(combined-reaches ruler broomstick wardrobe-gap)",
+        "(has-property bowl graspable)",
+        "(has-property broomstick graspable)",
+        "(has-property broomstick long)",
+        "(has-property broomstick rigid)",
+        "(has-property cd-case graspable)",
+        "(has-property crochet-hook graspable)",
+        "(has-property crochet-hook hook-shaped)",
+        "(has-property crowbar graspable)",
+        "(has-property crowbar hook-shaped)",
+        "(has-property crowbar metal)",
+        "(has-property crowbar rigid)",
+        "(has-property lava-lamp graspable)",
+        "(has-property pipe-cleaners flexible)",
+        "(has-property pipe-cleaners graspable)",
+        "(has-property pipe-cleaners long)",
+        "(has-property plastic-wrap graspable)",
+        "(has-property plastic-wrap sticky)",
+        "(has-property pool-noodle graspable)",
+        "(has-property pool-noodle soft)",
+        "(has-property ruler graspable)",
+        "(has-property ruler long)",
+        "(has-property stapler graspable)",
+        "(has-property wardrobe-gap has-gap)",
+        "(has-property yoga-mat graspable)"
+      ],
+      "oracle_only_predicates": [
+        "combined-reaches",
+        "long-enough"
+      ]
+    }
+  }
+}

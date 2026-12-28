@@ -1,0 +1,22 @@
+{
+ "id": "820",
+ "prompt": "You're chowing down on your delicious soup when you suddenly drop the only spoon at a camping dinner. Available tools: a Swiss army knife, a tin can, metal wire, duct tape. The Swiss army knife is blunt, making it hard to manipulate the tin can. How can you create a makeshift spoon?",
+ "source": "claude",
+ "assumptions": [
+  "Goal spoon-made: a spoon that holds soup.",
+  "Bend one end of the wire into a small loop with a handle (modifyForm), then stretch duct tape over the loop: it makes a bowl that holds soup.",
+  "With the blunt knife the tin can cannot be cut into a scoop (as stated); straight wire or tape alone holds nothing."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup wire)",
+  "(modifyForm wire)",
+  "(pickup duct-tape)",
+  "(wrapAround duct-tape wire)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Duct tape over a loop of bent wire makes a spoon."
+ ]
+}

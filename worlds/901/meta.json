@@ -1,0 +1,23 @@
+{
+ "id": "901",
+ "prompt": "The windshield of your car is full of dirt, and you don't have water or a car wash liquid. Available tools: a can of oil, a plastic bag, a screwdriver, a soda, an umbrella, a towel, and a pair of socks. However, the towel is very small and thin, and the soda is a small can of diet soda. How do you clean the windshield using these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the windshield is clean and clear (broken = smeared).",
+  "Pour the diet soda over the glass (it is not sugary, so it does not leave it sticky), then wipe it off with the socks.",
+  "Oil smears the glass; the towel is too small and thin to wipe the whole windshield (as stated); dry wiping just scratches the dirt round."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup soda)",
+  "(pickup socks)",
+  "(moveTo windshield)",
+  "(pour soda windshield)",
+  "(dab socks windshield)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Diet soda loosens the dirt and the socks wipe it off; oil smears."
+ ]
+}

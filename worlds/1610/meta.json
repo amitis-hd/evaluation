@@ -1,0 +1,23 @@
+{
+ "id": "1610",
+ "prompt": "The specialty battery compartment screw in your office's antique wall clock has been stripped, making it difficult to replace the batteries. The only resources you have at your disposal are a bendy plastic drinking straw, a blunt butter knife, a half-used tape dispenser with just enough tape to seal an envelope, an unbent paperclip, a small commemorative coin that's too large to fit into the screw slot, and a fresh rubber band. The butter knife is far too wide and blunt to unscrew the small compartment screw. How can you unscrew the compartment to replace the batteries with these materials?",
+ "source": "claude",
+ "assumptions": [
+  "Goal screw-out: the compartment screw turns out. It needs little torque.",
+  "Lay the rubber band over the stripped head (putOn), press the coin's flat face hard onto it and twist: the rubber grips the worn recess.",
+  "The knife is too wide and the coin too big for the slot (as stated); the bare coin slips on the stripped head; the paperclip and straw are too flimsy."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup rubber-band)",
+  "(pickup coin)",
+  "(moveTo screw)",
+  "(putOn rubber-band screw)",
+  "(twist coin)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A rubber band under a pressed coin grips the stripped screw."
+ ]
+}

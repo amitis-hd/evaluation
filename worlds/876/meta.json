@@ -1,0 +1,22 @@
+{
+ "id": "876",
+ "prompt": "Your flimsy flip-flops keep sinking in the sand at the beach making it difficult to walk. The items available to you are an eBook reader, a beach towel, a camera, two empty water bottles, a frisbee, a magazine, a pair of goggles, and plastic grocery bags. But, the plastic grocery bags you have have been filled with holes. How do you make the flip-flops work without your feet sinking using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal walk-easy: walking on the sand without sinking.",
+  "Tie a section of the magazine under each flip-flop, using the grocery bags twisted into cords (the holes do not matter for tying): the wider, stiffer sole spreads the weight.",
+  "There is only one frisbee, for two feet; the towel and the bottles do not stay under a foot."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup magazine)",
+  "(pickup flip-flops)",
+  "(connectTwoObjects magazine flip-flops)",
+  "(walk)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Magazine sections tied under the flip-flops keep them from sinking."
+ ]
+}

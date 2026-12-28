@@ -1,0 +1,25 @@
+{
+ "id": "1172",
+ "prompt": "The brake on your bike isn't working properly and there's no bike shop around. You have a clothes peg, a tin can, a screwdriver, a piece of leather, pliers, fishing line, and duct tape. Unfortunately, the piece of leather you have is too thin and small to act as a brake pad. How can you fix the brake?",
+ "source": "claude",
+ "assumptions": [
+  "Goal brake-fixed: the brake grips again. The pads are fine; the cable has gone slack.",
+  "Grip the brake cable with the pliers and pull it taut (hook, then retract the arm), then tighten the anchor bolt with the screwdriver (useTool).",
+  "The leather is too thin for a pad (as stated); a tin-can pad would wreck the rim."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup pliers)",
+  "(pickup screwdriver)",
+  "(moveTo brake-cable)",
+  "(extendArm right-arm)",
+  "(hook pliers brake-cable)",
+  "(retractArm right-arm)",
+  "(useTool screwdriver)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The slack cable, pulled taut and clamped, fixes the brake."
+ ]
+}

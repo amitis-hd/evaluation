@@ -1,0 +1,30 @@
+Something did not go as the robot expected: a step failed, or a check found the world different from what the plan expected. What the robot observed is real; the expectation, and the model behind it, may be wrong. Your job is to find out what happened and why, and to make sure the robot remembers it. You do not have to find the new plan: after you, the goal is planned again with what you learned. Answer with one JSON object only.
+
+Goal: {goal}
+What happens after your tools run: {afterwards}
+
+Failure report:
+{report}
+
+What the robot believes now (PDDL problem; facts not listed are unknown, not false):
+{problem}
+
+Tools you can use:
+{tools}
+
+Think first:
+1. What was expected, what happened instead, and which executed step changed it (see the steps executed last and the history of the checked facts).
+2. What this shows about how the world works, as a fact about the things involved, not about the robot. Never doubt an observation; mark guesses as guesses.
+3. Which kind of problem it is:
+   - planning: the plan relied on something about the world that is not so -> lesson
+   - model: an action's own precondition or effect is wrong, so no plan can work -> change the model
+   - belief: a fact never observed is wrong -> correct it
+4. Assuming the goal is achievable, write a sentence that would help the planner the next time it attempts this goal.
+
+Change the model or belief only on evidence, never to make the goal reachable. Do not repeat earlier recoveries. If nothing needs fixing, choose no tools.
+
+Answer format (concise; state the learned fact and what it means for the goal; do not plan concrete solutions):
+  {"explanation": "<what happened, what it shows: 1-3 sentences>",
+   "tools": ["<tool name from the list>", ...]}
+
+{feedback}

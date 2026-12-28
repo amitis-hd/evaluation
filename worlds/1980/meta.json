@@ -1,0 +1,70 @@
+{
+  "id": "1980",
+  "prompt": "You need to store leather gloves and woolen hats for winter but have a small closet. You have a blue and white bandana, a red silk formal tie, a roll of resilient string, a small cardboard box, binder clips made of sturdy metal, and long, cylindrical postal mailing tubes. However, the postal mailing tubes are too narrow in diameter to fit the winter hats. How can you create a storage system for winter accessories?",
+  "source": "claude",
+  "assumptions": [
+    "Goal accessories-stored: gloves and hats hung up, off the closet floor.",
+    "Tie the string tight across the inside of the closet, door or wall (wrapAround), and hang the gloves and hats from it with the binder clips (dab).",
+    "The hats will not fit in the narrow tubes (as stated) and the box is small (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup string)",
+    "(moveTo closet)",
+    "(wrapAround string closet)",
+    "(putdown string)",
+    "(moveTo bedroom)",
+    "(pickup binder-clips)",
+    "(dab binder-clips accessories)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A string line with binder clips hangs them up."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 35,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup binder-clips)",
+        "(pickup string)",
+        "(wraparound string closet)",
+        "(dab binder-clips accessories)"
+      ],
+      "hidden_init_facts": [
+        "(clip binder-clips)",
+        "(has-property accessories graspable)",
+        "(has-property accessories soft)",
+        "(has-property bandana graspable)",
+        "(has-property binder-clips graspable)",
+        "(has-property binder-clips metal)",
+        "(has-property box container)",
+        "(has-property box graspable)",
+        "(has-property string flexible)",
+        "(has-property string graspable)",
+        "(has-property string long)",
+        "(has-property tie graspable)",
+        "(has-property tubes graspable)",
+        "(line string)",
+        "(store-goal closet accessories-stored)",
+        "(stores accessories)"
+      ],
+      "oracle_only_predicates": [
+        "clip",
+        "clipped",
+        "line",
+        "store-goal",
+        "stores",
+        "strung"
+      ]
+    }
+  }
+}

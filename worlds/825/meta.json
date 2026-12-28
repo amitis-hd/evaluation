@@ -1,0 +1,22 @@
+{
+ "id": "825",
+ "prompt": "You need to squeeze some lemons onto your seafood but don't have a lemon squeezer. Available tools: a fork with short tines, a plastic bag, and a water bottle with a small opening. How can you squeeze the lemons?",
+ "source": "claude",
+ "assumptions": [
+  "Goal lemon-squeezed: lemon juice on the seafood. There is no knife to cut the lemons.",
+  "Stab the fork's tines into the lemon (poke) to break through the peel, then squeeze it by hand (press) over the seafood.",
+  "A whole, unpierced lemon gives no juice when squeezed."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup fork)",
+  "(pickup lemons)",
+  "(poke fork lemons)",
+  "(press lemons)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Pierced with the fork, the lemon can be squeezed by hand."
+ ]
+}

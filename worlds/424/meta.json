@@ -1,0 +1,84 @@
+{
+  "id": "424",
+  "prompt": "Your garden hose has sprung a leak, and you don't have a hose repair kit. Items available include an old tire tube, a plastic bag, a rubber band, duct tape, an inflatable pool ring, a beach ball, a pair of scissors and a spoon. The constraint here is that the hole in the hose is too large to be covered by just a rubber band and plastic bag. How can you temporarily fix the leak in the garden hose with these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal leak-fixed: the hole is sealed well enough to use the hose.",
+    "A patch cut from the tire tube (modifyForm, with the scissors in the other hand), wrapped over the hole and bound tight with duct tape, seals it.",
+    "Duct tape alone, the plastic bag and the rubber band do not hold against the water pressure on so large a hole."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup scissors)",
+    "(pickup tire-tube)",
+    "(modifyForm tire-tube)",
+    "(putdown scissors)",
+    "(pickup duct-tape)",
+    "(moveTo hose)",
+    "(wrapAround tire-tube hose)",
+    "(wrapAround duct-tape hose)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Cutting the tire tube needs the scissors.",
+    "A tire-tube patch bound with duct tape seals the hole."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 33,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup duct-tape)",
+        "(pickup tire-tube)",
+        "(wraparound tire-tube hose)",
+        "(throw )",
+        "(pickup scissors)",
+        "(pickup tire-tube)",
+        "(modifyform tire-tube)",
+        "(throw )",
+        "(pickup duct-tape)",
+        "(wraparound duct-tape hose)"
+      ],
+      "hidden_init_facts": [
+        "(binds duct-tape)",
+        "(has-property beach-ball flexible)",
+        "(has-property beach-ball graspable)",
+        "(has-property duct-tape graspable)",
+        "(has-property duct-tape sticky)",
+        "(has-property hose flexible)",
+        "(has-property hose graspable)",
+        "(has-property hose long)",
+        "(has-property plastic-bag graspable)",
+        "(has-property plastic-bag thin)",
+        "(has-property plastic-bag waterproof)",
+        "(has-property pool-ring flexible)",
+        "(has-property pool-ring graspable)",
+        "(has-property rubber-band flexible)",
+        "(has-property rubber-band graspable)",
+        "(has-property scissors graspable)",
+        "(has-property scissors sharp)",
+        "(has-property spoon graspable)",
+        "(has-property tire-tube flexible)",
+        "(has-property tire-tube graspable)",
+        "(has-property tire-tube waterproof)",
+        "(leak-goal hose leak-fixed)",
+        "(needs-cutting tire-tube)",
+        "(patch-for tire-tube hose)"
+      ],
+      "oracle_only_predicates": [
+        "binds",
+        "leak-goal",
+        "needs-cutting",
+        "patch-for"
+      ]
+    }
+  }
+}

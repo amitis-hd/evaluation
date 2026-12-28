@@ -1,0 +1,64 @@
+{
+  "id": "784",
+  "prompt": "You've lost your key in a sandy playground. You have a beach ball, a children's plastic shovel that is quite small and has a crack, a picnic blanket, an ice cream scoop, and a picnic umbrella. How should you do?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: the key is found and picked up. The playground's sand covers three areas: the sandbox, round the swings and under the slide. Where the key is buried is not known.",
+    "The ice cream scoop digs and sifts the sand well; dug at the right spot, it turns up the key.",
+    "The cracked toy shovel snaps; the umbrella and the beach ball do not dig."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup ice-cream-scoop)",
+    "(moveTo slide)",
+    "(dig)",
+    "(pickup key)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The key is buried under the slide.",
+    "Only the ice cream scoop digs well."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup ice-cream-scoop)",
+        "(moveto key)",
+        "(moveto slide)",
+        "(dig )",
+        "(pickup key)"
+      ],
+      "hidden_init_facts": [
+        "(buried key slide)",
+        "(digs-sand ice-cream-scoop)",
+        "(has-property beach-ball graspable)",
+        "(has-property beach-ball soft)",
+        "(has-property blanket graspable)",
+        "(has-property blanket large)",
+        "(has-property ice-cream-scoop graspable)",
+        "(has-property ice-cream-scoop metal)",
+        "(has-property ice-cream-scoop rigid)",
+        "(has-property key graspable)",
+        "(has-property key metal)",
+        "(has-property key small)",
+        "(has-property shovel graspable)",
+        "(has-property umbrella graspable)",
+        "(has-property umbrella long)"
+      ],
+      "oracle_only_predicates": [
+        "buried",
+        "digs-sand"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "1955",
+ "prompt": "You're on a scenic hike through the woods when your shoelace suddenly snaps. In your backpack, you have a wristwatch with a thin strap, a plastic bag with small holes in it, a basic compass that is not flexible, a roll of dental floss that is thinner than usual, and a roll of stiff punch tape which is mostly used for programming old computers. The dental floss, though mighty for teeth, may not be strong enough to fully secure your shoes for the rest of the hike. The compass and punch tape are both rigid and cannot be used in place of a lace. How can you resolve this shoelace situation and continue your hike?",
+ "source": "claude",
+ "assumptions": [
+  "Goal shoe-laced: the shoe is laced and tied firmly.",
+  "Twist the plastic bag tightly into a strong cord (twist; the small holes do not matter), thread it through the eyelets and tie it (insertObjectIntoGap). Or twist several strands of floss together into a stronger cord.",
+  "One strand of floss is not strong enough (as stated); the compass and punch tape are rigid (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup plastic-bag)",
+  "(twist plastic-bag)",
+  "(moveTo shoe)",
+  "(insertObjectIntoGap plastic-bag shoe)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A twisted plastic-bag cord (or plied floss) is a lace."
+ ]
+}

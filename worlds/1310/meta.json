@@ -1,0 +1,65 @@
+{
+  "id": "1310",
+  "prompt": "You're on a trip and forgot your toothbrush. You have baking soda, a coffee stirrer, a small towel, a clean washcloth, a piece of floss, toothpaste, a straw, and chewing gum. However, you are currently in a place with no access to clean water. How can you maintain oral hygiene?",
+  "source": "claude",
+  "assumptions": [
+    "Goal teeth-clean.",
+    "Wrap the clean washcloth round a finger, put toothpaste on it (dab) and scrub the teeth (wiggleHand); spit the paste out, no rinse needed. Floss as well.",
+    "Without water, baking soda stays a dry powder; gum does not clean the teeth; the cloth needs the paste."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup toothpaste)",
+    "(dab toothpaste washcloth)",
+    "(pickup washcloth)",
+    "(wiggleHand)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A washcloth with toothpaste on a finger brushes the teeth."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup toothpaste)",
+        "(dab toothpaste washcloth)",
+        "(pickup washcloth)",
+        "(wigglehand )"
+      ],
+      "hidden_init_facts": [
+        "(clean-goal teeth-clean)",
+        "(has-property baking-soda granular)",
+        "(has-property baking-soda graspable)",
+        "(has-property floss graspable)",
+        "(has-property floss thin)",
+        "(has-property gum graspable)",
+        "(has-property gum soft)",
+        "(has-property stirrer graspable)",
+        "(has-property straw graspable)",
+        "(has-property toothpaste graspable)",
+        "(has-property toothpaste soft)",
+        "(has-property towel graspable)",
+        "(has-property washcloth absorbent)",
+        "(has-property washcloth graspable)",
+        "(has-property washcloth soft)",
+        "(paste toothpaste)",
+        "(scrubber washcloth)"
+      ],
+      "oracle_only_predicates": [
+        "clean-goal",
+        "paste",
+        "scrubber"
+      ]
+    }
+  }
+}

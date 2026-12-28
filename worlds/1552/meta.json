@@ -1,0 +1,62 @@
+{
+  "id": "1552",
+  "prompt": "As a school bus driver, your steering got jammed while driving, and it's now very stiff. You find a deflated balloon with weak elasticity, an umbrella with a bent handle, a rubber glove with a small tear, an aerosol can of lubricant but the spray head is missing, a thin roll of paper towels, and a metal straw that is clogged with something sticky and cannot be unclogged. How can you, with these constraints, apply the lubricant to the steering mechanism?",
+  "source": "claude",
+  "assumptions": [
+    "Goal steering-freed: lubricant is worked into the steering joint. The bus is stopped.",
+    "Hold a wad of paper towel over the can's bare valve stem and press the stem with a fingernail (dab) to soak the towel, then work the soaked towel into the steering joint (dab).",
+    "The straw is clogged and the balloon too weak to act as a nozzle (as stated); the bare stem sprays everywhere but the joint."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup lubricant-can)",
+    "(dab lubricant-can paper-towels)",
+    "(pickup paper-towels)",
+    "(moveTo steering)",
+    "(dab paper-towels steering)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Lubricant soaked into paper towel is wiped into the joint."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 33,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup lubricant-can)",
+        "(dab lubricant-can paper-towels)",
+        "(pickup paper-towels)",
+        "(dab paper-towels steering)"
+      ],
+      "hidden_init_facts": [
+        "(applicator paper-towels)",
+        "(has-property balloon graspable)",
+        "(has-property glove graspable)",
+        "(has-property lubricant-can container)",
+        "(has-property lubricant-can graspable)",
+        "(has-property paper-towels absorbent)",
+        "(has-property paper-towels graspable)",
+        "(has-property straw graspable)",
+        "(has-property straw metal)",
+        "(has-property umbrella graspable)",
+        "(lube-goal steering steering-freed)",
+        "(valve lubricant-can)"
+      ],
+      "oracle_only_predicates": [
+        "applicator",
+        "lube-goal",
+        "lubed",
+        "valve"
+      ]
+    }
+  }
+}

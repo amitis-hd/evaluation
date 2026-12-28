@@ -1,0 +1,22 @@
+{
+ "id": "2049",
+ "prompt": "The wooden door to your room doesn't stay closed due to loose brass hinges, and you don't have a screwdriver handy. At your disposal, you have a bottle of multi-purpose adhesive glue, a long, stretchy rubber band, a disposable plastic knife from a takeaway restaurant, a copper penny, a flattened popsicle stick, and a regular-sized white bar of soap. However, the knife is a plastic one which is incapable of wedging the loose screws tighter. How can you tighten the hinges to ensure the door stays closed?",
+ "source": "claude",
+ "assumptions": [
+  "Goal door-fixed: the hinge screws are tight.",
+  "Use the penny's edge as a screwdriver in the slotted brass screws (insertObjectIntoGap, twist); if a hole is stripped, pack it with splinters of the popsicle stick and glue first.",
+  "The plastic knife bends (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup penny)",
+  "(moveTo hinge-screw)",
+  "(insertObjectIntoGap penny hinge-screw)",
+  "(twist penny)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The penny turns the slotted screws."
+ ]
+}

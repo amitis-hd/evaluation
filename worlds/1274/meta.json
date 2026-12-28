@@ -1,0 +1,27 @@
+{
+ "id": "1274",
+ "prompt": "The hoop for your basketball game is broken, but the game must go on. You have a hammer, a hula hoop, a carabiner, some duct tape which doesn't have enough adhesive to keep the trash can attached to the hula hoop, a roll of thin wire, an inflatable beach ball, rope, a stepladder, and a trash can without a bottom. How do you set up an alternative hoop?",
+ "source": "claude",
+ "assumptions": [
+  "Goal hoop-up: a hoop fixed at the old rim's height on the backboard.",
+  "Set the stepladder at the backboard, climb it, and wire (or rope) the hula hoop, or the bottomless trash can, to the backboard where the rim was.",
+  "The duct tape does not hold (as stated); from the ground it cannot be fixed at height."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup stepladder)",
+  "(moveTo backboard)",
+  "(putdown stepladder)",
+  "(moveTo court)",
+  "(pickup hula-hoop)",
+  "(pickup wire)",
+  "(moveTo stepladder)",
+  "(climbOnObject stepladder)",
+  "(wrapAround wire hula-hoop)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The hula hoop or trash can wired up from the stepladder is the hoop."
+ ]
+}

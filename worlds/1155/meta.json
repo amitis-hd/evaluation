@@ -1,0 +1,20 @@
+{
+ "id": "1155",
+ "prompt": "You need to chop a lot of hard and large vegetables but your knife is blunt. You have an egg whisk, a cheese grater, a spoon, a potato masher, a rolling pin, a peeler, and a fork. How do you prepare the vegetables?",
+ "source": "claude",
+ "assumptions": [
+  "Goal veg-prepared: the vegetables are cut small enough to cook.",
+  "Grate them on the cheese grater (rub them over it, dab), or slice them into thin ribbons with the peeler.",
+  "The blunt knife does not cut them (as stated); the masher and rolling pin cannot break hard vegetables."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup vegetables)",
+  "(dab vegetables grater)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The grater or the peeler cuts them up."
+ ]
+}

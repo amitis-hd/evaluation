@@ -1,0 +1,28 @@
+{
+ "id": "1360",
+ "prompt": "In a woodworking class, you need to accurately measure and cut a piece of wood to fit a specific angle in a project. However, the protractor you planned to use is missing and the pencil lead is broken with no sharpener available. The available items are a chisel, a ruler, a set square, a pencil, a small mirror, wood glue, and a compass. How can you measure and cut the wood to the correct angle using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal wood-cut: the wood is cut along the right angle.",
+  "Whittle the pencil to a point with the chisel (modifyForm), lay the set square on the wood at the angle and draw the line along it (dab), then cut along the line with the chisel.",
+  "The broken pencil cannot mark (as stated); cutting unmarked misses the angle."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup set-square)",
+  "(moveTo wood)",
+  "(putOn set-square wood)",
+  "(moveTo workshop)",
+  "(pickup chisel)",
+  "(pickup pencil)",
+  "(modifyForm pencil)",
+  "(moveTo wood)",
+  "(dab pencil wood)",
+  "(dab chisel wood)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The chisel sharpens the pencil; the set square gives the angle."
+ ]
+}

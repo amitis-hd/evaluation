@@ -1,0 +1,2 @@
+framework,problems,not_scored_infrastructure_errors,feedback,correct_%,solvable,solved_%,unsolvable,unsolvable_detected_%,solved_first_try,solved_after_recovery,avg_framework_calls,avg_steps,avg_failed_steps,avg_syntax_errors,avg_syntax_repairs,avg_replans,avg_observations,avg_plan_len_vs_shortest,quality_%,avg_llm_calls,avg_tokens,end_reasons,step_failures
+observing,1,0,detailed,0.0,1,0.0,0,,0,0,20.0,10.0,0.0,0.0,0.0,8.0,16.0,,,112.0,554645.0,"{""gave_up"": 1}",{}

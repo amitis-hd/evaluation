@@ -1,0 +1,78 @@
+{
+  "id": "392",
+  "prompt": "A screw has fallen out of your living room wall clock, and it's now loose and wobbling. You have a disposable plastic knife, a pair of chopsticks, tweezers, a broken pen, a banana, a credit card, a door stopper, a toothpick, a paper clip, and a stripped screw head. How do you secure the wall clock back in place?",
+  "source": "claude",
+  "assumptions": [
+    "Goal clock-secured: the screw is back in its hole and holds the clock.",
+    "The stripped screw can only be pushed in, and the worn hole is too wide to grip it until it is plugged.",
+    "A toothpick, or a chopstick tip snapped off (modifyForm), pushed into the hole first makes the screw grip; the paper clip does not."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup toothpick)",
+    "(pickup screw)",
+    "(moveTo hole)",
+    "(insertObjectIntoGap toothpick hole)",
+    "(insertObjectIntoGap screw hole)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A toothpick or a snapped-off chopstick tip in the hole makes the screw grip."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 33,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup screw)",
+        "(pickup toothpick)",
+        "(moveto hole)",
+        "(insertobjectintogap toothpick hole)",
+        "(insertobjectintogap screw hole)"
+      ],
+      "hidden_init_facts": [
+        "(has-property banana graspable)",
+        "(has-property banana soft)",
+        "(has-property broken-pen graspable)",
+        "(has-property chopsticks graspable)",
+        "(has-property chopsticks rigid)",
+        "(has-property chopsticks thin)",
+        "(has-property credit-card graspable)",
+        "(has-property credit-card rigid)",
+        "(has-property credit-card thin)",
+        "(has-property door-stopper graspable)",
+        "(has-property door-stopper soft)",
+        "(has-property hole has-gap)",
+        "(has-property paper-clip graspable)",
+        "(has-property paper-clip metal)",
+        "(has-property paper-clip thin)",
+        "(has-property plastic-knife graspable)",
+        "(has-property screw graspable)",
+        "(has-property screw metal)",
+        "(has-property screw small)",
+        "(has-property toothpick graspable)",
+        "(has-property toothpick rigid)",
+        "(has-property toothpick thin)",
+        "(has-property tweezers graspable)",
+        "(has-property tweezers metal)",
+        "(plugs toothpick hole)",
+        "(plugs-when-modified chopsticks hole)",
+        "(seats screw hole clock-secured)"
+      ],
+      "oracle_only_predicates": [
+        "plugged",
+        "plugs",
+        "plugs-when-modified",
+        "seats"
+      ]
+    }
+  }
+}

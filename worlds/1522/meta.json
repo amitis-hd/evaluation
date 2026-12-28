@@ -1,0 +1,21 @@
+{
+ "id": "1522",
+ "prompt": "The bell system fails at university, disrupting class scheduling. You have a piano in a music hall nearby, a drum set, a microphone with a limited short-range pick-up, a guitar, a loudspeaker, and a stopwatch. But, the loudspeaker is in a different room than the piano, and both the piano and the stopwatch require electricity to function. How can you create a temporary bell system?",
+ "source": "claude",
+ "assumptions": [
+  "Goal bell-rung: everyone in the building hears the change of class. The power is out (as the electric piano and stopwatch imply); the times are known from a watch or clock.",
+  "Take a drum from the drum set into the main corridor and beat it hard at each change of class (useTool).",
+  "The piano, stopwatch, microphone and loudspeaker need power, and the microphone's pick-up is short (as stated); the guitar is too quiet."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup drum-set)",
+  "(moveTo corridor)",
+  "(useTool drum-set)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A drum beaten in the corridor is the bell."
+ ]
+}

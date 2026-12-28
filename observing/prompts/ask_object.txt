@@ -1,0 +1,5 @@
+A robot looks closely at {object}. This is everything it can see about it:
+{seen}
+
+Answer the question from what is seen. Be brief and say only what is seen. If it can be answered yes or no, start with "yes" or "no", then say in one short sentence what shows it.
+Question: {question}

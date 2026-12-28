@@ -1,0 +1,24 @@
+{
+ "id": "640",
+ "prompt": "You're camping and need to cook a soup, but you forgot your ladle. Tools available: an empty can, a stick, duct tape, a metal spatula, and a roll of aluminum foil. But the duct tape has lost its adhesive quality, the stick is thin and not sturdy and the aluminum foil is very thin and easily torn. How can you create a makeshift ladle with these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal ladle-made: a scoop on a handle, strong enough for hot soup.",
+  "The can, bound to the metal spatula's handle with the foil folded into a thick, strong strip, makes a ladle.",
+  "The duct tape no longer sticks (so it is not sticky here), the stick is too weak for a handle, and a single layer of foil tears (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup foil)",
+  "(fold foil)",
+  "(putdown foil)",
+  "(pickup can)",
+  "(pickup spatula)",
+  "(connectTwoObjects can spatula)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Foil folded into a thick strip binds the can to the spatula."
+ ]
+}

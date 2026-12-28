@@ -1,0 +1,16 @@
+{
+ "id": "1196",
+ "prompt": "Your roller shutter is stuck halfway, but your ladder isn't tall enough. You have a flask, a roll of duct tape, a broom, a beach ball, a fishing rod, a vacuum cleaner, and a piece of string. However, the roller shutter is extremely heavy and the broom will break if used to push. How will you fix the roller shutter?",
+ "source": "claude",
+ "assumptions": [
+  "Goal shutter-fixed: the jam in the roller box at the top is freed.",
+  "Unsolvable: the jam is out of reach even from the ladder (as stated); the broom breaks if it pushes (as stated); the fishing rod and string are too flexible to work a very heavy shutter; nothing else reaches."
+ ],
+ "solvable": false,
+ "unsolvable_reason": "The jam is out of reach from the short ladder; the broom breaks when pushing and the flexible rod or string cannot move an extremely heavy shutter.",
+ "gold_plan": [],
+ "quality_checks": [],
+ "hidden_information": [
+  "Nothing reaches and frees the jam."
+ ]
+}

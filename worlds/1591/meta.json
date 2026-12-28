@@ -1,0 +1,25 @@
+{
+ "id": "1591",
+ "prompt": "You want to train your flowering vine to grow around a particular path, but don't have a trellis. You have a small watering can made of galvanized steel, a few pairs of delicate gardening gloves, an old bicycle wheel without a tire, a broken umbrella with a metal skeleton, some rough textured twine, and a tall fiberglass ladder. However, the twine is too short and the bicycle wheel is a bit rusty. How can you accomplish your goal?",
+ "source": "claude",
+ "assumptions": [
+  "Goal vine-trained: the vine climbs a support along the path.",
+  "Lay or stand the tall ladder along the path as a trellis and tie the vine's shoots to its rungs with short bits of twine; the twine only has to reach round a rung.",
+  "The twine is too short to string a line (as stated); the small wheel and broken umbrella do not span the path."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup ladder)",
+  "(moveTo path)",
+  "(putdown ladder)",
+  "(moveTo garden)",
+  "(pickup twine)",
+  "(moveTo path)",
+  "(wrapAround twine ladder)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The ladder is the trellis."
+ ]
+}

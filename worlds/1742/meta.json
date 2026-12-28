@@ -1,0 +1,24 @@
+{
+ "id": "1742",
+ "prompt": "It's move out day, and your job is to pack a huge, heavy Persian rug, but no packing straps are available. The objects around you are a half-sized broom with a short metal handle, a couple of vintage long leather belts, a regular-sized pencil with a used eraser, a low-strength duct tape, a t-shirt from your last marathon, and a small metal lunchbox. The broomstick is shorter than the width of the rug after you roll it and the antique leather belts are so worn they could snap under tension. The old t-shirt and the lunchbox are of no practical use. How can you tackle this situation and pack up the rug securely with these given items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal rug-packed: the rug is rolled and held rolled for the move.",
+  "Roll the rug tightly (press), then wrap the low-strength tape round it many times at several points: many layers hold a roll with no pull on them.",
+  "The worn belts snap under tension (as stated); the short broom is no core."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(moveTo rug)",
+  "(press rug)",
+  "(moveTo house)",
+  "(pickup duct-tape)",
+  "(moveTo rug)",
+  "(wrapAround duct-tape rug)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Many turns of the weak tape hold the roll."
+ ]
+}

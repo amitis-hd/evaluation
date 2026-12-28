@@ -1,0 +1,29 @@
+{
+ "id": "1441",
+ "prompt": "You have to do a pedicure but don't have any foot soak or a foot file. The items available are a quartz stone, a tub, nail polish, Epsom salt, warm water, facial cleanser, a soft towel, foot lotion, baking soda, and a toothbrush. The tub has a hole that can't hold water, and the toothbrush has delicate bristles. The quartz stone is very smooth on both sides. How can you get a clean and fresh foot using these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal foot-fresh: softened, dead skin off, moisturised.",
+  "The tub leaks (as stated), so pour the warm water (with Epsom salt) onto the towel and wrap the feet in it as a hot compress; scrub with a baking-soda and cleanser paste, then rub in the foot lotion.",
+  "Water in the tub drains out; the smooth quartz and soft toothbrush remove nothing (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup towel)",
+  "(pickup warm-water)",
+  "(pour warm-water towel)",
+  "(putdown warm-water)",
+  "(wrapAround towel foot)",
+  "(putdown towel)",
+  "(pickup baking-soda)",
+  "(dab baking-soda foot)",
+  "(putdown baking-soda)",
+  "(pickup lotion)",
+  "(dab lotion foot)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A hot towel compress replaces the soak."
+ ]
+}

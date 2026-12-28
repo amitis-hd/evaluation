@@ -1,0 +1,22 @@
+{
+ "id": "1822",
+ "prompt": "A sudden gust of wind has blown your old parchment map overboard. Though retrieved, it's ripped into four uneven pieces. You have a pen out of ink, a large bird feather, a compass with a detached, magnetic needle, a wet roll of cotton that's too soggy to use immediately, a hot thermos of unsweetened coffee that's cooling down rapidly, and a reel of scotch tape that's not strong enough to hold itself in the heavy winds. The wind gusts are intermittent. How could you repair your map?",
+ "source": "claude",
+ "assumptions": [
+  "Goal map-fixed: the four pieces taped back together.",
+  "Shelter the pieces, fit them together and hold them flat (press) through a gust, then tape the seams in the next lull (wrapAround); tape both sides.",
+  "Taping loose pieces while the wind blows fails (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup map-pieces)",
+  "(press map-pieces)",
+  "(pickup tape)",
+  "(wrapAround tape map-pieces)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Hold the pieces flat and tape in the lulls."
+ ]
+}

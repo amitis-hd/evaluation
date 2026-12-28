@@ -1,0 +1,93 @@
+{
+  "id": "1088",
+  "prompt": "You need to catch a fish but you don't have a fishing rod. You have a safety pin, a beach towel, a knife, a bread slice, a can of tuna, a bottle cap, a piece of string, and a branch. However, the branch is too short to reach the water from the bank. How do you catch a fish?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: a fish caught and in hand. The branch cannot reach the water as a rod.",
+    "Bend the safety pin into a hook (modifyForm), tie the string to it, bait it with bread (dab), cast it in by hand from the bank and pull in the fish (extend, then retract the arm).",
+    "An unbent pin or an unbaited hook catches nothing; the short branch does not reach (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup safety-pin)",
+    "(modifyForm safety-pin)",
+    "(pickup string)",
+    "(wrapAround string safety-pin)",
+    "(putdown safety-pin)",
+    "(pickup bread)",
+    "(dab bread safety-pin)",
+    "(putdown bread)",
+    "(moveTo water)",
+    "(insertObjectIntoGap safety-pin water)",
+    "(extendArm right-arm)",
+    "(retractArm right-arm)",
+    "(pickup fish)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A bent safety pin on the string, baited with bread, catches a fish."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 34,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(extendarm left-arm)",
+        "(pickup string)",
+        "(wraparound string safety-pin)",
+        "(pickup bread)",
+        "(dab bread safety-pin)",
+        "(throw )",
+        "(pickup safety-pin)",
+        "(modifyform safety-pin)",
+        "(pickup string)",
+        "(moveto fish)",
+        "(moveto water)",
+        "(insertobjectintogap safety-pin water)",
+        "(retractarm left-arm)",
+        "(throw )",
+        "(pickup fish)"
+      ],
+      "hidden_init_facts": [
+        "(bait bread)",
+        "(bites fish)",
+        "(has-property bottle-cap graspable)",
+        "(has-property branch graspable)",
+        "(has-property bread graspable)",
+        "(has-property bread soft)",
+        "(has-property fish graspable)",
+        "(has-property knife graspable)",
+        "(has-property knife sharp)",
+        "(has-property safety-pin graspable)",
+        "(has-property safety-pin metal)",
+        "(has-property safety-pin sharp)",
+        "(has-property string flexible)",
+        "(has-property string graspable)",
+        "(has-property string long)",
+        "(has-property towel graspable)",
+        "(has-property tuna container)",
+        "(has-property tuna graspable)",
+        "(has-property tuna openable)",
+        "(has-property water has-gap)",
+        "(hook-when-modified safety-pin)",
+        "(line string)",
+        "(ties-to string safety-pin)"
+      ],
+      "oracle_only_predicates": [
+        "bait",
+        "bites",
+        "hook-when-modified",
+        "line",
+        "ties-to"
+      ]
+    }
+  }
+}

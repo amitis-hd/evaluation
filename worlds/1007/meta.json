@@ -1,0 +1,60 @@
+{
+  "id": "1007",
+  "prompt": "You want to create a splash of water at a specific point in your swimming pool but can't enter the water. Available tools: a pool noodle, a skateboard, a frying pan, a large flat piece of cardboard, a barbell, a long thin bamboo stick, a life jacket, a heavy rock, and a balloon filled with water. The stick is too weak and inflexible to support the water-filled balloon, the barbell is too heavy to throw the balloon, the life jacket isn't firm enough to launch the balloon, and the pool noodle is too bendy. How can you achieve your goal with these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal splash-made: a splash at the chosen point, a short throw from the poolside.",
+    "Throw the water balloon at the point by hand (no launcher is needed), or lob the heavy rock in.",
+    "The constraints rule out the stick, barbell, life jacket and noodle as launchers; none is needed for a short throw."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup water-balloon)",
+    "(throw)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The balloon or the rock thrown by hand makes the splash."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup water-balloon)",
+        "(throw)"
+      ],
+      "hidden_init_facts": [
+        "(has-property bamboo-stick graspable)",
+        "(has-property cardboard graspable)",
+        "(has-property cardboard large)",
+        "(has-property frying-pan graspable)",
+        "(has-property frying-pan metal)",
+        "(has-property life-jacket graspable)",
+        "(has-property pool-noodle graspable)",
+        "(has-property rock graspable)",
+        "(has-property skateboard graspable)",
+        "(has-property skateboard rigid)",
+        "(has-property water-balloon fragile)",
+        "(has-property water-balloon graspable)",
+        "(poolside poolside)",
+        "(splash-goal splash-made)",
+        "(throwable-far rock)",
+        "(throwable-far water-balloon)"
+      ],
+      "oracle_only_predicates": [
+        "poolside",
+        "splash-goal",
+        "throwable-far"
+      ]
+    }
+  }
+}

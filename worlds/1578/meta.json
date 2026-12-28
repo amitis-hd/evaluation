@@ -1,0 +1,27 @@
+{
+ "id": "1578",
+ "prompt": "You're trying to prune a high shrub, but your shears are broken. You have a round hair tie, thick twine, a small piece of wax paper, a plastic cup with a small chip at the rim, a respectfully sharp kitchen knife with a rubber handle, and a thin wooden stick about 2 feet long. The wooden stick is curved and not sturdy enough to support the weight of the knife. How can you create a tool to trim the shrub, considering your resources?",
+ "source": "claude",
+ "assumptions": [
+  "Goal shrub-pruned: the high growth is cut back.",
+  "Toss the twine over the high branches (throw), pull them down with it (press) and hold them while cutting them with the kitchen knife (dab).",
+  "The stick is too weak to carry the knife (as stated); the knife cannot reach the top unaided."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup twine)",
+  "(moveTo shrub-top)",
+  "(throw)",
+  "(pickup twine)",
+  "(press twine)",
+  "(moveTo garden)",
+  "(pickup knife)",
+  "(moveTo shrub-top)",
+  "(dab knife shrub-top)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Pull the branches down with the twine, then cut with the knife."
+ ]
+}

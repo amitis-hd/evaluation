@@ -1,0 +1,20 @@
+{
+ "id": "1727",
+ "prompt": "You need to perform a tricep dip exercise but don't have parallel bars. You have a broomstick that is very thick across, two sturdy yet uneven tables, a soft skipping rope, a rusty but sturdy shower rod, and brittle yoga blocks. The difference in height between the tables is significant, making it difficult to perform tricep dips on them. How can you workout using these items given the constraints?",
+ "source": "claude",
+ "assumptions": [
+  "Goal dips-done.",
+  "Do bench dips: hands on the edge of one sturdy table behind you, feet out on the floor, lower and press up (press). One table is enough, so the height difference does not matter.",
+  "Levelling the tables on the brittle yoga blocks breaks them (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(moveTo table-a)",
+  "(press table-a)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "One table edge serves for bench dips."
+ ]
+}

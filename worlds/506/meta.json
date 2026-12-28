@@ -1,0 +1,23 @@
+{
+ "id": "506",
+ "prompt": "Your apartment smells musty after being shut throughout winter. Available: an old pair of pantyhose, a crockpot, a bottle of essential oil, a box of dryer sheets, baking soda, and a bunch of fresh lemons. The crockpot is too small to create a noticeable change in the room. How do you use these items to freshen up your space?",
+ "source": "claude",
+ "assumptions": [
+  "Goal room-fresh: the musty smell is gone and the room smells fresh.",
+  "Baking soda poured into the pantyhose makes a breathable sachet that draws out the must; a few drops of essential oil dabbed onto it scent the room.",
+  "The crockpot is too small (as stated); oil or dryer sheets alone only mask the smell for a while."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup soda-box)",
+  "(pour soda-box pantyhose)",
+  "(putdown soda-box)",
+  "(pickup essential-oil)",
+  "(dab essential-oil pantyhose)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Baking soda absorbs the musty smell; oil on a baking-soda sachet scents the room."
+ ]
+}

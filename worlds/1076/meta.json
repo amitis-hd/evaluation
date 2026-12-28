@@ -1,0 +1,60 @@
+{
+  "id": "1076",
+  "prompt": "During a camping trip in the rain, you realize that your tent has a leak. The tent is too high for you to reach the leaking spot. The available items are a pair of boots, a sketchpad, a pocket knife, a carabiner, a tin can, a pack of zip ties, a headlamp, and a plastic tarp. How can you fix the leak in your tent using only these items to keep yourself dry during the night?",
+  "source": "claude",
+  "assumptions": [
+    "Goal tent-dry: no rain comes through the leak overnight.",
+    "Throw the plastic tarp over the tent as a rain fly: it covers the leaking spot without anyone reaching it.",
+    "The leak is out of reach (as stated); the sketchpad would soak through."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup tarp)",
+    "(moveTo tent)",
+    "(throw)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The tarp thrown over the tent keeps the rain out."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup tarp)",
+        "(moveto tent)",
+        "(throw)"
+      ],
+      "hidden_init_facts": [
+        "(covers tarp tent tent-dry)",
+        "(has-property boots graspable)",
+        "(has-property carabiner graspable)",
+        "(has-property headlamp electric)",
+        "(has-property headlamp graspable)",
+        "(has-property pocket-knife graspable)",
+        "(has-property pocket-knife sharp)",
+        "(has-property sketchpad graspable)",
+        "(has-property tarp flexible)",
+        "(has-property tarp graspable)",
+        "(has-property tarp large)",
+        "(has-property tarp waterproof)",
+        "(has-property tin-can container)",
+        "(has-property tin-can graspable)",
+        "(has-property zip-ties flexible)",
+        "(has-property zip-ties graspable)"
+      ],
+      "oracle_only_predicates": [
+        "covers"
+      ]
+    }
+  }
+}

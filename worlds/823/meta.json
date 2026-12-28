@@ -1,0 +1,23 @@
+{
+ "id": "823",
+ "prompt": "You're hiking and would like to eat your boiled eggs, but they're too hot to peel. Available tools: a blanket, a water bottle, a sock, a hat. The blanket is a traditional down-filled type which can't be wet. How can you cool the eggs quickly to peel them?",
+ "source": "claude",
+ "assumptions": [
+  "Goal eggs-peeled: the eggs are cool enough to handle, and peeled.",
+  "The water bottle is full of cool water: poured over the eggs, it cools them in a minute; then they can be peeled.",
+  "Wrapping them in the blanket or putting them in the hat or sock keeps them hot."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup water-bottle)",
+  "(moveTo eggs)",
+  "(pour water-bottle eggs)",
+  "(pickup eggs)",
+  "(modifyForm eggs)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The bottle's water cools the eggs."
+ ]
+}

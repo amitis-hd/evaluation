@@ -1,0 +1,22 @@
+{
+ "id": "1167",
+ "prompt": "The hinge on your sunglasses is broken and you don't have any super glue. You have a pair of tweezers, the sunglasses are made from a plastic material that is susceptible to heat damage from the lighter, dental floss, a hand sanitizer, a paper clip, a watch, and a lighter. How can you repair the hinge on your sunglasses?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the hinge works again and the plastic frame is undamaged.",
+  "Straighten a short piece of the paper clip (modifyForm) and push it through the hinge holes as a pin; or bind the hinge with dental floss.",
+  "Heating it with the lighter melts the frame (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup paper-clip)",
+  "(modifyForm paper-clip)",
+  "(moveTo hinge)",
+  "(insertObjectIntoGap paper-clip hinge)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A straightened paper clip makes a hinge pin; floss can bind it."
+ ]
+}

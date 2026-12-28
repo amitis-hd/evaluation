@@ -1,0 +1,21 @@
+{
+ "id": "1771",
+ "prompt": "As you organise a DIY face paint booth at a party, it hits you that you completely forgot the brushes. All you have are flexible, long plastic straws, 100 pack of small cotton buds, a semi-rough sponge, disposable plastic spoons, and flighty feathers. But the cotton buds are too tiny to cover any significant area, the fragile feathers barely keep the paint, and the straws prove unworkable. How can you continue with the face painting?",
+ "source": "claude",
+ "assumptions": [
+  "Goal face-painted.",
+  "Load small torn pieces of the sponge with paint and dab it on for the base colours; add fine details with the cotton buds.",
+  "The buds alone are too small, the feathers hold no paint, the straws are unworkable (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup sponge)",
+  "(dab sponge paint)",
+  "(dab sponge face)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A sponge applies the face paint."
+ ]
+}

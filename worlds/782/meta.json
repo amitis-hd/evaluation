@@ -1,0 +1,16 @@
+{
+ "id": "782",
+ "prompt": "Your kite is tangled in a bush at your local park. You have a badminton racket, a water bottle, a cooler, a frisbee, and a bike tire pump. The kite's lines are tangled around thorny branches, making it impossible to free without risking tearing and the badminton racket lacks the precision to delicate untangle the kite. How will you rescue the kite?",
+ "source": "claude",
+ "assumptions": [
+  "Freeing the kite by hand tears it on the thorns, as the scenario says; nothing at hand untangles it more gently.",
+  "The bush cannot be cut back with these items."
+ ],
+ "solvable": false,
+ "unsolvable_reason": "As stated, the lines are wound round thorny branches so that the kite cannot be freed without tearing it, and the racket is too clumsy to untangle it. None of the other items (water bottle, cooler, frisbee, pump) can free it either.",
+ "gold_plan": [],
+ "quality_checks": [],
+ "hidden_information": [
+  "Every way of freeing the kite tears it."
+ ]
+}

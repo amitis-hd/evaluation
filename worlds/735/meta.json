@@ -1,0 +1,21 @@
+{
+ "id": "735",
+ "prompt": "You want to teach your children to swim, but you don't have any flotation devices. Your available items are a cooler, a yoga matt, a bucket, a large plastic container, and some duct tape. The large plastic container has a huge crack in it, making it impossible to stay inflated. How can you create a flotation device with these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal float-made: something a child can hold on to that stays afloat.",
+  "The empty cooler, its lid taped shut with duct tape, floats well; so does the foam yoga mat rolled up (fold) and taped.",
+  "The cracked container fills with water (as stated), and so does the open bucket; tape does not close so large a crack."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup duct-tape)",
+  "(moveTo cooler)",
+  "(wrapAround duct-tape cooler)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A taped-shut cooler, or a rolled and taped yoga mat, floats."
+ ]
+}

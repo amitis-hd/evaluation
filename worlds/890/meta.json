@@ -1,0 +1,21 @@
+{
+ "id": "890",
+ "prompt": "You are walking along the sidewalk and see a deep crack in the pavement, which could cause someone to trip. All you have is a pair of sock, a tube of tissue paper, a small bottle of drinking water, a notepad, a straw hat, a multicolored markers, a plastic spoon, and a scarf. The sock and the scarf are both light in color and not attention-grabbing. The marker's ink is dried out, making them useless. You are walking along the sidewalk and see a deep crack in the pavement, which could cause someone to trip. How do you warn others about the dangerous crack until it gets fixed?",
+ "source": "claude",
+ "assumptions": [
+  "Goal hazard-marked: people notice the crack and step round it until it is fixed.",
+  "The straw hat, set upturned over the crack, is a bulky, visible obstacle that people see and walk round.",
+  "The light sock and scarf go unnoticed and the markers are dry (as stated); the tissue paper blows away; a note cannot be written."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup straw-hat)",
+  "(moveTo crack)",
+  "(putOn straw-hat crack)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The straw hat over the crack makes it visible."
+ ]
+}

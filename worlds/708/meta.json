@@ -1,0 +1,29 @@
+{
+ "id": "708",
+ "prompt": "A poster needing to hang in the library but no ladder is available. Tools available: a broomstick, a mop, sticky tape, a long scarf, and table. The ceiling where the poster needs to hang is too high even when standing on the table with the broomstick. How can you hang up the poster?",
+ "source": "claude",
+ "assumptions": [
+  "Goal poster-hung: the poster is up in its place on the high wall; the table stands beneath that spot.",
+  "The broomstick and the mop, joined end to end (with the tape, or tied with the long scarf), make a pole long enough from the table. The poster taped to its end is pressed up into place.",
+  "The broomstick alone does not reach from the table (as stated), and the joined pole does not reach from the floor."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup broomstick)",
+  "(pickup mop)",
+  "(connectTwoObjects broomstick mop)",
+  "(putdown mop)",
+  "(pickup poster)",
+  "(connectTwoObjects poster mop)",
+  "(putdown poster)",
+  "(moveTo table)",
+  "(climbOnObject table)",
+  "(extendArm right-arm)",
+  "(sweep right-arm)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The broomstick and the mop joined reach the spot from the table."
+ ]
+}

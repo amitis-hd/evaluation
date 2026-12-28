@@ -1,0 +1,21 @@
+{
+ "id": "1825",
+ "prompt": "You tasked yourself with creating an intricate snow maze, aiming to only leave your footprints as a navigational instruction. You have a heavy-duty sled with a warped edge on the right side, a high-pitched whistle made of metal, a single aluminium ski pole that's bent near the bottom, a large patterned umbrella with a wooden handle, a slightly torn geographical map of the local mountain range, and a dented but reflective tin can. How can you devise a strategy to efficiently plan and create this maze with these supplies?",
+ "source": "claude",
+ "assumptions": [
+  "Goal maze-made: a maze of clear footprint paths.",
+  "Sketch the maze's plan lightly in the snow with the bent ski pole's tip first (dab), then walk the planned paths, stamping clear footprints (walk); the guide lines are then trodden out.",
+  "Walking with no plan makes a muddle, not a maze."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup ski-pole)",
+  "(dab ski-pole snow)",
+  "(walk)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Sketch with the ski pole, then walk it."
+ ]
+}

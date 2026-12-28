@@ -1,0 +1,20 @@
+{
+ "id": "1725",
+ "prompt": "You're stuck without a jump rope but you need to do skipping. You have a long broomstick, a pair of old stockings that barely reach the knees and are really thin, semi-soaked rags, a couple of light and small rocks, and a short garden hose. How do you create a makeshift jump rope with these constraints?",
+ "source": "claude",
+ "assumptions": [
+  "Goal rope-made: a flexible rope long enough to skip with.",
+  "Knot the rags to each end of the short hose (wrapAround), which gives a weighted middle and handles; or knot the rags and stockings end to end.",
+  "The broomstick is rigid; the hose and stockings alone are too short (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup rags)",
+  "(wrapAround rags hose)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Rags knotted to the hose (or stockings) make the rope."
+ ]
+}

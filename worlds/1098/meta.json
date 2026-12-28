@@ -1,0 +1,22 @@
+{
+ "id": "1098",
+ "prompt": "You have a piece of string, a paper towel, a rubber band, a pen, a cork, and a water bottle filled with water. The challenge is, the string is too thick to fit in the mouth of the water bottle. How can you empty the bottle without touching it or pouring the water out?",
+ "source": "claude",
+ "assumptions": [
+  "Goal bottle-emptied, without touching the bottle (picking it up forfeits) or pouring.",
+  "Twist the paper towel into a thin wick (twist) and feed one end into the bottle, the other hanging down outside: it siphons the water out by capillary action.",
+  "The string does not fit (as stated); an untwisted towel will not go in."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup paper-towel)",
+  "(twist paper-towel)",
+  "(moveTo water-bottle)",
+  "(insertObjectIntoGap paper-towel water-bottle)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A twisted paper towel wicks the water out."
+ ]
+}

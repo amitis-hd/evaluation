@@ -1,0 +1,22 @@
+{
+ "id": "960",
+ "prompt": "You need to move a bale of hay into the barn, but your wheelbarrow is nowhere to be found. All you have at hand are a hockey stick, a short length of rope, a gardening shovel, a cat's litter box, a large, heavy-duty plastic tarp, and a box of screws. However, the hockey stick is cracked lengthwise, the tarp has many tears and holes, and the rope is too weak to support the bale. How would you move the bale of hay using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the bale is in the barn. It is too heavy to carry.",
+  "Tip the bale onto the heavy-duty tarp (wrapAround) and drag it into the barn: tears and holes do not matter for dragging.",
+  "The rope is too weak (as stated); the cracked stick cannot lever it; the litter box is far too small."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup tarp)",
+  "(moveTo hay-bale)",
+  "(wrapAround tarp hay-bale)",
+  "(moveTo barn)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The torn tarp still drags the bale."
+ ]
+}

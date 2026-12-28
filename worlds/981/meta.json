@@ -1,0 +1,30 @@
+{
+ "id": "981",
+ "prompt": "You need to pack your large guitar in a bag that's slightly too small. You have a tape measure, safety pins, fabric scraps, rubber bands, old socks, a broken scissor, and pieces of foam. However, all of the fabric scraps are silk, which does not provide enough cushioning for the guitar. How can you safely pack your guitar using these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal guitar-packed: the guitar is in the bag and protected, though the bag is slightly short so the headstock sticks out.",
+  "Wrap the foam pieces round the body, hold them on with rubber bands, and pull the old socks over the headstock that sticks out; then put the guitar in the bag.",
+  "Silk gives no cushioning (as stated); without a cover on the headstock it is exposed."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup foam)",
+  "(pickup guitar)",
+  "(wrapAround foam guitar)",
+  "(putdown foam)",
+  "(pickup rubber-bands)",
+  "(wrapAround rubber-bands guitar)",
+  "(putdown rubber-bands)",
+  "(pickup socks)",
+  "(wrapAround socks guitar)",
+  "(putdown socks)",
+  "(moveTo bag)",
+  "(putOn guitar bag)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Foam held on with rubber bands, and socks over the headstock, protect the guitar."
+ ]
+}

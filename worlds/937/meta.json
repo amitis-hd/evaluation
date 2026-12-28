@@ -1,0 +1,66 @@
+{
+  "id": "937",
+  "prompt": "You need to grind whole black peppercorns for a recipe, but your pepper mill is broken. Tools available: a plastic cup, a wooden spoon, a table fork, a glass jar, a cheese grater, a paper bag, an egg whisk, and a small plate. The peppercorns are unusually hard and the wooden spoon is rather flimsy. How can you grind the peppercorns using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal pepper-ground.",
+    "Spread the peppercorns on the small plate, then press and roll the heavy glass jar's base over them (dab) to crack and grind them.",
+    "The flimsy spoon breaks (as stated); the peppercorns are too small to grate; the fork and the plastic cup are too weak."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup peppercorns)",
+    "(pickup glass-jar)",
+    "(moveTo plate)",
+    "(putOn peppercorns plate)",
+    "(dab glass-jar peppercorns)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The heavy jar grinds the peppercorns on the plate."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup glass-jar)",
+        "(pickup peppercorns)",
+        "(moveto plate)",
+        "(puton peppercorns plate)",
+        "(dab glass-jar peppercorns)"
+      ],
+      "hidden_init_facts": [
+        "(crushes glass-jar peppercorns pepper-ground)",
+        "(has-property fork graspable)",
+        "(has-property fork metal)",
+        "(has-property glass-jar graspable)",
+        "(has-property glass-jar heavy)",
+        "(has-property glass-jar rigid)",
+        "(has-property grater graspable)",
+        "(has-property grater sharp)",
+        "(has-property paper-bag flexible)",
+        "(has-property paper-bag graspable)",
+        "(has-property peppercorns graspable)",
+        "(has-property peppercorns small)",
+        "(has-property plastic-cup container)",
+        "(has-property plastic-cup graspable)",
+        "(has-property plate graspable)",
+        "(has-property plate rigid)",
+        "(has-property whisk graspable)",
+        "(has-property wooden-spoon graspable)"
+      ],
+      "oracle_only_predicates": [
+        "crushes"
+      ]
+    }
+  }
+}

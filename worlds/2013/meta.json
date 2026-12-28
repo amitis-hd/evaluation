@@ -1,0 +1,20 @@
+{
+ "id": "2013",
+ "prompt": "The ceiling fan in your bedroom is not providing any respite from the summer heat since it's not running. The switch seems to have malfunctioned and won't respond. The fan has five blades, each of them about 2 ft long, with a considerable gap between each blade. You have a feather duster with a short handle, a wooden chair which is old and rickety and cannot safely support your weight, a blender with a powerful motor, a rectangular yoga mat, several rolls of duct tape, and a broomstick that's about 4 ft long. How can you get the fan to start manually?",
+ "source": "claude",
+ "assumptions": [
+  "Goal fan-running. The motor is getting power but cannot start by itself (a failed start capacitor), so a push starts it.",
+  "From the floor, push one blade round firmly with the 4 ft broomstick (dab) in the fan's turning direction: the motor picks up and runs.",
+  "The duster is too short (as stated); the rickety chair is unsafe (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup broomstick)",
+  "(dab broomstick fan-blade)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A push with the broomstick starts the fan."
+ ]
+}

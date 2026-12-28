@@ -1,0 +1,28 @@
+{
+ "id": "1668",
+ "prompt": "Your power outlet has fallen into the old plaster wall, but you don't have a wall repair kit. You have a leftover can of grey paint, a half-used tub of premixed joint compound, a large paintbrush, a medium-sized putty knife, a flat screwdriver, a digital level, and a pair of small-sized plastic gloves. However, the hole around the power outlet is too large for the joint compound and the paintbrush might be too big to apply the compound to the edges of the hole. How can you fix the power outlet?",
+ "source": "claude",
+ "assumptions": [
+  "Goal outlet-fixed: the box is fixed in the wall and the gap round it filled. The power is off at the breaker.",
+  "Fish the box out with the screwdriver, re-seat it and tighten its clamp screws so the wings grip the plaster (useTool); then fill the now narrow gap with joint compound on the putty knife (dab).",
+  "Compound alone cannot fill the large hole and the brush is too big for the edges (as stated); filling before the box is fixed leaves it loose."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup putty-knife)",
+  "(dab putty-knife compound)",
+  "(pickup screwdriver)",
+  "(moveTo wall-hole)",
+  "(extendArm right-arm)",
+  "(insertObjectIntoGap screwdriver wall-hole)",
+  "(hook screwdriver outlet)",
+  "(retractArm right-arm)",
+  "(useTool screwdriver)",
+  "(dab putty-knife wall-hole)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Secure the box with its clamp screws first; then the gap is small enough to fill."
+ ]
+}

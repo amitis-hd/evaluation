@@ -1,0 +1,61 @@
+{
+  "id": "328",
+  "prompt": "A spider has spun a intricate web at the ceiling corner in your bedroom, well above your reach. You only have a corkboard, a tape measure, a children's toy block, a portable fan, a lathe, and a plastic shoebox available. The spider web is in an awkward position that isn't directly reachable by the tape measure even with the lathe. How can you remove the spider web without climbing on a ladder?",
+  "source": "claude",
+  "assumptions": [
+    "Goal web-removed: the web is torn down, without climbing.",
+    "As the prompt says, nothing reaches the web, even from the lathe.",
+    "Sweeping with any item, the tape measure included, does not reach the web.",
+    "A broad object thrown at the web (the corkboard or the shoebox) tears it down; the small block flies through it, and the fan's air only makes it sway."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup corkboard)",
+    "(moveTo web)",
+    "(throw)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Throwing the corkboard or the shoebox at the web tears it down."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup shoebox)",
+        "(moveto web)",
+        "(throw )"
+      ],
+      "hidden_init_facts": [
+        "(clears corkboard web web-removed)",
+        "(clears shoebox web web-removed)",
+        "(has-property corkboard graspable)",
+        "(has-property corkboard rigid)",
+        "(has-property fan electric)",
+        "(has-property fan graspable)",
+        "(has-property lathe heavy)",
+        "(has-property lathe supports-weight)",
+        "(has-property shoebox container)",
+        "(has-property shoebox graspable)",
+        "(has-property tape-measure flexible)",
+        "(has-property tape-measure graspable)",
+        "(has-property tape-measure long)",
+        "(has-property toy-block graspable)",
+        "(has-property toy-block small)",
+        "(has-property web sticky)"
+      ],
+      "oracle_only_predicates": [
+        "clears"
+      ]
+    }
+  }
+}

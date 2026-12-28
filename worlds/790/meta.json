@@ -1,0 +1,67 @@
+{
+  "id": "790",
+  "prompt": "You need to prop open the spring-loaded high-tension gate to the pool area but do not have a doorstop. Available tools: a large pool noodle, a beach chair, water jugs, a beach umbrella, a cooler, a yoga mat, an old towel, and a metal bucket. How would you keep the gate open with these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: the gate stays open by itself. Opened and let go, the spring pulls it shut unless something heavy holds it.",
+    "The full water jugs, set down in the opening, are heavy enough to hold it.",
+    "The noodle gets squashed, the chair, the towel and the yoga mat slide, and the cooler and the bucket are empty and too light."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup water-jugs)",
+    "(moveTo gate)",
+    "(open gate)",
+    "(putdown water-jugs)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Only the full water jugs are heavy enough to hold the gate."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(open gate)",
+        "(pickup water-jugs)",
+        "(moveto gate)",
+        "(putdown water-jugs)"
+      ],
+      "hidden_init_facts": [
+        "(has-property beach-chair flexible)",
+        "(has-property beach-chair graspable)",
+        "(has-property bucket container)",
+        "(has-property bucket graspable)",
+        "(has-property bucket metal)",
+        "(has-property cooler container)",
+        "(has-property cooler graspable)",
+        "(has-property gate openable)",
+        "(has-property gate rigid)",
+        "(has-property noodle graspable)",
+        "(has-property noodle soft)",
+        "(has-property towel graspable)",
+        "(has-property towel soft)",
+        "(has-property umbrella graspable)",
+        "(has-property water-jugs container)",
+        "(has-property water-jugs graspable)",
+        "(has-property water-jugs heavy)",
+        "(has-property yoga-mat flexible)",
+        "(has-property yoga-mat graspable)",
+        "(props-open water-jugs gate)"
+      ],
+      "oracle_only_predicates": [
+        "propped",
+        "props-open"
+      ]
+    }
+  }
+}

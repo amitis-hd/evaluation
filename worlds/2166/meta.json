@@ -1,0 +1,67 @@
+{
+  "id": "2166",
+  "prompt": "During a beachside camping trip, while it's raining, the aluminium tent pegs are loose due to the wet and sandy soil. You need to secure your mountaineering tent but have run out of robust pegs. On hand, you have an assortment of small, colorful, plastic eating forks with three prongs, a laminated city map, a medium-sized, cyan waterproof bag capable of keeping items dry in up to 1 meter of water, a lightweight hammer with a comfortable rubber grip, and a standard orientation compass with a steel needle. However, the forks are too weak and brittle to penetrate the wet sandy ground. What can you do?",
+  "source": "claude",
+  "assumptions": [
+    "Goal tent-secured.",
+    "Fill the waterproof bag with wet sand (dab), tie the tent's guy line round it (wrapAround) and bury it as a deadman anchor; sand weight holds where pegs slip.",
+    "The forks snap (as stated); empty, the bag holds nothing."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup guy-line)",
+    "(pickup dry-bag)",
+    "(moveTo sand)",
+    "(dab dry-bag sand)",
+    "(wrapAround guy-line dry-bag)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A sand-filled dry bag is a deadman anchor."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 34,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup guy-line)",
+        "(pickup dry-bag)",
+        "(dab dry-bag sand)",
+        "(wraparound guy-line dry-bag)"
+      ],
+      "hidden_init_facts": [
+        "(anchor-goal tent-secured)",
+        "(deadman dry-bag)",
+        "(fill sand)",
+        "(guy guy-line)",
+        "(has-property compass graspable)",
+        "(has-property dry-bag container)",
+        "(has-property dry-bag graspable)",
+        "(has-property dry-bag waterproof)",
+        "(has-property forks graspable)",
+        "(has-property guy-line flexible)",
+        "(has-property guy-line graspable)",
+        "(has-property hammer graspable)",
+        "(has-property hammer heavy)",
+        "(has-property map graspable)",
+        "(has-property sand has-gap)",
+        "(has-property sand soft)"
+      ],
+      "oracle_only_predicates": [
+        "anchor-goal",
+        "deadman",
+        "fill",
+        "filled",
+        "guy"
+      ]
+    }
+  }
+}

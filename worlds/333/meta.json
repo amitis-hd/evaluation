@@ -1,0 +1,64 @@
+{
+  "id": "333",
+  "prompt": "Your curtain rod is not fully locked in place and is hanging dangerously from the wall. Despite having a cell phone case, a decorative bowl, a pillow, a battery charger, a deck of cards, a hand fan, a computer mouse, a feather duster, a pocket dictionary, a corkscrew, and an ethernet cable, the ethernet cable is quite short and cannot reach any item sturdy enough to act as a brace. How do you secure the curtain rod without any screws or actual tools?",
+  "source": "claude",
+  "assumptions": [
+    "Goal rod-secured: the rod sits tight in its bracket.",
+    "The rod is loose because of a gap between it and the bracket.",
+    "Folded playing cards pushed into that gap shim it tight; unfolded they slip out."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup cards)",
+    "(fold cards)",
+    "(moveTo bracket)",
+    "(insertObjectIntoGap cards bracket)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The bracket has a gap that a folded stack of cards shims tight."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup cards)",
+        "(moveto bracket)",
+        "(fold cards)",
+        "(insertobjectintogap cards bracket)"
+      ],
+      "hidden_init_facts": [
+        "(has-property bowl graspable)",
+        "(has-property bracket has-gap)",
+        "(has-property cards flexible)",
+        "(has-property cards graspable)",
+        "(has-property cards thin)",
+        "(has-property charger graspable)",
+        "(has-property corkscrew graspable)",
+        "(has-property corkscrew sharp)",
+        "(has-property dictionary graspable)",
+        "(has-property duster graspable)",
+        "(has-property ethernet-cable flexible)",
+        "(has-property ethernet-cable graspable)",
+        "(has-property hand-fan graspable)",
+        "(has-property mouse graspable)",
+        "(has-property phone-case graspable)",
+        "(has-property pillow graspable)",
+        "(has-property pillow soft)",
+        "(wedges-when-folded cards bracket rod-secured)"
+      ],
+      "oracle_only_predicates": [
+        "wedges-when-folded"
+      ]
+    }
+  }
+}

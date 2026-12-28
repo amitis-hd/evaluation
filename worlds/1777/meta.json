@@ -1,0 +1,21 @@
+{
+ "id": "1777",
+ "prompt": "Your party guests are getting weary and you need to quickly create an enjoyable, interactive game. All you possess are a frayed cotton rope, an oddly shaped set of keys, a dried out can of luminous paint, some crumbled paper cups, a tattered pile of old books, and a string that feels coarse. Unfortunately, further complicating things, the paper cups are too flimsy and unable to support the weight of the books, and the can of paint has solidified making it irrelevant. What game can you devise to change the mood of the party?",
+ "source": "claude",
+ "assumptions": [
+  "Goal game-on: an interactive game the guests can play.",
+  "A treasure hunt: hide the odd keys between the pages of one of the old books in the pile (putOn) and let the guests search for them, with hot-and-cold clues.",
+  "Stacking books on the cups fails (as stated); the dried paint is useless (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup keys)",
+  "(moveTo books)",
+  "(putOn keys books)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Hiding the keys in the books makes a hunt."
+ ]
+}

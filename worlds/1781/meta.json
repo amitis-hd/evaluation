@@ -1,0 +1,24 @@
+{
+ "id": "1781",
+ "prompt": "You're on a beach and want to fry an egg using sunlight, but you don't have a frying pan. You have a pair of eyeglasses with thick bifocal lenses, a pair of swimmers' goggles with anti-glare protection, a used plastic drinking straw, a plastic plate broken into three sharp pieces, an old metal spoon, and a small piece of aluminum foil. Just when you're about to get started, you notice that the aluminum foil is all crumpled up and torn apart. How do you create a makeshift solar oven?",
+ "source": "claude",
+ "assumptions": [
+  "Goal egg-fried. The sun is out.",
+  "Crack a little egg into the metal spoon (putOn) and focus the sun onto it through the thick reading lens of the bifocals (useTool) until it sets.",
+  "The anti-glare goggles do not focus light; the torn foil cannot make a reflector (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup egg)",
+  "(moveTo spoon)",
+  "(putOn egg spoon)",
+  "(moveTo beach)",
+  "(pickup glasses)",
+  "(useTool glasses)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The bifocal lens focuses the sun on egg in the metal spoon."
+ ]
+}

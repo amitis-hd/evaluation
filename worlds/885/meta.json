@@ -1,0 +1,21 @@
+{
+ "id": "885",
+ "prompt": "You want to make a sun dial to judge time, but you have no sharp objects to make the gnomon. Available items are a hand mirror, a rubber band, a beach towel, a paper plate, a swim cap, a water bottle, a plastic spoon, a flip flop, and an inflatable ring. The trouble is, the water bottle is a collapsible one, does not stand upright. The inflatable ring has a leak, making it unable to hold air. You want to make a sun dial to judge time, but you have no sharp objects to make the gnomon. How can you create the sundial with these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal sundial-made: a dial with an upright pointer casting a shadow.",
+  "Lay the paper plate on the sand and push the plastic spoon's handle through its centre into the sand (poke): it stands upright as the gnomon.",
+  "The collapsible bottle will not stand (as stated); a soft flip-flop or the swim cap casts no sharp shadow line."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup spoon)",
+  "(moveTo paper-plate)",
+  "(poke spoon paper-plate)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The spoon pushed through the paper plate is the gnomon."
+ ]
+}

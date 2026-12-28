@@ -1,0 +1,24 @@
+{
+ "id": "1604",
+ "prompt": "You need to fix a crooked picture hanging on a 10-foot high office wall, but the telescopic office ladder is unavailable. You have a small, dull pencil, a handheld broom with tightly packed bristles, resilient duct tape, a swivel chair with unsteady wheels, a cracked plastic cup, a roll of soft paper towels and an old, water-damaged textbook. Unfortunately, the broom is too short to reach the elevated picture. How can you manage to straighten the picture under these circumstances?",
+ "source": "claude",
+ "assumptions": [
+  "Goal picture-straight. The swivel chair is under the picture.",
+  "Jam the textbook against the chair's wheels to stop it rolling (insertObjectIntoGap), stand on the chair and nudge the frame level with the broom (dab).",
+  "From the floor the broom is too short (as stated); on the free-rolling chair you fall."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup broom)",
+  "(pickup textbook)",
+  "(moveTo chair)",
+  "(insertObjectIntoGap textbook chair)",
+  "(climbOnObject chair)",
+  "(dab broom picture)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The chair wedged by the book, plus the broom, reaches the picture."
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "1148",
+ "prompt": "You need to wake up at a certain time, but the alarm clock isn't working. You have a baseball, a rubber band, a mirror, a glass of water, a candle, a phone with a broken speaker, a piece of chalk, and a metronome with a broken handle. How do you wake up without any other things available?",
+ "source": "claude",
+ "assumptions": [
+  "Goal woke-up: you wake at the set time.",
+  "The phone's speaker is broken but its vibration still works: set a vibrating alarm (useTool) and put the phone under the pillow on the bed, or in the empty glass, which rattles loudly.",
+  "The broken metronome does not tick (as stated); a candle gives no set time."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup phone)",
+  "(useTool phone)",
+  "(moveTo bed)",
+  "(putOn phone bed)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The phone's vibration alarm still works."
+ ]
+}

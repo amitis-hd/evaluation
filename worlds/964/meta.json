@@ -1,0 +1,26 @@
+{
+ "id": "964",
+ "prompt": "You need to build a temporary fence to separate two quarreling animals, but have no fencing materials. Tools available: a roll of twine, a bag of zip ties, a stack of wooden pallets, a bucket of paint, a crowbar, and a sledgehammer. The sledgehammer is very heavy to lift. The pallets are fragile and cannot support much weight. How can you build the fence using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal fence-up: a barrier between the two animals, in the middle of the yard.",
+  "Stand the pallets upright side by side across the middle and zip-tie (or twine) them together into a fence; a fence carries no weight.",
+  "The sledgehammer is not needed; paint and the crowbar build nothing."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup pallet-a)",
+  "(moveTo middle)",
+  "(putdown pallet-a)",
+  "(moveTo yard)",
+  "(pickup pallet-b)",
+  "(pickup zip-ties)",
+  "(moveTo middle)",
+  "(connectTwoObjects pallet-b pallet-a)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The pallets joined upright in the middle make the fence."
+ ]
+}

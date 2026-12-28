@@ -1,0 +1,24 @@
+{
+ "id": "1641",
+ "prompt": "You are alone on a silent, snowy road, and your car is stuck in a ditch with 2 feet of snow. You have a dim flashlight with dwindling battery, a pair of gloves soaked and freezing, a torn umbrella, a bag of hardened clumping cat litter, a box of stale granola bars, and a tattered floor mat. How are you going to get your car out of this predicament?",
+ "source": "claude",
+ "assumptions": [
+  "Goal car-free: the car drives out of the ditch.",
+  "Dig the snow out from in front of the drive wheel, jam the floor mat under the tyre (insertObjectIntoGap) for grip (or crush the hardened litter and spread it there), then drive out gently (press).",
+  "Spinning the wheels in the snow digs the car in; uncrushed lumps of litter give no grip."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup floor-mat)",
+  "(moveTo tire)",
+  "(dig)",
+  "(insertObjectIntoGap floor-mat tire)",
+  "(moveTo car)",
+  "(press car)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Dug out, with the mat (or crushed litter) under the tyre, the car gets traction."
+ ]
+}

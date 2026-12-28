@@ -1,0 +1,24 @@
+{
+ "id": "1316",
+ "prompt": "You're cooking a meal in the dining room and accidentally spill a pot of hot soup on the floor. The soup is spreading quickly, and you need to contain it before it reaches other furniture or carpets. The only items available are a non-absorbent foam pad, a plastic spoon, a tablecloth made of a fine mesh material, a pair of rubber gloves, a roll of tin foil, and a stack of paper plates. How can you effectively contain and clean up the spilled soup using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goals spill-contained and spill-cleaned.",
+  "Roll the tin foil into a long snake and lay it round the spill as a dam (or edge it with the foam pad), then scoop the soup up with the paper plates (dab).",
+  "The mesh tablecloth lets the soup through (as stated); scooping before it is dammed, the soup keeps spreading."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup foil)",
+  "(modifyForm foil)",
+  "(pickup paper-plates)",
+  "(moveTo spill)",
+  "(putOn foil spill)",
+  "(dab paper-plates spill)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A foil dam (or the foam pad) holds the soup; the paper plates scoop it."
+ ]
+}

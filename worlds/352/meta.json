@@ -1,0 +1,76 @@
+{
+  "id": "352",
+  "prompt": "Your pet fish tank's water has become cloudy, and the store is closed, so you can't buy a new filter. Tools available include an empty plastic bottle, in-adhesive duct tape, tiny coffee filters, a funnel, a hairdryer, and a pair of nylon stockings. The coffee filters won't fit the top of your plastic bottle and the duct tape can't secure them. How will you filter the water using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal water-clear: the tank water has been poured through a filter back into the tank.",
+    "Dipping the bottle into the tank (dab) fills it with tank water.",
+    "A funnel covered by the stocking, or lined with a coffee filter, strains the water; the funnel must sit on the tank."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup stockings)",
+    "(pickup funnel)",
+    "(wrapAround stockings funnel)",
+    "(putdown stockings)",
+    "(pickup bottle)",
+    "(moveTo tank)",
+    "(putOn funnel tank)",
+    "(dab bottle tank)",
+    "(pour bottle funnel)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The stocking and the coffee filters both strain the water."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup bottle)",
+        "(dab bottle tank)",
+        "(pickup coffee-filters)",
+        "(wraparound coffee-filters funnel)",
+        "(throw )",
+        "(pickup bottle)",
+        "(pickup funnel)",
+        "(moveto tank)",
+        "(puton funnel tank)",
+        "(pour bottle funnel)"
+      ],
+      "hidden_init_facts": [
+        "(clears-through tank-water water-clear)",
+        "(funnels funnel)",
+        "(has-property bottle container)",
+        "(has-property bottle graspable)",
+        "(has-property coffee-filters graspable)",
+        "(has-property coffee-filters porous)",
+        "(has-property duct-tape graspable)",
+        "(has-property funnel graspable)",
+        "(has-property hairdryer electric)",
+        "(has-property hairdryer graspable)",
+        "(has-property stockings flexible)",
+        "(has-property stockings graspable)",
+        "(has-property stockings porous)",
+        "(has-property tank container)",
+        "(has-property tank-water liquid)",
+        "(strains coffee-filters)",
+        "(strains stockings)"
+      ],
+      "oracle_only_predicates": [
+        "clears-through",
+        "funnels",
+        "strains"
+      ]
+    }
+  }
+}

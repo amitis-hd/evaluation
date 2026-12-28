@@ -1,0 +1,26 @@
+{
+ "id": "1585",
+ "prompt": "You want to propagate a plant cutting with long, delicate roots, but all your pots are occupied. You have a packet of bulky granulated plant food, a small, transparent plastic bag, a blunt steak knife, some flimsy, thin tin foil, a half-litre milk carton, and a fraying gardening string. The problem is, the milk carton is already half-filled with soil and is too small for the size of your plant cutting. How can you create an optimal space for your plant cutting to thrive?",
+ "source": "claude",
+ "assumptions": [
+  "Goal cutting-housed: the cutting sits in moist soil with room for its long roots, kept humid.",
+  "Tip the carton's soil into the plastic bag (pour), lower the cutting in so the roots hang down into the soil the soft bag stretches round (putOn), and tie the bag's neck loosely round the stem with the string: a humid mini greenhouse.",
+  "The carton is too small for the roots (as stated); the foil tears."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup milk-carton)",
+  "(pour milk-carton plastic-bag)",
+  "(putdown milk-carton)",
+  "(pickup cutting)",
+  "(pickup string)",
+  "(moveTo plastic-bag)",
+  "(putOn cutting plastic-bag)",
+  "(wrapAround string plastic-bag)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The soil moved into the plastic bag gives the roots room and humidity."
+ ]
+}

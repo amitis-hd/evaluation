@@ -1,0 +1,87 @@
+{
+  "id": "728",
+  "prompt": "You're in a park on a hot day but your umbrella is broken. Available tools: a large leaf, two sticks, a water bottle, bandana, and sunglasses. However, the leaf is fragile and torn and the bandana is very thin. How can you make a shade?",
+  "source": "claude",
+  "assumptions": [
+    "Goal shade-made: a canopy that gives real shade.",
+    "Push both sticks into the ground, lay the leaf over the bandana, and tie the bandana between the sticks. Layered, the thin bandana and the torn leaf block the sun.",
+    "The bandana alone is too thin and the leaf alone too torn (as stated); the sunglasses shade only the eyes."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup leaf)",
+    "(moveTo bandana)",
+    "(putOn leaf bandana)",
+    "(moveTo park)",
+    "(pickup stick-a)",
+    "(pickup stick-b)",
+    "(moveTo ground)",
+    "(insertObjectIntoGap stick-a ground)",
+    "(insertObjectIntoGap stick-b ground)",
+    "(putdown stick-a)",
+    "(putdown stick-b)",
+    "(moveTo bandana)",
+    "(pickup bandana)",
+    "(moveTo ground)",
+    "(wrapAround bandana stick-a)",
+    "(wrapAround bandana stick-b)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The two sticks pushed into the ground hold a canopy; the leaf layered on the bandana gives shade."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup bandana)",
+        "(wraparound bandana stick-b)",
+        "(pickup leaf)",
+        "(moveto bandana)",
+        "(puton leaf bandana)",
+        "(moveto ground)",
+        "(moveto park)",
+        "(pickup stick-a)",
+        "(moveto ground)",
+        "(insertobjectintogap stick-a ground)",
+        "(putdown stick-a)",
+        "(moveto stick-b)",
+        "(pickup stick-b)",
+        "(moveto ground)",
+        "(insertobjectintogap stick-b ground)",
+        "(wraparound bandana stick-a)"
+      ],
+      "hidden_init_facts": [
+        "(canopy bandana leaf shade-made)",
+        "(frame-pair stick-a stick-b)",
+        "(frame-pair stick-b stick-a)",
+        "(has-property bandana flexible)",
+        "(has-property bandana graspable)",
+        "(has-property ground has-gap)",
+        "(has-property leaf graspable)",
+        "(has-property stick-a graspable)",
+        "(has-property stick-a long)",
+        "(has-property stick-a rigid)",
+        "(has-property stick-b graspable)",
+        "(has-property stick-b long)",
+        "(has-property stick-b rigid)",
+        "(has-property sunglasses graspable)",
+        "(has-property water-bottle container)",
+        "(has-property water-bottle graspable)"
+      ],
+      "oracle_only_predicates": [
+        "canopy",
+        "frame-pair"
+      ]
+    }
+  }
+}

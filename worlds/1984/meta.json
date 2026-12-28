@@ -1,0 +1,29 @@
+{
+ "id": "1984",
+ "prompt": "Your pile of thick, woolen sweaters needs to be stored, but with no drawer spaces left in your plush built-in wardrobe. You, however, have a sturdy hammer, a red spool of durable yarn, some rust-free, sharp nails, a ceramic flat iron, a retractable tape measure, and antique, small-sized wooden crates. Regrettably, those rustic wooden crates are too small to properly host your large-sized, fluffy sweaters. How might you devise a homemade sweater shelf?",
+ "source": "claude",
+ "assumptions": [
+  "Goal shelf-built: a shelf wide enough for big sweaters.",
+  "Knock a crate apart into its boards (takeApartObject), set a long board against the wall (putOn), hold the nails to it (poke) and hammer it on (useTool), a crate end underneath as a bracket.",
+  "Whole, the crates are too small (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(moveTo crates)",
+  "(takeApartObject crates)",
+  "(pickup crate-boards)",
+  "(moveTo wall)",
+  "(putOn crate-boards wall)",
+  "(moveTo bedroom)",
+  "(pickup nails)",
+  "(pickup hammer)",
+  "(moveTo wall)",
+  "(poke nails crate-boards)",
+  "(useTool hammer)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Boards from the crates, nailed to the wall."
+ ]
+}

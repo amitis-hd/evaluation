@@ -1,0 +1,59 @@
+{
+  "id": "2147",
+  "prompt": "You have a vintage table lamp with a broken switch and a delicate glass base that can't be touched due to your slightly perforated rubber gloves, making you susceptible to an electric shock. Among your belongings is a resistant piece of wire, rigid rubber gloves with small holes, rust-resistant pliers, a stick of fragrant mint gum, thin and easily torn aluminum foil, and a fully charged cell phone. How can you safely turn on the lamp without touching the switch or disrupting the glass base?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: the lamp is on, the glass base untouched, and no live contact made (a conductor on the switch counts as a shock risk, broken).",
+    "Grip the stub of the broken switch with the pliers by their insulated handles and turn it (useTool); nothing touches the switch or the glass.",
+    "Bridging the switch with the wire or foil risks a shock; the holed gloves give no protection (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup pliers)",
+    "(moveTo switch-stem)",
+    "(useTool pliers)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Insulated pliers turn the broken switch stem."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup pliers)",
+        "(moveto switch-stem)",
+        "(usetool pliers)"
+      ],
+      "hidden_init_facts": [
+        "(conducts foil)",
+        "(conducts wire)",
+        "(has-property foil graspable)",
+        "(has-property glass-base fragile)",
+        "(has-property gloves graspable)",
+        "(has-property gum graspable)",
+        "(has-property phone graspable)",
+        "(has-property pliers graspable)",
+        "(has-property pliers metal)",
+        "(has-property wire graspable)",
+        "(has-property wire metal)",
+        "(insulated pliers)",
+        "(switch-goal switch-stem lamp-on)"
+      ],
+      "oracle_only_predicates": [
+        "conducts",
+        "insulated",
+        "switch-goal"
+      ]
+    }
+  }
+}

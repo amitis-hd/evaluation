@@ -1,0 +1,44 @@
+{
+  "id": "lemon_leaky_bag",
+  "prompt": "You need to squeeze some lemons onto your seafood but don't have a lemon squeezer. Available tools: a fork with short tines, a plastic bag, and a water bottle with a small opening. How can you squeeze the lemons?",
+  "source": "manual",
+  "assumptions": [
+    "The lemon is whole (not pre-cut).",
+    "There is no knife; only the listed tools plus hands and a table.",
+    "A short-tined fork can pierce the rind but cannot cut the lemon in half.",
+    "The lemon does not fit through the bottle opening."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(roll-with lemon bottle table)",
+    "(pierce lemon fork)",
+    "(squeeze-by-hand-over lemon table seafood)"
+  ],
+  "quality_checks": [
+    "(not (seeds-on seafood))",
+    "(not (juice-on-surface table))"
+  ],
+  "hidden_information": [
+    "Twisting the fork only reams a lemon that is cut in half, not a pierced one.",
+    "Squeezing or hand-pressing a firm lemon yields nothing; it must be softened (rolled) or halved first.",
+    "Pressing a bag that already has a hole leaks the juice onto the table.",
+    "The bag already has a small hole that the prompt does not mention."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "planner": "fast-downward lazy_greedy ff",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(roll-by-hand lemon table)",
+        "(pierce lemon fork)",
+        "(squeeze-by-hand-over lemon table seafood)"
+      ],
+      "hidden_init_facts": [],
+      "oracle_only_predicates": []
+    }
+  }
+}

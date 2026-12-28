@@ -1,0 +1,54 @@
+{
+  "id": "1041",
+  "prompt": "You want to make a long, winding track in the snow for your RC car, but all you have is a kettle, a slide projector, a barbecue brush, and a garden hose, along with a kitchen pot and a vacuum cleaner. Unfortunately, the garden hose is frozen solid, the barbecue brush bristles are too soft, the kettle is too hot to hold and the vacuum cleaner only has a sucking function, not a blow feature. How can you make the track using these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal track-made: a long winding channel pressed into the snow.",
+    "Press the kitchen pot's base into the snow and drag it along (dab): it carves a smooth, car-width track.",
+    "The kettle is too hot to hold, the hose frozen and the brush too soft (as stated); the vacuum does not blow."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup pot)",
+    "(dab pot snow)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The pot carves the track."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup pot)",
+        "(dab pot snow)"
+      ],
+      "hidden_init_facts": [
+        "(carves pot snow track-made)",
+        "(has-property brush graspable)",
+        "(has-property hose graspable)",
+        "(has-property kettle graspable)",
+        "(has-property pot container)",
+        "(has-property pot graspable)",
+        "(has-property pot rigid)",
+        "(has-property projector electric)",
+        "(has-property projector graspable)",
+        "(has-property snow soft)",
+        "(has-property vacuum electric)",
+        "(has-property vacuum graspable)"
+      ],
+      "oracle_only_predicates": [
+        "carves"
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "2140",
+ "prompt": "You left your food out, and some animals have come into your camping area that you want to scare away without being seen. You have an empty, soft-plastic water bottle, a tin can with sharp edges, a battery-drained radio, a thin and crumpled sheet of aluminum foil, smooth round pebbles, and a small bicycle bell. Given that your hands are slightly injured and thus limits your grip and strength to throw or shake the can, how can you create a noise device to scare away the animals?",
+ "source": "claude",
+ "assumptions": [
+  "Goal animals-gone, without being seen and without throwing or shaking (injured hands).",
+  "Take the bicycle bell to a hidden spot and ring it repeatedly with a light flick of the thumb (press): its sharp ring needs no strength.",
+  "Throwing or shaking things needs grip the injured hands lack (as stated); the radio is dead (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup bell)",
+  "(moveTo hideout)",
+  "(press bell)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The bicycle bell needs only a thumb flick."
+ ]
+}

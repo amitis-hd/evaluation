@@ -1,0 +1,23 @@
+{
+ "id": "732",
+ "prompt": "You need to attach a new swimming lane marker, but you don't have any clips. You have available plastic pool toys, a snorkel, a pool skimmer net, duck tape, weighted diving rings, and a pool umbrella. However, the duct tape has lost its stickiness due to being stored in damp conditions. How can you attach the marker?",
+ "source": "claude",
+ "assumptions": [
+  "Goal marker-attached: the lane marker's end is fixed to the anchor hook at the pool wall.",
+  "The marker's rope tied round a diving ring (wrapAround) makes a loop that slips over the hook like a clip.",
+  "The duct tape no longer sticks (as stated, so it is not sticky here); the other items do not close round the hook."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup diving-rings)",
+  "(pickup marker)",
+  "(wrapAround marker diving-rings)",
+  "(moveTo anchor)",
+  "(hook diving-rings anchor)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Tied to a diving ring, the marker hooks onto the anchor."
+ ]
+}

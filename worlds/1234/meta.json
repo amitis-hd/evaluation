@@ -1,0 +1,24 @@
+{
+ "id": "1234",
+ "prompt": "You have a belt, and the buckle has broken off. You own a box of staples, a leftover piece of leather, a small fire starter (for melting), a sewing kit, sturdy wire, a tube of lipstick, and a rubber band. However, you've misplaced the fire starter. How do you repair the belt?",
+ "source": "claude",
+ "assumptions": [
+  "Goal belt-fixed: the buckle is firmly on the belt again. The fire starter is lost (as stated), so nothing is melted.",
+  "Loop the leather scrap round the buckle bar and sew it to the belt end with the sewing kit; or bind the buckle to the belt with the sturdy wire.",
+  "Staples cannot be pushed through leather by hand; the rubber band and lipstick hold nothing."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup leather)",
+  "(pickup buckle)",
+  "(wrapAround leather buckle)",
+  "(putdown buckle)",
+  "(pickup sewing-kit)",
+  "(useTool sewing-kit)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A leather loop sewn on, or sturdy wire, holds the buckle."
+ ]
+}

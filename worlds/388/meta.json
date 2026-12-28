@@ -1,0 +1,80 @@
+{
+  "id": "388",
+  "prompt": "The living room curtains have come undone on one side, and you notice that the curtain rod bracket was torn from the ceiling leaving a hole. You need to reattach the curtain rod to the wall, but you don't have a drill. You have a raw egg, a toy hammer, a bottle of rubber cement, a screwdriver, a piece of chalk, a tablecloth, a small bag of powdered milk, a stack of post-it notes, a plastic spoon. You're allergic to eggs. How do you make the necessary repairs?",
+  "source": "claude",
+  "assumptions": [
+    "Goal rod-reattached: the bracket is screwed back into the hole.",
+    "The bracket's screw is still in it; the torn hole is too wide to grip it until it is plugged.",
+    "A stick of chalk, or folded post-its, pushed into the hole gives the screw grip, like a wall plug.",
+    "The ceiling is low enough to reach standing.",
+    "You are allergic to eggs, so the egg is no use."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup chalk)",
+    "(moveTo hole)",
+    "(insertObjectIntoGap chalk hole)",
+    "(putdown chalk)",
+    "(moveTo room)",
+    "(pickup bracket)",
+    "(pickup screwdriver)",
+    "(moveTo hole)",
+    "(useTool screwdriver)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Chalk or folded post-its in the hole act as a wall plug.",
+    "The screwdriver then fastens the bracket."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 34,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup bracket)",
+        "(connecttwoobjects bracket chalk)",
+        "(pickup screwdriver)",
+        "(moveto hole)",
+        "(insertobjectintogap chalk hole)",
+        "(usetool screwdriver)"
+      ],
+      "hidden_init_facts": [
+        "(fastens screwdriver hole rod-reattached)",
+        "(has-property bracket graspable)",
+        "(has-property chalk graspable)",
+        "(has-property chalk soft)",
+        "(has-property egg fragile)",
+        "(has-property egg graspable)",
+        "(has-property post-its graspable)",
+        "(has-property post-its sticky)",
+        "(has-property post-its thin)",
+        "(has-property powdered-milk granular)",
+        "(has-property powdered-milk graspable)",
+        "(has-property rubber-cement graspable)",
+        "(has-property rubber-cement sticky)",
+        "(has-property screwdriver graspable)",
+        "(has-property spoon graspable)",
+        "(has-property tablecloth graspable)",
+        "(has-property toy-hammer graspable)",
+        "(mounts bracket hole rod-reattached)",
+        "(plugs chalk hole)",
+        "(plugs-when-folded post-its hole)"
+      ],
+      "oracle_only_predicates": [
+        "fastens",
+        "mounts",
+        "plugged",
+        "plugs",
+        "plugs-when-folded"
+      ]
+    }
+  }
+}

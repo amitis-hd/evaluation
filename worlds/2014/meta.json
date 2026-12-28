@@ -1,0 +1,23 @@
+{
+ "id": "2014",
+ "prompt": "Your bedroom drawer is notoriously stubborn and once again refusing to open. The drawer is fairly large, approximately two feet wide and about six inches high with sleek metal handles. You don't have a screwdriver or a hammer, but you have a small silver padlock with a curved shackle, a slightly wet and grubby dishcloth, an old-fashioned handheld egg beater with two beaters, a tennis shoe, a penny minted before 1982 and, finally, a butter knife that is too thick to fit into the drawer gap. How can you manage to get the drawer to open?",
+ "source": "claude",
+ "assumptions": [
+  "Goal drawer-open.",
+  "Hook the padlock's shackle through the drawer handle and pull hard by the padlock body (extend, hook, retract), wiggling side to side; or wrap the wet dishcloth round the handle for grip.",
+  "The butter knife will not go into the gap (as stated); bare fingers slip on the sleek handle."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup padlock)",
+  "(moveTo handle)",
+  "(extendArm right-arm)",
+  "(hook padlock handle)",
+  "(retractArm right-arm)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The padlock shackle (or a cloth) gives a strong pull on the handle."
+ ]
+}

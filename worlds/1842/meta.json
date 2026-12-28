@@ -1,0 +1,65 @@
+{
+  "id": "1842",
+  "prompt": "Your dog is famished, but you've left their bowl at a friend\u2019s place. The tools at a hand include a heavy iron ladle, a glossy fashion magazine, industrial-grade duct tape, a cotton oven mitt, a large, heat-damaged tupperware lid that refuses to lay flat on the ground, and a food processor with multiple blade options. How can you feed your dog with the given items without spilling food all over?",
+  "source": "claude",
+  "assumptions": [
+    "Goal dog-fed: food served in a container on the floor, nothing spilled.",
+    "Take the food processor apart, lift out its bowl with the blades removed, set it on the floor and pour the food into it.",
+    "The warped lid rocks and spills (as stated); the magazine is no dish."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup dog-food)",
+    "(moveTo food-processor)",
+    "(takeApartObject food-processor)",
+    "(pickup proc-bowl)",
+    "(moveTo kitchen)",
+    "(putdown proc-bowl)",
+    "(pour dog-food proc-bowl)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The food processor's bowl is a dog bowl."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup dog-food)",
+        "(moveto food-processor)",
+        "(takeapartobject food-processor)",
+        "(pour dog-food proc-bowl)"
+      ],
+      "hidden_init_facts": [
+        "(dish proc-bowl)",
+        "(feed-goal dog-fed)",
+        "(food dog-food)",
+        "(has-property dog-food graspable)",
+        "(has-property duct-tape graspable)",
+        "(has-property duct-tape sticky)",
+        "(has-property ladle graspable)",
+        "(has-property ladle heavy)",
+        "(has-property lid graspable)",
+        "(has-property magazine graspable)",
+        "(has-property magazine thin)",
+        "(has-property oven-mitt graspable)",
+        "(has-property proc-bowl container)",
+        "(has-property proc-bowl graspable)"
+      ],
+      "oracle_only_predicates": [
+        "dish",
+        "feed-goal",
+        "food"
+      ]
+    }
+  }
+}

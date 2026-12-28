@@ -1,0 +1,25 @@
+{
+ "id": "2092",
+ "prompt": "A late blooming lavender bush in your garden has grown excessively tall and needs to be pruned, but you don't possess a ladder or a long-reach pruner. Available to you are a sturdy wheelbarrow with a flat tire, a hardwood broomstick that's five feet long, a standard steel shovel with a worn grip, a half-used roll of gray duct tape that lacks in strength and adhesiveness, a metal-tined rake, a fifty-foot long rubber garden hose, and a 6-inch handheld bypass pruner. What steps will you take in order to prune your lavender bush?",
+ "source": "claude",
+ "assumptions": [
+  "Goal lavender-pruned: the tall growth is cut back.",
+  "Hook the tall stems with the metal rake's tines and pull them down to arm's height (extend, hook, retract), hold them there and cut with the hand pruner (useTool).",
+  "The weak tape cannot hold the pruner on the broomstick (as stated); the flat-tyred wheelbarrow wobbles (as stated); a straight broomstick cannot pull stems down."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup rake)",
+  "(pickup pruner)",
+  "(moveTo lavender-top)",
+  "(extendArm right-arm)",
+  "(hook rake lavender-top)",
+  "(retractArm right-arm)",
+  "(useTool pruner)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The rake pulls the stems down to the hand pruner."
+ ]
+}

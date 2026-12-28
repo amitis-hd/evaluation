@@ -1,0 +1,22 @@
+{
+ "id": "1184",
+ "prompt": "The zipper on your favorite bag is stuck, and you don't have any lubricant. You have a pencil, a shoe lace, a pair of rusty, stiff pliers, a butter knife, a hairdryer that\u2019s short of heat, and tweezers. How can you unstick the zipper?",
+ "source": "claude",
+ "assumptions": [
+  "Goal zipper-free: the zipper runs again.",
+  "Rub the pencil lead along the teeth (dab): the graphite lubricates them; then work the slider free (press).",
+  "Forcing it dry, or with the stiff rusty pliers, does not free it; the weak hairdryer does nothing."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup pencil)",
+  "(moveTo bag)",
+  "(dab pencil zipper)",
+  "(press zipper)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Pencil graphite lubricates the zipper."
+ ]
+}

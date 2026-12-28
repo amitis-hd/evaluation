@@ -1,0 +1,27 @@
+{
+ "id": "715",
+ "prompt": "A laptop falling off a table due to an uneven surface, but no laptop stand is available. Tools available: text books, a Bento box, mouse pad, and a plastic chopping board. However, the textbooks are softcover and cannot support the weight of the laptop. How can you make a laptop stand to level the surface?",
+ "source": "claude",
+ "assumptions": [
+  "Goal laptop-level: the laptop rests level and steady.",
+  "The rigid bento box, set on the table, with the chopping board laid flat on it, makes a level stand.",
+  "The softcover textbooks sag (as stated); the mouse pad is too thin to level anything, and the bento box alone is too small to rest a laptop on."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup bento-box)",
+  "(pickup chopping-board)",
+  "(moveTo table)",
+  "(putOn bento-box table)",
+  "(pickup laptop)",
+  "(moveTo bento-box)",
+  "(putOn chopping-board bento-box)",
+  "(moveTo chopping-board)",
+  "(putOn laptop chopping-board)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A chopping board on the bento box makes a sturdy, level stand."
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "1755",
+ "prompt": "The single utility light bulb in your congested garage has just stopped working, leaving you in complete darkness. Available to you are a narrow mirror with a small reflective surface, a piece of opaque glass, a tiny beeswax candle, an old, hole-ridden metal bucket with a rusty interior that fails to reflect light, some crumpled tin foil, and a phone with a dim flashlight function. Can you produce enough light to carry on with your task until you can replace the bulb?",
+ "source": "claude",
+ "assumptions": [
+  "Goal work-lit: enough light on the work spot. No flame is to hand, so the candle cannot be lit.",
+  "Smooth the crumpled foil into a curved reflector (modifyForm), cup it behind the phone's flashlight and turn the light on (useTool): the beam is gathered onto the work area instead of spreading.",
+  "The opaque glass, rusty bucket and tiny mirror do not reflect much (as stated); crumpled foil scatters the light."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup foil)",
+  "(modifyForm foil)",
+  "(pickup phone)",
+  "(useTool phone)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A smoothed-foil reflector concentrates the dim phone light."
+ ]
+}

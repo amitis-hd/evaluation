@@ -1,0 +1,23 @@
+{
+ "id": "629",
+ "prompt": "You need to slice apples very finely but have no mandoline slicer. Tools available include: a blunt vegetable peeler, a cream cheese container, a plate, a cheese cutter with a snapped wire, a ruler, a shoehorn, and a pizza cutter. How do you get thin apple slices?",
+ "source": "claude",
+ "assumptions": [
+  "Goal apple-sliced: thin, even apple slices.",
+  "The apple, halved and laid flat on the plate, can be cut thinly with the sharp pizza cutter.",
+  "The blunt peeler and the broken cheese cutter do not cut (as stated); the ruler and the shoehorn are blunt."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup pizza-cutter)",
+  "(pickup apple)",
+  "(moveTo plate)",
+  "(putOn apple plate)",
+  "(useTool pizza-cutter)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The pizza cutter slices the apple thinly on a firm surface."
+ ]
+}

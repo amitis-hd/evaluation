@@ -1,0 +1,23 @@
+{
+ "id": "632",
+ "prompt": "You need to skin tomatoes, but you don't have a boiler to blanch them. Tools available include: a hairdryer, a cheese grater, a knife, a pile of hot rocks, a kitchen toaster, a glass jar and a tea kettle. But the kettle has a tiny hole and cannot hold boiling water, the knife is dull and the cheese grater has large holes. How to skin the tomatoes?",
+ "source": "claude",
+ "assumptions": [
+  "Goal tomatoes-skinned: the skins are off, the flesh intact.",
+  "Set on the hot rocks for a minute or two, the skins blister and split; then they peel off by hand (modifyForm).",
+  "The cold skin does not peel off by hand, the dull knife and the coarse grater tear the flesh, the kettle leaks (as stated), and a hair dryer is not hot enough."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup tomatoes)",
+  "(moveTo hot-rocks)",
+  "(putOn tomatoes hot-rocks)",
+  "(pickup tomatoes)",
+  "(modifyForm tomatoes)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The hot rocks blister the skins, which then peel off by hand."
+ ]
+}

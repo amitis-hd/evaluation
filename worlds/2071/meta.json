@@ -1,0 +1,29 @@
+{
+ "id": "2071",
+ "prompt": "You are fishing in the park by a tranquil, clear pond when your fishing line gets tangled in a branch that is out of reach. Available to you is a sturdy cap made of dense fabric, a 2-meter-long multi-purpose string, a Swiss pocket knife with multiple tools, a light-weight plastic water bottle, a hollow wooden walking stick about 1.5 meters long, and some chewy snacks in a plastic wrapper. The branch that has ensnared your fishing line is over 3 meters away, far too distant for the walking stick to reach. How can you ingeniously use the items at hand to get your fishing line untangled?",
+ "source": "claude",
+ "assumptions": [
+  "Goal line-free: the fishing line is untangled from the branch.",
+  "Fill the bottle with pond water as a weight (dab), tie it to the string (wrapAround), toss it over the branch (throw), pull the branch down with the string (press) and unhook the line (press).",
+  "The walking stick is too short (as stated); the empty bottle is too light to throw over the branch."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup water-bottle)",
+  "(moveTo pond)",
+  "(dab water-bottle pond)",
+  "(moveTo park)",
+  "(pickup string)",
+  "(wrapAround string water-bottle)",
+  "(moveTo branch)",
+  "(throw)",
+  "(pickup string)",
+  "(press string)",
+  "(press branch)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A water-weighted bottle on the string pulls the branch down."
+ ]
+}

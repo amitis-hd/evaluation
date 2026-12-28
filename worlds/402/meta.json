@@ -1,0 +1,50 @@
+{
+  "id": "402",
+  "prompt": "Your phone is stuck under the bed, and it's out of your arm's reach. Tools available: a set of measuring spoons, a toy airplane, a box of straws, a pair of binoculars, a neck pillow, and a shower cap. The catch is, the straws are bendy straws which effortlessly bend and lose their shape so can't be used as a solid shaft. How can you retrieve your phone without shifting the bed?",
+  "source": "claude",
+  "assumptions": [
+    "The phone lies well beyond arm's length under the bed, and the bed stays where it is.",
+    "None of the items, alone or joined, is both long and stiff enough to reach it."
+  ],
+  "solvable": false,
+  "unsolvable_reason": "Nothing reaches the phone: the straws bend and cannot push or pull it, and the spoons, toy airplane, binoculars, neck pillow and shower cap are all far too short; the bed may not be moved.",
+  "gold_plan": [],
+  "quality_checks": [],
+  "hidden_information": [
+    "No item reaches the phone."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "unsolvable",
+      "oracle_plan": null,
+      "hidden_init_facts": [
+        "(has-property bed heavy)",
+        "(has-property bed-gap has-gap)",
+        "(has-property binoculars graspable)",
+        "(has-property binoculars rigid)",
+        "(has-property neck-pillow graspable)",
+        "(has-property neck-pillow soft)",
+        "(has-property phone graspable)",
+        "(has-property shower-cap flexible)",
+        "(has-property shower-cap graspable)",
+        "(has-property spoons graspable)",
+        "(has-property spoons metal)",
+        "(has-property spoons small)",
+        "(has-property straws graspable)",
+        "(has-property toy-airplane graspable)",
+        "(has-property toy-airplane small)"
+      ],
+      "oracle_only_predicates": [
+        "long-enough"
+      ]
+    }
+  }
+}

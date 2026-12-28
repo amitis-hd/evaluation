@@ -1,0 +1,24 @@
+{
+ "id": "1584",
+ "prompt": "Your young garden plants are wilting due to drought, but your rubber hose is punctured. You have a pack of superabsorbent water crystals intended for diaper filling, duct tape which has lost its adhesiveness, a thick cellulose sponge for cleaning, a watering can with a narrow spout, a broken sprinkler with damaged valves, and a bucket filled with muddy rainwater. To your disappointment, the duct tape fails to stick to the dirt-coated hose. How can you provide consistent moisture to your young garden plants?",
+ "source": "claude",
+ "assumptions": [
+  "Goal plants-watered: the plants get steady, slow moisture, not one dousing.",
+  "Soak the water crystals in the bucket's rainwater (pour) and work the swollen gel into the soil round the plants (putOn): it releases water slowly. A soaked sponge at the base works too.",
+  "Tape will not seal the dirty hose and the sprinkler is broken (as stated); a single pour soon dries out."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup bucket)",
+  "(pour bucket crystals)",
+  "(putdown bucket)",
+  "(pickup crystals)",
+  "(moveTo plants)",
+  "(putOn crystals plants)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Rain-soaked water crystals (or a sponge) give slow, steady moisture."
+ ]
+}

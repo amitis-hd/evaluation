@@ -1,0 +1,68 @@
+{
+  "id": "2075",
+  "prompt": "While enjoying a day in the park, you find that the mechanical lock on your bike, compromised by rust, is jammed and won't open with your key. Among your possessions are your smartphone with all its apps, a stainless steel water bottle, a fluffy picnic blanket, a trusty pencil with a hard eraser, a bag of crunchy chips sealed by a metal clip, and a pair of sleek, polarized sunglasses. Efforts to insert water into the rigid lock have been unsuccessful due to the rusted layers preventing access to the lock mechanism. What clever ways can you think of to get your bike unlocked?",
+  "source": "claude",
+  "assumptions": [
+    "Goal bike-unlocked.",
+    "Rub the pencil's graphite thickly over the key (dab), work it in and out of the keyway a few times to carry the graphite past the rust (insertObjectIntoGap), then turn it gently (twist).",
+    "Water cannot get past the rust (as stated); forced dry, the key does not turn."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup pencil)",
+    "(dab pencil key)",
+    "(putdown pencil)",
+    "(pickup key)",
+    "(moveTo lock)",
+    "(insertObjectIntoGap key lock)",
+    "(twist key)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Graphite from the pencil frees the lock."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 33,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup pencil)",
+        "(dab pencil key)",
+        "(pickup key)",
+        "(moveto lock)",
+        "(insertobjectintogap key lock)",
+        "(twist key)"
+      ],
+      "hidden_init_facts": [
+        "(fits-key key lock)",
+        "(has-property blanket graspable)",
+        "(has-property chips graspable)",
+        "(has-property key graspable)",
+        "(has-property key metal)",
+        "(has-property lock has-gap)",
+        "(has-property pencil graspable)",
+        "(has-property phone electric)",
+        "(has-property phone graspable)",
+        "(has-property sunglasses graspable)",
+        "(has-property water-bottle container)",
+        "(has-property water-bottle graspable)",
+        "(lock-goal lock bike-unlocked)",
+        "(lubricant pencil)"
+      ],
+      "oracle_only_predicates": [
+        "fits-key",
+        "lock-goal",
+        "lubed",
+        "lubricant"
+      ]
+    }
+  }
+}

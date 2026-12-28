@@ -1,0 +1,24 @@
+{
+ "id": "856",
+ "prompt": "Your fishing pole has broken and you need to pack it safely but can't find a box that's long enough. Your tools are a set of spoons and forks, a pair of gardening gloves, a roll of cling film, a roll of wide masking tape, a pair of leather shoes, a USB cable, and two broomsticks. However, the broomsticks are too short to adequately support the fishing pole. How can you pack the fishing pole with these materials?",
+ "source": "claude",
+ "assumptions": [
+  "Goal pole-packed: the broken pole is held rigid along its whole length so it travels safely.",
+  "Tape the two broomsticks end to end with the wide masking tape: together they are as long as the pole. Then tape the pole along them.",
+  "Either broomstick alone is too short (as stated); cling film or the cable alone gives no support."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup broomstick-a)",
+  "(pickup broomstick-b)",
+  "(connectTwoObjects broomstick-a broomstick-b)",
+  "(putdown broomstick-b)",
+  "(pickup fishing-pole)",
+  "(connectTwoObjects fishing-pole broomstick-a)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The two broomsticks joined end to end make a long enough splint."
+ ]
+}

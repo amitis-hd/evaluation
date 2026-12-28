@@ -1,0 +1,26 @@
+{
+ "id": "1210",
+ "prompt": "The safety net on your trampoline has a large hole and you don't have a replacement net. You have a tennis racket, a roll of bubble wrap, some twist ties, an old volleyball net, some old clotheslines, a roll of fishing line, and a pool noodle. The volleyball net squares are larger than the existing safety net, allowing things to fall through. How would you mend the safety net?",
+ "source": "claude",
+ "assumptions": [
+  "Goal net-mended: the hole is closed with a mesh fine enough that nothing falls through.",
+  "Weave fishing line back and forth across the volleyball net to make its squares smaller, lay it over the hole and tie it on all round with twist ties (or clothesline).",
+  "The volleyball net alone lets things through (as stated); bubble wrap tears."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup fishing-line)",
+  "(wrapAround fishing-line volleyball-net)",
+  "(putdown fishing-line)",
+  "(pickup volleyball-net)",
+  "(pickup twist-ties)",
+  "(moveTo safety-net)",
+  "(putOn volleyball-net safety-net)",
+  "(wrapAround twist-ties volleyball-net)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Fishing line woven across the volleyball net makes the mesh fine enough."
+ ]
+}

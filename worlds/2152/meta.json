@@ -1,0 +1,24 @@
+{
+ "id": "2152",
+ "prompt": "During a road trip, as it's starting to get dark, you realize that your car's headlight bulb has burned out. Your supplies include a pop-up silver-coated reflective emergency blanket, a topographical map of the area, a high-beam flashlight, a one-liter water bottle with a wide base, a pair of sharp scissors, weak washi tape, and a pack of multi-colored rubber bands. The challenge is that the tape isn't sturdy enough to hold the flashlight securely, and the large water bottle can't snugly fit into the headlamp's space. How do you fashion a temporary substitute for the headlight?",
+ "source": "claude",
+ "assumptions": [
+  "Goal headlight-fixed: a steady beam where the dead headlight was.",
+  "Switch on the high-beam flashlight (useTool), seat it in the headlamp housing pointing forward (insertObjectIntoGap), and strap it in place with the rubber bands round the housing (wrapAround).",
+  "The washi tape cannot hold it and the bottle does not fit (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup flashlight)",
+  "(useTool flashlight)",
+  "(pickup rubber-bands)",
+  "(moveTo headlamp)",
+  "(insertObjectIntoGap flashlight headlamp)",
+  "(wrapAround rubber-bands headlamp)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The flashlight strapped into the housing."
+ ]
+}

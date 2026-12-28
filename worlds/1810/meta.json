@@ -1,0 +1,24 @@
+{
+ "id": "1810",
+ "prompt": "You are losing body moisture through sweating in the day time in the desert but have no consumable water left. You have an old, dusty mirror with a small crack on the surface, a loosely-woven plastic bag with a small hole in it, a young sapling nearby, a partially broken-shovel with the wooden handle about to split, a sun-faded rope, and a whistle made of wood with a crack on it. Despite the hole in the plastic bag, how can you collect drinkable water?",
+ "source": "claude",
+ "assumptions": [
+  "Goal water-collected: drinkable water gathered.",
+  "Knot off the corner of the bag with the hole (twist), slip the bag over a leafy branch of the sapling (wrapAround) and tie its neck shut with the rope: the leaves transpire and clean water collects in the bag's low corner.",
+  "With the hole open the vapour escapes."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup plastic-bag)",
+  "(twist plastic-bag)",
+  "(pickup rope)",
+  "(moveTo sapling)",
+  "(wrapAround plastic-bag sapling)",
+  "(wrapAround rope sapling)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A transpiration bag on the sapling collects water."
+ ]
+}

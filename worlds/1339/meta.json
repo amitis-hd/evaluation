@@ -1,0 +1,20 @@
+{
+ "id": "1339",
+ "prompt": "You are visiting a remote island and realize you have forgotten your hairbrush. The available items are a piece of cardboard, a broken comb, a toothbrush, a rubber band, a towel, a hair dryer, a fork, and a bottle of sunblock. How can you style your hair without a brush using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal hair-styled: the hair is detangled and neat.",
+  "Comb it through with the fork's tines, or with what is left of the broken comb, or the toothbrush for smoothing (dab); tie it back with the rubber band if wanted.",
+  "The towel and cardboard do not detangle."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup fork)",
+  "(dab fork hair)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Fork, broken comb or toothbrush comb the hair."
+ ]
+}

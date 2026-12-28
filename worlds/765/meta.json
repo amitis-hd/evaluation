@@ -1,0 +1,24 @@
+{
+ "id": "765",
+ "prompt": "You're out on a picnic and forgot to bring a bottle opener for your wine. Tools available: a car key which is a smart key and doesn't have a metal part, a pen which is oddly shaped, your shoe, a belt, a picnic blanket and a picnic basket. Given the limitations of your tools, how do you open the wine bottle?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the bottle is open. A park tree is at hand.",
+  "Put the base of the bottle in the shoe (insertObjectIntoGap), hold the shoe and strike its heel against the tree trunk (poke): the blows work the cork out.",
+  "The smart key has no blade and the odd pen cannot push the cork in (as stated); the cork cannot be pulled by hand."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup bottle)",
+  "(moveTo shoe)",
+  "(insertObjectIntoGap bottle shoe)",
+  "(pickup shoe)",
+  "(moveTo tree)",
+  "(poke shoe tree)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Banging the shoe, with the bottle in it, against the tree works the cork out."
+ ]
+}

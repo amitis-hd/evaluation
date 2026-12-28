@@ -1,0 +1,21 @@
+{
+ "id": "1949",
+ "prompt": "1949    You are enjoying a picnic when a bird swoops down and absconds with your lunch. Your remaining items are a travel guide book, a singular granola bar, a spatula, a promotional kite from a cereal box, an empty water bottle, and aluminium foil. However, the kite is a miniature size, making it insufficient as a bird deterrent. Plus, the spatula is made of a lustrous silicone material, attracting more attention rather than repelling it, and the travel guidebook is too valuable to risk leaving it out in the open as a decoy. How can you protect your remaining food from voracious birds?",
+ "source": "claude",
+ "assumptions": [
+  "Goal food-safe: the granola bar cannot be taken.",
+  "Break the granola bar into pieces and drop them into the empty water bottle, screwing the cap on (insertObjectIntoGap): no bird can get in.",
+  "The mini kite is too small to scare birds, the shiny spatula attracts them, and the book is too valuable to use (as stated); foil-wrapped food still shines."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup granola)",
+  "(moveTo water-bottle)",
+  "(insertObjectIntoGap granola water-bottle)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Sealed inside the bottle, the food is safe."
+ ]
+}

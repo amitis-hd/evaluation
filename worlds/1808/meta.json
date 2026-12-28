@@ -1,0 +1,27 @@
+{
+ "id": "1808",
+ "prompt": "You need to cook a snake you caught to survive but have no skewers or grill. You have a slightly rusted compass with a cracked glass, delicate aluminum foil that is very thin and tears easily, a thin, weak stick that can easily snap, a blunted knife, and a pair of eyeglasses with one missing lens. The aluminum foil is not enough to wrap up the entire snake. How will you prepare to cook?",
+ "source": "claude",
+ "assumptions": [
+  "Goal snake-cooked. A fire is already burning.",
+  "Cut the snake into short pieces with the knife, sawing since it is blunt (modifyForm), wrap the pieces in the foil (wrapAround, now there is enough) and set the parcel in the coals (putOn).",
+  "Whole, the snake is too long for the foil (as stated); the weak stick would snap as a skewer (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup snake)",
+  "(pickup knife)",
+  "(modifyForm snake)",
+  "(putdown knife)",
+  "(pickup foil)",
+  "(wrapAround foil snake)",
+  "(putdown foil)",
+  "(moveTo fire)",
+  "(putOn snake fire)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Cut into pieces, the snake fits in foil parcels."
+ ]
+}

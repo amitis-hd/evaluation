@@ -1,0 +1,21 @@
+{
+ "id": "2045",
+ "prompt": "As you're trekking through a winding trail, you feel a jerk - your heavy-duty backpack's strap has given way. You need to continue for several miles, so it's critical that the strap is fixed. At your disposal, you have some fresh mint-flavored chewing gum, a clean, empty tuna tin can, an oversized designer scarf, a sharp safety pin, a piece of paracord about one foot long, and a sturdy mountain-climbing carabiner. What is your solution to repair the backpack strap using these materials and finish your hike successfully?",
+ "source": "claude",
+ "assumptions": [
+  "Goal strap-fixed: it bears the pack's weight for miles.",
+  "Thread the paracord through the strap end and the pack's anchor loop and tie it off with a strong knot (a foot is plenty); or clip them together with the carabiner, or tie the scarf on as a new strap.",
+  "Gum and a safety pin will not carry a heavy pack."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup paracord)",
+  "(moveTo strap)",
+  "(wrapAround paracord strap)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Paracord, carabiner or scarf reattach the strap."
+ ]
+}

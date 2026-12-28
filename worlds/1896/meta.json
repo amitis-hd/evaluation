@@ -1,0 +1,24 @@
+{
+ "id": "1896",
+ "prompt": "You need to plant seeds in a straight line but you don't have a ruler or anything straight enough. You have a straw hat that loses its shape when wet, a wet cardboard box that is sagging in the middle, a pair of scissors with blunt ends, a pile of thin sticks that are too brittle, a plastic bag filled with old newspaper, and a piece of yarn that is coiled and knotted. The yarn is too short to reach across the garden and the sticks are not strong enough to be visible over the soil. How do you plant your seeds?",
+ "source": "claude",
+ "assumptions": [
+  "Goal seeds-planted: in a straight row.",
+  "Twist sheets of the newspaper into long tight rolls (twist), lay them end to end on the soil as a straight guide (putOn), and sow along it.",
+  "The yarn is too short and knotted, and the sticks too brittle to show (as stated); the wet hat and cardboard sag."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup newspaper)",
+  "(twist newspaper)",
+  "(pickup seeds)",
+  "(moveTo soil)",
+  "(putOn newspaper soil)",
+  "(putOn seeds soil)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Twisted newspaper rolls make a straight guide."
+ ]
+}

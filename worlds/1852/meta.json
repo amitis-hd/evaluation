@@ -1,0 +1,28 @@
+{
+ "id": "1852",
+ "prompt": "You need to transplant a small flower from a pot to the ground, but you don't have a hand trowel. The available tools are a fork with only two tines, a blunt knife, a thin bristled paintbrush, a soup ladle, a hammer without a claw end, and a teaspoon. The ground you need to transplant to has been compressed and hardened by recent rainfall, making it difficult to break with a small tool like a teaspoon. How do you manage the delicate transplant process?",
+ "source": "claude",
+ "assumptions": [
+  "Goal flower-planted: in a proper hole, roots intact.",
+  "Break up the hard ground by stabbing it repeatedly with the two-tine fork (or the knife), scoop the loosened soil out with the soup ladle, ease the flower out of its pot and set it in the hole.",
+  "The teaspoon cannot break hard ground (as stated); the ladle cannot dig unloosened soil."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup fork)",
+  "(moveTo ground)",
+  "(poke fork ground)",
+  "(putdown fork)",
+  "(moveTo garden)",
+  "(pickup ladle)",
+  "(pickup flower)",
+  "(moveTo ground)",
+  "(dab ladle ground)",
+  "(putOn flower ground)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The fork loosens the soil, the ladle scoops."
+ ]
+}

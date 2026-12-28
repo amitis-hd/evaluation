@@ -1,0 +1,20 @@
+{
+ "id": "1478",
+ "prompt": "You need to keep your various earrings sorted and displayed, but you don't have a jewelry box. You do have a nail filer that is dull, some picture wire that is thin and easily bent, a wine cork, a leather-coated baseball, and a sharp knife. The earrings are stud style, and cannot be hung, the baseball and the nail file are not built to hold earrings. How can you store your earrings in a creative way?",
+ "source": "claude",
+ "assumptions": [
+  "Goal earrings-stored: the studs are held in pairs, on display.",
+  "Push each stud's post into the wine cork (poke); slice the cork into discs with the knife for more holders.",
+  "Studs cannot hang on the wire; the baseball and file do not hold them (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup earrings)",
+  "(poke earrings cork)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The cork holds stud posts."
+ ]
+}

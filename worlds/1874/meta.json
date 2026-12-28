@@ -1,0 +1,24 @@
+{
+ "id": "1874",
+ "prompt": "A small, hard rubber ball is stuck under your heavy entertainment console, which is too low to the floor to reach underneath, and you can't move the console without risking damage to the floors. You have a wrapping paper tube, but it's a bit squashed at one end; a glass wine bottle, which is too thick to slide under the console; a thick, inflexible yoga mat, which is too rigid to bend into a tube shape small enough to fit under the console; a curtain rod, which is too long to manipulate under the console; a pair of tweezers but their reach is too short; and a leather belt with a metal buckle that might scratch the floor. How do you retrieve the ball?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the ball is out and in hand, the floor unscratched (broken).",
+  "Slide the wrapping-paper tube under the console, squashed end first since flattened it fits better, and sweep the ball out (sweep).",
+  "The bottle and mat do not fit, the rod is too long to work, the tweezers too short (as stated); the belt buckle scratches the floor (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup tube)",
+  "(moveTo console)",
+  "(extendArm right-arm)",
+  "(insertObjectIntoGap tube console)",
+  "(sweep right-arm)",
+  "(pickup ball)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The flattened tube end slides under and sweeps the ball out."
+ ]
+}

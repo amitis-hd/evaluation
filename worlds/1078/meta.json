@@ -1,0 +1,64 @@
+{
+  "id": "1078",
+  "prompt": "You are stuck in a downpour and need to mark your location for rescue. The water bottle is opaque, meaning it won't glow brightly enough even with the glow sticks inside. You have a pair of binoculars, a plastic water bottle, a bandana, a hairbrush, a pack of glow sticks, a whistle, a roll of aluminum foil, and a tube of sunscreen. How can you create a visible and audible distress signal using only these items to attract attention?",
+  "source": "claude",
+  "assumptions": [
+    "Goals: seen (a light rescuers can see) and heard (a sound they can hear).",
+    "Bend the glow sticks to crack and light them (twist) and wave them (wiggleHand); blow the whistle (useTool).",
+    "Inside the opaque bottle the glow is lost (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup glow-sticks)",
+    "(twist glow-sticks)",
+    "(wiggleHand)",
+    "(pickup whistle)",
+    "(useTool whistle)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Cracked glow sticks waved are seen; the whistle is heard."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup whistle)",
+        "(pickup glow-sticks)",
+        "(twist glow-sticks)",
+        "(wigglehand)",
+        "(usetool whistle)"
+      ],
+      "hidden_init_facts": [
+        "(glows-when-cracked glow-sticks seen)",
+        "(has-property bandana flexible)",
+        "(has-property bandana graspable)",
+        "(has-property binoculars graspable)",
+        "(has-property foil flexible)",
+        "(has-property foil graspable)",
+        "(has-property foil metal)",
+        "(has-property glow-sticks graspable)",
+        "(has-property hairbrush graspable)",
+        "(has-property sunscreen graspable)",
+        "(has-property sunscreen liquid)",
+        "(has-property water-bottle container)",
+        "(has-property water-bottle graspable)",
+        "(has-property whistle graspable)",
+        "(loud whistle heard)"
+      ],
+      "oracle_only_predicates": [
+        "glows-when-cracked",
+        "loud"
+      ]
+    }
+  }
+}

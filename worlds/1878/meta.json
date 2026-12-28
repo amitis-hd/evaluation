@@ -1,0 +1,26 @@
+{
+ "id": "1878",
+ "prompt": "Your family photo fell behind a large and heavy oak panel and it\u2019s impossible to move the panel due to its weight and the delicate paintings on it. You have a wire hanger, a flat plastic ruler, a singular bamboo chopstick, duct tape, a thin piece of cardboard from a cereal box, and a wire hanger. However, the hanger is made of adamant thick plastic, making it rigid and not flexible enough to hook the photo. Also, the space behind the panel is filled with dust and cobwebs which may stick to the tape. How do you retrieve the photo?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the photo is back in hand.",
+  "Tape the chopstick to the ruler at one end only, so they spring apart like long tongs (connectTwoObjects); slide them behind the panel, pinch the photo and draw it out (extend, hook, retract). The tape stays on the outside, away from the cobwebs.",
+  "The rigid plastic hanger cannot hook it (as stated); tape sticky side out collects dust (as stated); a single ruler or chopstick cannot grip it."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup ruler)",
+  "(connectTwoObjects ruler chopstick)",
+  "(moveTo panel-gap)",
+  "(extendArm right-arm)",
+  "(insertObjectIntoGap ruler panel-gap)",
+  "(hook ruler photo)",
+  "(retractArm right-arm)",
+  "(pickup photo)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Ruler and chopstick taped at one end make tongs."
+ ]
+}

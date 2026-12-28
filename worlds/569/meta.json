@@ -1,0 +1,25 @@
+{
+ "id": "569",
+ "prompt": "Your hamster has escaped and you need to trap it safely. Your available tools include a box, a few tubes of wrapping paper, a pack of sunflower seeds, a fly swatter, and a ball of yarn. Recently, the hamster found a hole in the wall and now uses it as a hideout. How can you trap your hamster using these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the hamster is caught in the box, unhurt.",
+  "The box set down at the hole with sunflower seeds in it lures the hamster in; it is too deep to climb out of.",
+  "Poking or sweeping at it in the hole with the swatter or a tube hurts it."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup box)",
+  "(pickup seeds)",
+  "(moveTo wall-hole)",
+  "(putdown box)",
+  "(moveTo box)",
+  "(putOn seeds box)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Seeds lure the hamster; the box is deep enough to trap it.",
+  "Prodding it hurts it."
+ ]
+}

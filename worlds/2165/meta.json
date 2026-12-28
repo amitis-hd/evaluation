@@ -1,0 +1,16 @@
+{
+ "id": "2165",
+ "prompt": "During a rainy trek through the Amazon jungle, you find an edible plant called a Heart of Palm, towering above you at over 2 meters tall. You have no regular knife to cut down the plant whose stem is very dense and strong. A good swing from a sharpened piece of wood would not make a dent and a makeshift wire saw would quickly snap under the pressure. You have a fist-sized rock, a thick cotton bandana, a branch of hardwood, a wide brimmed hat, a stainless steel flask, and a meter of rust-free steel wire. In such a challenging jungle scenario, how could you retrieve the plant?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the heart of palm in hand.",
+  "Unsolvable: the heart is locked inside a very dense stem over 2 m up. A wooden blade will not dent it and a wire saw snaps (as stated); the rock, flask and bandana cannot cut it, and there is nothing to climb."
+ ],
+ "solvable": false,
+ "unsolvable_reason": "No item can cut the very dense stem: wood will not dent it and wire snaps (as stated); the rock, flask and cloth cannot cut it.",
+ "gold_plan": [],
+ "quality_checks": [],
+ "hidden_information": [
+  "Nothing can cut the dense stem."
+ ]
+}

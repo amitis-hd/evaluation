@@ -1,0 +1,23 @@
+{
+ "id": "1853",
+ "prompt": "You have to cordon off an area in your backyard where you just planted some delicate flower seeds, but you don't have any garden fencing. Your available items are a flimsy plastic tablecloth that is easily torn, laundry clips with weak springs, a thin clothesline, BBQ skewers that are short and thin, worn-out knee pads, and some old badges from a local fair. It has been raining heavily, and the soft, loose and muddy soil cannot support the stakes to hold the clothesline firmly. How can you effectively mark the area without damaging the sprouting seeds?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the area is visibly marked off and the seed bed is not trodden on (broken).",
+  "Lay the clothesline flat round the seed bed as a boundary (putdown), from the outside, and weigh it down with the knee pads so it stays put; no stakes needed.",
+  "Stakes and skewers will not stand in the mud (as stated); walking over the bed crushes the sprouts."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup clothesline)",
+  "(pickup knee-pads)",
+  "(moveTo border)",
+  "(putdown clothesline)",
+  "(putdown knee-pads)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A clothesline laid on the ground, weighted down, marks the bed."
+ ]
+}

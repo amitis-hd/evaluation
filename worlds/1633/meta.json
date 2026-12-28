@@ -1,0 +1,66 @@
+{
+  "id": "1633",
+  "prompt": "A kitchen wall hinge has come loose and you do not have a screwdriver. You do have a plastic fork, a small and worn penny, a pair of rusty pliers, a thick paper clip, a blunt butter knife, and a heavy iron frying pan. However, the hinge screw is a deep-set Philips-head, which cannot be operated with a straight edge like a butter knife, and has a tiny slotted end that is smaller than the diameter of the penny. How can you fix the hinge?",
+  "source": "claude",
+  "assumptions": [
+    "Goal hinge-fixed: the screw is tightened.",
+    "Hammer the end of the thick paper clip flat with the iron pan (modifyForm) into a tiny blade, fit it into the screw's small slot and turn it (twist).",
+    "The knife is a straight edge too wide for the recess and the penny too big for the slot (as stated); a round paper clip slips."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup pan)",
+    "(pickup paper-clip)",
+    "(modifyForm paper-clip)",
+    "(moveTo screw)",
+    "(insertObjectIntoGap paper-clip screw)",
+    "(twist paper-clip)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A paper clip flattened by the pan fits the tiny slot."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup pan)",
+        "(pickup paper-clip)",
+        "(moveto screw)",
+        "(modifyform paper-clip)",
+        "(insertobjectintogap paper-clip screw)",
+        "(twist paper-clip)"
+      ],
+      "hidden_init_facts": [
+        "(fits-gap paper-clip screw)",
+        "(has-property butter-knife graspable)",
+        "(has-property fork graspable)",
+        "(has-property pan graspable)",
+        "(has-property pan heavy)",
+        "(has-property pan metal)",
+        "(has-property paper-clip graspable)",
+        "(has-property paper-clip metal)",
+        "(has-property penny graspable)",
+        "(has-property pliers graspable)",
+        "(has-property pliers metal)",
+        "(has-property screw has-gap)",
+        "(needs-flattening paper-clip)",
+        "(slot-goal screw hinge-fixed)"
+      ],
+      "oracle_only_predicates": [
+        "fits-gap",
+        "needs-flattening",
+        "slot-goal"
+      ]
+    }
+  }
+}

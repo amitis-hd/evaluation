@@ -1,0 +1,23 @@
+{
+ "id": "962",
+ "prompt": "You need to water a far-off vegetable patch, but the hose doesn't reach that far and your watering can has a hole. Tools available: a small cooking pan, a piece of cloth, a roll of plastic wrap, a shovel, a large pot, and a wheelbarrow. The wheelbarrow wheel is missing. The plastic wrap is thin and tears easily. How would you water the crops using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal patch-watered: enough water reaches the far patch.",
+  "Fill the large pot at the hose (dab it under the hose), carry it to the patch, and pour. Or plug the can's hole with the cloth (wrapAround) and use it.",
+  "Unplugged, the can drains on the way; the small pan carries too little; the wheelbarrow cannot roll (as stated); the plastic wrap tears."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup large-pot)",
+  "(moveTo hose)",
+  "(dab large-pot hose)",
+  "(moveTo patch)",
+  "(pour large-pot patch)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The hose fills a container; the holed can leaks unless plugged with the cloth."
+ ]
+}

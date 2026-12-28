@@ -1,0 +1,70 @@
+{
+  "id": "432",
+  "prompt": "Your garden has started to accumulate trash that has been blown in by the wind. Tools available to you include a rubber duck, a stack of newspaper, a sheet of sandpaper, a roll of plastic wrap, a frisbee, a ping pong paddle, a swimming goggles, a lava lamp, an ice cube tray, a pair of tweezers, an old sock which is filled with holes, and a set of chopsticks which are flimsy and easily break. How to collect and remove the trash from your garden using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal trash-collected: the trash is gathered into something it can be carried away in.",
+    "It can be gathered by hand. Newspaper folded into a bag, or the upturned frisbee, holds it; the holey sock, the small ice tray and flat items do not."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup newspaper)",
+    "(fold newspaper)",
+    "(putdown newspaper)",
+    "(pickup trash)",
+    "(moveTo newspaper)",
+    "(putOn trash newspaper)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Folded newspaper, or the frisbee, carries the trash."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup trash)",
+        "(moveto frisbee)",
+        "(puton trash frisbee)"
+      ],
+      "hidden_init_facts": [
+        "(bags frisbee trash trash-collected)",
+        "(bags-when-folded newspaper trash trash-collected)",
+        "(has-property chopsticks graspable)",
+        "(has-property frisbee container)",
+        "(has-property frisbee graspable)",
+        "(has-property frisbee rigid)",
+        "(has-property goggles graspable)",
+        "(has-property ice-tray container)",
+        "(has-property ice-tray graspable)",
+        "(has-property ice-tray small)",
+        "(has-property lava-lamp graspable)",
+        "(has-property newspaper flexible)",
+        "(has-property newspaper graspable)",
+        "(has-property newspaper thin)",
+        "(has-property paddle graspable)",
+        "(has-property paddle rigid)",
+        "(has-property plastic-wrap graspable)",
+        "(has-property plastic-wrap sticky)",
+        "(has-property rubber-duck graspable)",
+        "(has-property sandpaper graspable)",
+        "(has-property sock graspable)",
+        "(has-property trash graspable)",
+        "(has-property tweezers graspable)"
+      ],
+      "oracle_only_predicates": [
+        "bags",
+        "bags-when-folded"
+      ]
+    }
+  }
+}

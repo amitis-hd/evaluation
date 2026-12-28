@@ -1,0 +1,21 @@
+{
+ "id": "1093",
+ "prompt": "You need to compact your garbage but don't have a trash compactor. You do, however, have a clock, a calculator, gloves, heavy textbooks, a stapler, and a sturdy box. Yet the box is not sturdy enough to withhold the pressure from the textbooks. How do you proceed to compact the trash?",
+ "source": "claude",
+ "assumptions": [
+  "Goal trash-compacted: the garbage is pressed down in its bin.",
+  "Stack the heavy textbooks straight onto the trash in the bin (in a bag) to press it down; or put on the gloves and press it down by hand.",
+  "The box collapses under the books (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup textbooks)",
+  "(moveTo trash)",
+  "(putOn textbooks trash)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Books on the trash, or gloved hands, compact it."
+ ]
+}

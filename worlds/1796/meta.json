@@ -1,0 +1,25 @@
+{
+ "id": "1796",
+ "prompt": "You need to quickly cool a six-pack of soda, but your cooler is damaged and cannot hold ice. You have a heavy-duty metal grilling spatula, small-sized ice cubes, a large thick towel, an inflated beach ball, a large plastic bag with numerous small holes across its surface, and a metal bottle opener. The plastic bag has holes that the ice cubes slip out of, not holding the ice securely. How can you keep the sodas cool?",
+ "source": "claude",
+ "assumptions": [
+  "Goal sodas-cool.",
+  "Heap the small ice cubes round the cans (putOn) and wrap the whole bundle tightly in the large thick towel (wrapAround): it holds the ice against the cans and insulates them.",
+  "The holed bag lets the ice out (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup ice)",
+  "(moveTo sodas)",
+  "(putOn ice sodas)",
+  "(moveTo patio)",
+  "(pickup towel)",
+  "(moveTo sodas)",
+  "(wrapAround towel sodas)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Ice wrapped round the cans in the thick towel."
+ ]
+}

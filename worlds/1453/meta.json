@@ -1,0 +1,26 @@
+{
+ "id": "1453",
+ "prompt": "You want to recycle leftover cooking oils. You have collapsed empty milk cartons, rubber bands, a wine cork, a pasta strainer, and aluminum foil. However, the pasta strainer has large holes that would let the oil through, and the aluminum foil is too thin to hold the oil without spilling. How could you store the oil?",
+ "source": "claude",
+ "assumptions": [
+  "Goal oil-stored: the oil is in a closed container. The oil is in a pan.",
+  "Open a collapsed milk carton back into shape (open), pour the oil in, fold the top shut and hold it with a rubber band (wrapAround).",
+  "The strainer and foil do not hold oil (as stated); pouring into a collapsed carton spills."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup milk-cartons)",
+  "(open milk-cartons)",
+  "(putdown milk-cartons)",
+  "(pickup oil-pan)",
+  "(pour oil-pan milk-cartons)",
+  "(putdown oil-pan)",
+  "(pickup rubber-bands)",
+  "(wrapAround rubber-bands milk-cartons)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A re-opened milk carton holds the oil."
+ ]
+}

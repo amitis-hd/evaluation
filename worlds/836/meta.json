@@ -1,0 +1,21 @@
+{
+ "id": "836",
+ "prompt": "A loved, well-read book has become worn with time. Its binding has fallen apart and you need to find a way to keep the pages intact and together. The tools at your disposal are a long, rotary phone cord, a shoelace, a belt, and a candle. However, the belt is too short to secure around the book. How should you keep the book pages from falling apart with these tools?",
+ "source": "claude",
+ "assumptions": [
+  "Goal pages-together: the loose pages are held together in order.",
+  "The long phone cord (or the shoelace) wrapped round the book and tied holds the pages together.",
+  "The belt is too short (as stated); candle wax is no glue for a spine."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup phone-cord)",
+  "(pickup book)",
+  "(wrapAround phone-cord book)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The phone cord or the shoelace is long enough to tie round the book."
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "1485",
+ "prompt": "You want to curl your hair but your hot rollers are misplaced. You have a spray bottle, lotion, chopsticks, old socks, paper towel rolls, and hair gel. The lotion is an ultra-moisturizing one which tends to weigh your hair down rendering curls less effective, and the chopsticks are the disposable type, which are quite thin and offer less surface area for bigger curls. How can you still achieve curled hair?",
+ "source": "claude",
+ "assumptions": [
+  "Goal curled: big, soft curls that hold.",
+  "Mist the hair with the spray bottle (or a little gel), roll sections round the old socks or the paper-towel rolls (wrapAround) and leave them to dry.",
+  "The lotion weighs the curls down and the thin chopsticks give no big curls (as stated); rolled dry, the curls do not set."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup spray-bottle)",
+  "(dab spray-bottle hair)",
+  "(putdown spray-bottle)",
+  "(pickup socks)",
+  "(wrapAround socks hair)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Damp hair rolled on socks or tubes curls."
+ ]
+}

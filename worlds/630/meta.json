@@ -1,0 +1,21 @@
+{
+ "id": "630",
+ "prompt": "You need to core an apple but don't have an apple corer. Tools available include: a cupcake corer, a screwdriver with a head too large to make a small core, a thin strong straw, an old key, a small funnel, and a too shallow melon baller. What can you use to core the apple?",
+ "source": "claude",
+ "assumptions": [
+  "Goal apple-cored: the core is out, the apple otherwise whole.",
+  "Pushed down through the centre of the apple (a few times, poke), the strong straw takes the core out; so does the cupcake corer.",
+  "The screwdriver head is too large and the melon baller too shallow (as stated); the key is too short."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup straw)",
+  "(moveTo apple)",
+  "(poke straw apple)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The straw or the cupcake corer cores the apple."
+ ]
+}

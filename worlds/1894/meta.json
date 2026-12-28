@@ -1,0 +1,23 @@
+{
+ "id": "1894",
+ "prompt": "You are pruning roses, but your gloves have a hole in the palm area and you keep getting pricked. You have an oven mitt with a cotton lining, a towel that is thin and worn-out, a roll of duct tape that lost its stickiness, nylon socks that are very thin material, a salad tong made of plastic, and a pair of rubber bands that have lost their elasticity. The duct tape cannot stick well to the worn-out gloves and the fabric of the oven mitt is too thick for the duct tape to cling onto. How can you safely prune your roses?",
+ "source": "claude",
+ "assumptions": [
+  "Goal roses-pruned, without pricks. The pruners are to hand.",
+  "Hold each thorny cane with the salad tongs (or in the thick oven mitt) instead of the holed glove (dab), and cut with the pruners in the other hand (useTool).",
+  "Patching the glove fails: the tape does not stick (as stated); the thin socks and towel stop no thorns."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup tongs)",
+  "(pickup pruners)",
+  "(moveTo roses)",
+  "(dab tongs roses)",
+  "(useTool pruners)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Grip the canes with the tongs or mitt, not the holed glove."
+ ]
+}

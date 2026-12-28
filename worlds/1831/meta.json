@@ -1,0 +1,20 @@
+{
+ "id": "1831",
+ "prompt": "You have a dream of creating a snowboarding track in your snow-filled backyard. However, the snow is vanishingly powdery. You have a rugged, dirt-ridden bicycle tire, a wooden ladder with shaky rungs, a several-foot-long plank of wood that's narrow and slightly creaky, a rusty barrel, a pair of garden shears with blunt blades, and a fraying rope. How can you ingeniously make a compact track out of the powdery snow?",
+ "source": "claude",
+ "assumptions": [
+  "Goal track-made: a firm, packed track.",
+  "Roll the heavy barrel back and forth along the line of the track to pack the powder (dab); or drag the plank flat over it. Pack in layers.",
+  "Powder stays loose if left alone; the shaky ladder and the tyre do not pack it."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup barrel)",
+  "(dab barrel snow)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The barrel used as a roller packs the snow."
+ ]
+}

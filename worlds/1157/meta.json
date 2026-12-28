@@ -1,0 +1,24 @@
+{
+ "id": "1157",
+ "prompt": "You need to make a birdhouse but you have no nails or screws, and your duct tape isn't adhesive enough to hold the boards. You have a saw, duct tape, a chalk, a roll of wire, a paintbrush, a few boards, a milk carton, and a glass cutter. How do you build the birdhouse?",
+ "source": "claude",
+ "assumptions": [
+  "Goal birdhouse-made: a weatherproof box with an entrance hole, hung up.",
+  "Cut an entrance hole in the milk carton with the saw or glass cutter (modifyForm with the tool in the other hand), then wrap the wire round it to hang it from a branch.",
+  "The boards cannot be joined: there are no nails or screws, and the tape does not hold (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup saw)",
+  "(pickup milk-carton)",
+  "(modifyForm milk-carton)",
+  "(putdown saw)",
+  "(pickup wire)",
+  "(wrapAround wire milk-carton)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The milk carton, cut and hung with wire, is the birdhouse."
+ ]
+}

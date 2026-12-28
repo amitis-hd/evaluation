@@ -1,0 +1,26 @@
+{
+ "id": "933",
+ "prompt": "You need to level a shelf, but you don't have a level. You have a book, a dinner plate, pieces of cardboard, some hot glue, a marble, a stapler and a pair of scissors. The book has a hard cover that is uneven, not allowing the marble to consistently roll. How can you create a makeshift leveling tool with these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal shelf-level. The shelf's grain is too rough for a bare marble to roll true, and which way it slopes is not known until tested.",
+  "Set the dinner plate on the shelf and the marble in it: the marble settles off-centre towards the low side. Or fold a strip of cardboard into a V-channel for the marble to roll in. Then push the low end up (press).",
+  "On the uneven book cover the marble does not roll consistently (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup plate)",
+  "(pickup marble)",
+  "(moveTo shelf)",
+  "(putOn plate shelf)",
+  "(moveTo plate)",
+  "(putOn marble plate)",
+  "(moveTo shelf)",
+  "(press shelf)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A marble in the plate, or in a folded cardboard channel, shows the slope."
+ ]
+}

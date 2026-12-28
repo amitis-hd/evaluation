@@ -1,0 +1,26 @@
+{
+ "id": "1677",
+ "prompt": "You need to remove rust from a 50 sq. ft area of a curved metallic equipment, but your electric sander is out of order. The rust is heavy and has formed a dense layer of corrosion. You have a half-empty can of WD-40, a medium-sized wire brush with half of its bristles missing, half a liter of coke, a heavy-duty hammer, a pound of lime, a pair of small-sized plastic gloves, a wide chisel with a blunt edge. How can you remove the rust effectively?",
+ "source": "claude",
+ "assumptions": [
+  "Goal rust-off: the dense rust is removed down to sound metal.",
+  "Knock the thick scale loose with the hammer, spray the WD-40 into what remains to soak it, then scrub it off with the wire brush (dab each).",
+  "The coke is far too little for 50 sq ft (as stated); brushing dense rust without breaking it up first does little."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup hammer)",
+  "(dab hammer equipment)",
+  "(putdown hammer)",
+  "(pickup wd40)",
+  "(dab wd40 equipment)",
+  "(putdown wd40)",
+  "(pickup wire-brush)",
+  "(dab wire-brush equipment)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Hammer, WD-40, then the wire brush."
+ ]
+}

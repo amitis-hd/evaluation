@@ -1,0 +1,28 @@
+{
+ "id": "2005",
+ "prompt": "A treasured ring, small and smooth has fallen behind an unyielding mahogany television cabinet. The cabinet is so heavy to move that even nudging it a bit is impossible. You have a thin plastic bag, an office-grade stapler, a bottle of multi-purpose glue, a large foam pool noodle, a handheld flashlight with a focused beam, and a piece of durable string. The confined space behind the television cabinet is tangled with thick, insulated power cords. How can you recover your ring?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the ring is back in hand.",
+  "Put a blob of the glue on the end of the string (dab), lower it down behind the cabinet between the cords, lit by the flashlight, press it on the ring, let it grab, and pull it up (extend, hook, retract).",
+  "The big noodle does not fit; a bare string picks nothing up."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup glue)",
+  "(dab glue string)",
+  "(putdown glue)",
+  "(pickup string)",
+  "(moveTo cabinet-gap)",
+  "(extendArm right-arm)",
+  "(insertObjectIntoGap string cabinet-gap)",
+  "(hook string ring)",
+  "(retractArm right-arm)",
+  "(pickup ring)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A glue-tipped string lifts the ring."
+ ]
+}

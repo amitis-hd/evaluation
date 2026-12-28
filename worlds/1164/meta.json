@@ -1,0 +1,20 @@
+{
+ "id": "1164",
+ "prompt": "A board in your fence is loose and you don't have any nails. You have a weed whacker, a garden shovel, old garden tie wire that is rusty and breaks easily, a lawn mower, a wooden stick from an old broom, some bungee cords, and a hammer. How will you fix the fence?",
+ "source": "claude",
+ "assumptions": [
+  "Goal fence-fixed: the board is held firmly back in place.",
+  "Strap the board to the fence rail with the bungee cords, hooked round both.",
+  "The rusty wire snaps (as stated); without nails the hammer is no use."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup bungee-cords)",
+  "(wrapAround bungee-cords fence-board)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Bungee cords hold the board."
+ ]
+}

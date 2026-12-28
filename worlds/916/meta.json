@@ -1,0 +1,26 @@
+{
+ "id": "916",
+ "prompt": "The rain has caused a power cut and you can't see anything in your room. The only illuminating tool you have is a small candle. A small candle, a lunchbox, knitting needles, a disposable foam cup, a toy car, aluminum foil, a paper fan, a pair of glasses, and a bottle of water are your available tools during a power cut caused by rain. The glasses have a curved surface and cannot sit flat on the aluminum foil. How can you boost the candle's light with these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal light-boosted: the room is noticeably brighter. The candle is already lit.",
+  "Line the open lunchbox with aluminium foil (wrapAround) and stand the candle in it: the foil walls reflect its light out into the room.",
+  "The glasses will not sit flat (as stated); loose flat foil reflects little; the foam cup could catch fire."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup foil)",
+  "(moveTo lunchbox)",
+  "(wrapAround foil lunchbox)",
+  "(putdown foil)",
+  "(moveTo room)",
+  "(pickup candle)",
+  "(moveTo lunchbox)",
+  "(putOn candle lunchbox)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A foil-lined lunchbox makes a reflector for the candle."
+ ]
+}

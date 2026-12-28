@@ -1,0 +1,64 @@
+{
+  "id": "991",
+  "prompt": "Your garage door is squeaky and requires lubrication. The only problem is you don't have any lubricating oil. The items you have on hand include a pair of chopsticks, an old t-shirt, some fishing line, a roll of packing tape, climb chalk, an old shoelace, and a stick of butter. The butter is frozen and extremely hard, it can't be immediately applied to the garage door. What do you do?",
+  "source": "claude",
+  "assumptions": [
+    "Goal door-quiet: the squeaky hinge is greased.",
+    "Warm and soften the frozen butter by kneading it in your hands (press), then rub it onto the hinge, directly or with a rag of the old t-shirt.",
+    "Frozen butter does not spread (as stated); chalk adds friction rather than reducing it."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup butter)",
+    "(press butter)",
+    "(moveTo hinge)",
+    "(dab butter hinge)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Softened butter greases the hinge."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 33,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup butter)",
+        "(press butter)",
+        "(dab butter hinge)"
+      ],
+      "hidden_init_facts": [
+        "(applicator t-shirt)",
+        "(grease-goal hinge door-quiet)",
+        "(has-property butter graspable)",
+        "(has-property chalk granular)",
+        "(has-property chalk graspable)",
+        "(has-property chopsticks graspable)",
+        "(has-property fishing-line graspable)",
+        "(has-property fishing-line thin)",
+        "(has-property hinge metal)",
+        "(has-property packing-tape graspable)",
+        "(has-property packing-tape sticky)",
+        "(has-property shoelace graspable)",
+        "(has-property t-shirt absorbent)",
+        "(has-property t-shirt graspable)",
+        "(has-property t-shirt soft)",
+        "(lubricant butter)"
+      ],
+      "oracle_only_predicates": [
+        "applicator",
+        "grease-goal",
+        "loaded",
+        "lubricant"
+      ]
+    }
+  }
+}

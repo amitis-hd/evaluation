@@ -1,0 +1,26 @@
+{
+ "id": "2100",
+ "prompt": "To boost the growth of your sensitive seedlings, you need to create a mini-greenhouse effect but don't have a glass dome. However, you do have a large, plain wooden serving tray, a snaking garden hose, a clear and thick plastic sheet, a filled watering can, a pile of unused absorbent sponges, and several clear plastic cups (with extra holes). How do you manage it?",
+ "source": "claude",
+ "assumptions": [
+  "Goal greenhouse-made: the seedlings sit in warm, humid air under a clear cover. They are on the tray.",
+  "Soak the sponges from the watering can (pour) and set them among the seedlings on the tray (putOn), then tent the clear plastic sheet over the tray and tuck its edges under (wrapAround).",
+  "The holed cups let the humidity out (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup watering-can)",
+  "(pour watering-can sponges)",
+  "(putdown watering-can)",
+  "(pickup sponges)",
+  "(pickup plastic-sheet)",
+  "(moveTo tray)",
+  "(putOn sponges tray)",
+  "(wrapAround plastic-sheet tray)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Wet sponges under a clear plastic tent."
+ ]
+}

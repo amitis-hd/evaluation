@@ -1,0 +1,71 @@
+{
+  "id": "442",
+  "prompt": "You need to strain the boiling water from your cooked pasta, but you do not have a strainer or colander. Your available items include a saucepan lid, a wooden cutting board, an oven mitt, a large Ziploc bag, salad tongs, and a cookie sheet. The problem is, the saucepan lid fits perfectly onto your pot of pasta, and there are no holes to drain water. How do you strain your pasta?",
+  "source": "claude",
+  "assumptions": [
+    "Goal pasta-drained: the pasta is out of the water, on something to serve it from.",
+    "The salad tongs lift the hot pasta out of the water; it can be set on the cookie sheet or the cutting board.",
+    "The pasta and the pot are too hot to touch bare-handed; the oven mitt lets you lift the pot, but pouring would tip the pasta out with the water. The Ziploc bag would melt."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup tongs)",
+    "(moveTo pot)",
+    "(pickup pasta)",
+    "(moveTo cookie-sheet)",
+    "(putOn pasta cookie-sheet)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The hot pasta can only be lifted with the tongs.",
+    "Set on the cookie sheet or the cutting board, it is drained."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup tongs)",
+        "(moveto cookie-sheet)",
+        "(moveto pot)",
+        "(pickup pasta)",
+        "(moveto cutting-board)",
+        "(puton pasta cutting-board)"
+      ],
+      "hidden_init_facts": [
+        "(drained-onto pasta cookie-sheet pasta-drained)",
+        "(drained-onto pasta cutting-board pasta-drained)",
+        "(has-property cookie-sheet graspable)",
+        "(has-property cookie-sheet metal)",
+        "(has-property cookie-sheet rigid)",
+        "(has-property cutting-board graspable)",
+        "(has-property cutting-board rigid)",
+        "(has-property lid graspable)",
+        "(has-property oven-mitt graspable)",
+        "(has-property oven-mitt soft)",
+        "(has-property pasta graspable)",
+        "(has-property pasta hot)",
+        "(has-property pot container)",
+        "(has-property pot graspable)",
+        "(has-property tongs graspable)",
+        "(has-property tongs metal)",
+        "(has-property ziploc container)",
+        "(has-property ziploc graspable)",
+        "(lifts-hot oven-mitt pot)",
+        "(lifts-hot tongs pasta)"
+      ],
+      "oracle_only_predicates": [
+        "drained-onto",
+        "lifts-hot"
+      ]
+    }
+  }
+}

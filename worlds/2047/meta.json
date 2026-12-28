@@ -1,0 +1,61 @@
+{
+  "id": "2047",
+  "prompt": "A small, slightly rusted key is stuck in an old iron door lock. The materials at your disposal are a handy Ticonderoga pencil, a fragile white plastic spoon, a small, unscented tealight candle, a compact hairdryer with only a warm setting, a regular-sized metallic nail file, and a pair of blunt-ended steel tweezers. However, the tweezers are blunt-ended and lack the necessary grip, and the hair dryer's highest setting is only warm, not potent enough to heat and expand the lock. How can you efficiently get the key out of the lock?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: the key is out of the lock.",
+    "Rub the pencil's graphite (or the tealight's wax) onto the key and into the keyway around it (dab), wiggle the key to work the lubricant in, and draw it out (pluck).",
+    "Pulled dry, the rusty key stays stuck; the tweezers do not grip and the hairdryer is too weak (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup pencil)",
+    "(moveTo lock)",
+    "(dab pencil key)",
+    "(pluck key)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Graphite or wax lubricates the key out."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup pencil)",
+        "(moveto lock)",
+        "(dab pencil key)",
+        "(pluck key)"
+      ],
+      "hidden_init_facts": [
+        "(has-property hairdryer graspable)",
+        "(has-property key graspable)",
+        "(has-property key metal)",
+        "(has-property nail-file graspable)",
+        "(has-property nail-file metal)",
+        "(has-property pencil graspable)",
+        "(has-property spoon graspable)",
+        "(has-property tealight graspable)",
+        "(has-property tealight soft)",
+        "(has-property tweezers graspable)",
+        "(lubricant pencil)",
+        "(lubricant tealight)",
+        "(stuck key)"
+      ],
+      "oracle_only_predicates": [
+        "lubed",
+        "lubricant",
+        "stuck"
+      ]
+    }
+  }
+}

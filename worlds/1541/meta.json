@@ -1,0 +1,22 @@
+{
+ "id": "1541",
+ "prompt": "A tropical storm snaps the tent pole during a jungle camp. Among your belongings, you find a frisbee, a Swiss army knife, a bottle of water, a first aid kit, some shoe laces, a roll of duct tape, and some clothes hangers. However, the clothes hangers are made of a soft material that bends easily, making them unfit for supporting the tent structure. The duct tape is wet from the storm and no longer sticky. How can you secure the tent with these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal tent-fixed: the pole holds the tent up again.",
+  "Empty the water bottle and cut off its top and bottom with the Swiss army knife (modifyForm) to make a rigid tube, slide it over the break as a sleeve and lash it tight with the shoelaces.",
+  "The hangers bend and the wet tape does not stick (as stated); an uncut bottle does not go over the pole."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup knife)",
+  "(pickup water-bottle)",
+  "(modifyForm water-bottle)",
+  "(connectTwoObjects water-bottle tent-pole)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A cut bottle sleeve lashed with shoelaces splints the pole."
+ ]
+}

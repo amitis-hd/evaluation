@@ -1,0 +1,65 @@
+{
+  "id": "2171",
+  "prompt": "You are hiking through a dense forest when you encounter a small, rain-swollen stream blocking your path. You need to cross this stream, but due to the cool weather, getting wet isn't an option. The stream is approximately 10 feet wide, which is wider than the length of the large industrial-sized trash bag you have with you. Also in your backpack, you have a dome-shaped tent which packs into a small carry case, a 20-foot synthetic climbing rope that's both lightweight and durable, a small box of waterproof matches, and a long, sturdy stick that is about 6 feet long and has a pointy end.",
+  "source": "claude",
+  "assumptions": [
+    "Goal: across the stream with your clothes dry (wet = broken).",
+    "Step into the big industrial trash bag as waders, pull it up to your waist and tie it tight there with the rope (wrapAround), then wade across slowly with the stick for balance.",
+    "The bag cannot bridge the stream (as stated); wading or vaulting without it soaks you."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup trash-bag)",
+    "(pickup rope)",
+    "(wrapAround rope trash-bag)",
+    "(moveTo far-bank)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The trash bag worn as waders."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 34,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup rope)",
+        "(wraparound rope trash-bag)",
+        "(moveto far-bank)"
+      ],
+      "hidden_init_facts": [
+        "(belt rope)",
+        "(dry-wear clothes)",
+        "(far far-bank)",
+        "(has-property clothes graspable)",
+        "(has-property matches graspable)",
+        "(has-property rope flexible)",
+        "(has-property rope graspable)",
+        "(has-property rope long)",
+        "(has-property stick graspable)",
+        "(has-property stick long)",
+        "(has-property stick sharp)",
+        "(has-property tent graspable)",
+        "(has-property trash-bag graspable)",
+        "(has-property trash-bag large)",
+        "(has-property trash-bag waterproof)",
+        "(waders trash-bag)"
+      ],
+      "oracle_only_predicates": [
+        "belt",
+        "dry-wear",
+        "far",
+        "waders",
+        "worn"
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "1737",
+ "prompt": "Halfway through your passionate speech, the lights in the old auditorium go out, plunging the room into darkness. You have a sturdy, adjustable-height tripod stand, a chilled, half-full bottle of water, a pocket-sized LED flashlight, a flathead screwdriver, a vintage tungsten extra bulb, and a roll of duct tape. However, the flashlight, despite sporting a new set of batteries, is not powerful enough to sufficiently light up the room. How could you arrange the light to continue speaking while ensuring that the audience can still see you?",
+ "source": "claude",
+ "assumptions": [
+  "Goal speaker-lit: the audience can see you while your hands are free. The mains power is out, so the spare bulb is useless.",
+  "Tape the flashlight to the top of the tripod, set it a little in front of you and aim it at your face and upper body (useTool): it need only light you, not the room.",
+  "Held in hand it ties up a hand and wavers; it cannot light the whole room (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup flashlight)",
+  "(connectTwoObjects flashlight tripod)",
+  "(useTool flashlight)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The flashlight taped to the tripod spotlights the speaker."
+ ]
+}

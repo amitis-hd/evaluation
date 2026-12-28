@@ -1,0 +1,69 @@
+{
+  "id": "364",
+  "prompt": "Your dog's toy has gotten stuck on the roof of your house. The tools available include a toothbrush, a spatula, a skate board, a plastic bucket lid, a garden hose, a broom with a broken handle, a skipping rope, a rubber band, a bucket of water, a kayak paddle. Unfortunately, a water source is not immediately available, making the hose unusable. How can you retrieve the toy using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "The toy lies near the edge of a one-storey roof.",
+    "Held up, the kayak paddle reaches it and can knock it off; the broken broom, the floppy hose and the rope cannot."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup paddle)",
+    "(moveTo toy)",
+    "(extendArm right-arm)",
+    "(sweep right-arm)",
+    "(pickup toy)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Only the kayak paddle reaches the toy."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(extendarm left-arm)",
+        "(pickup paddle)",
+        "(moveto house)",
+        "(moveto toy)",
+        "(sweep left-arm)",
+        "(pickup toy)"
+      ],
+      "hidden_init_facts": [
+        "(has-property broom graspable)",
+        "(has-property broom short)",
+        "(has-property bucket-lid graspable)",
+        "(has-property hose flexible)",
+        "(has-property hose graspable)",
+        "(has-property hose long)",
+        "(has-property house tall)",
+        "(has-property paddle graspable)",
+        "(has-property paddle long)",
+        "(has-property paddle rigid)",
+        "(has-property rubber-band graspable)",
+        "(has-property skateboard graspable)",
+        "(has-property skipping-rope flexible)",
+        "(has-property skipping-rope graspable)",
+        "(has-property skipping-rope long)",
+        "(has-property spatula graspable)",
+        "(has-property toothbrush graspable)",
+        "(has-property toy graspable)",
+        "(has-property water-bucket container)",
+        "(has-property water-bucket graspable)",
+        "(long-enough paddle toy)"
+      ],
+      "oracle_only_predicates": [
+        "long-enough"
+      ]
+    }
+  }
+}

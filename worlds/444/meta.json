@@ -1,0 +1,65 @@
+{
+  "id": "444",
+  "prompt": "You realize that your fried eggs are rapidly overcooking, but your spatula is missing, and you need to remove them from the pan quickly. Your available tools are a cheese knife, a food storage container lid, a plastic scraper, a silicone brush, a pair of toothpicks, and a wooden skewer. But the cheese knife is dulled and bent, and the eggs are too large and delicate. How do you remove the eggs from the pan?",
+  "source": "claude",
+  "assumptions": [
+    "Goal: the eggs are out of the pan, whole.",
+    "The wide plastic scraper, or the thin container lid, slides under the eggs and lifts them whole.",
+    "The bent knife, the brush, the toothpicks and the skewer cannot lift them; piercing them breaks them."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup scraper)",
+    "(moveTo pan)",
+    "(pickup eggs)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "Only the scraper or the container lid lifts the eggs whole."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup container-lid)",
+        "(moveto pan)",
+        "(pickup eggs)"
+      ],
+      "hidden_init_facts": [
+        "(has-property brush graspable)",
+        "(has-property brush soft)",
+        "(has-property cheese-knife graspable)",
+        "(has-property container-lid flexible)",
+        "(has-property container-lid graspable)",
+        "(has-property container-lid thin)",
+        "(has-property eggs graspable)",
+        "(has-property eggs hot)",
+        "(has-property pan hot)",
+        "(has-property pan metal)",
+        "(has-property scraper flexible)",
+        "(has-property scraper graspable)",
+        "(has-property scraper thin)",
+        "(has-property skewer graspable)",
+        "(has-property skewer long)",
+        "(has-property skewer sharp)",
+        "(has-property toothpicks graspable)",
+        "(has-property toothpicks sharp)",
+        "(has-property toothpicks small)",
+        "(lifts container-lid eggs)",
+        "(lifts scraper eggs)"
+      ],
+      "oracle_only_predicates": [
+        "lifts"
+      ]
+    }
+  }
+}

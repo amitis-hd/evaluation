@@ -1,0 +1,23 @@
+{
+ "id": "1613",
+ "prompt": "You need to display a sign on a high lamp post on a city street, but you don't have a ladder or any suitable adhesive. You do have a broken pencil with no eraser left, a non-sticky Post-it note which can't hold weight by itself, a flimsy broom with uneven bristles, a piece of chewing gum that hardens quickly, a hook-shaped coat hanger made of thin wire, and duct tape that's not sticky due to the scorching heat. How would you manage to place the sign?",
+ "source": "claude",
+ "assumptions": [
+  "Goal sign-up: the sign hangs high on the lamp post.",
+  "Bend the hanger's wire through the sign to hang it (wrapAround), rest the hanger's hook on the broom's tip and lift it up over the lamp post's arm (useTool). The sign is light, so the flimsy broom manages.",
+  "Gum, Post-it and tape do not stick (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup hanger)",
+  "(wrapAround hanger sign)",
+  "(pickup broom)",
+  "(moveTo lamp-post)",
+  "(useTool broom)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The hanger's hook, lifted on the broom, hangs the sign."
+ ]
+}

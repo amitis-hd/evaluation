@@ -1,0 +1,23 @@
+{
+ "id": "2097",
+ "prompt": "You want to mark your newly-planted, colorful petunia flowers but realized that your set of plant tags has gone missing. Among your belongings, you have a medium-size, bristle paintbrush, a shiny metallic jar lid, a roll of soft cotton string, thick foggy weather after a soaking-heavy rain, a few unused popsicle sticks, a green, sturdy plastic bucket, a waterproof blue tarp, and a dried-out sharpie that's not writing anymore. What creative solution can you find?",
+ "source": "claude",
+ "assumptions": [
+  "Goal petunias-marked: each new plant has a visible marker.",
+  "Tie a bow of the cotton string round the top of each popsicle stick (wrapAround) as a flag and push the sticks into the soft wet soil beside the plants (insertObjectIntoGap). The dry marker cannot write, so the bows mark them.",
+  "The Sharpie is dried out (as stated); a bare stick is lost among the stems."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup popsicle-sticks)",
+  "(pickup string)",
+  "(wrapAround string popsicle-sticks)",
+  "(moveTo bed)",
+  "(insertObjectIntoGap popsicle-sticks bed)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "String-flagged popsicle sticks mark the plants."
+ ]
+}

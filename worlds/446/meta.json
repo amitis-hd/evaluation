@@ -1,0 +1,57 @@
+{
+  "id": "446",
+  "prompt": "You need to soften butter quickly but don't have a microwave. Items available to you include a block of ice, a cheese grater, a kitchen scale, a hot water bottle, and a drinking glass. The issue is, the cheese grater is already in use and cannot be cleaned in time, and the butter is frozen solid. How do you soften the butter using these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal butter-soft: the butter is soft enough to use.",
+    "The hot water bottle is filled with hot water. Set on it, or wrapped in it, the butter softens in minutes.",
+    "The grater is in use (as stated); the ice, the scale and the empty glass do not warm it."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup butter)",
+    "(moveTo hot-water-bottle)",
+    "(putOn butter hot-water-bottle)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The hot water bottle is hot, and softens the butter."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup hot-water-bottle)",
+        "(wraparound hot-water-bottle butter)"
+      ],
+      "hidden_init_facts": [
+        "(has-property butter graspable)",
+        "(has-property glass container)",
+        "(has-property glass fragile)",
+        "(has-property glass graspable)",
+        "(has-property grater graspable)",
+        "(has-property grater metal)",
+        "(has-property grater sharp)",
+        "(has-property hot-water-bottle flexible)",
+        "(has-property hot-water-bottle graspable)",
+        "(has-property hot-water-bottle hot)",
+        "(has-property ice-block graspable)",
+        "(has-property ice-block heavy)",
+        "(has-property scale graspable)",
+        "(softens-on butter hot-water-bottle butter-soft)"
+      ],
+      "oracle_only_predicates": [
+        "softens-on"
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "899",
+ "prompt": "You just bought a new smartphone and need a stand to watch videos, but do not have a phone stand. Available to you are a bottle of hand sanitizer, a coffee mug, a paperback book, a pencil, a safety pin, a set of keys, a pocket mirror, a pair of glasses, and a stack of sticky notes. The stack of sticky notes is too soft and collapses under the weight of the smartphone. How do you create a makeshift phone stand using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal phone-standing: the phone stands at an angle to watch.",
+  "Lean the phone against the coffee mug; or open the paperback and fold it back into a tent (fold) to rest the phone on.",
+  "The sticky notes collapse (as stated); the pencil, pin and keys are too small; a closed book lies flat."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup smartphone)",
+  "(moveTo mug)",
+  "(putOn smartphone mug)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The mug, or the paperback folded into a tent, props the phone up."
+ ]
+}

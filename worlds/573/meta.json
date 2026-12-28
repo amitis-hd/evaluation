@@ -1,0 +1,23 @@
+{
+ "id": "573",
+ "prompt": "You need to clean out your guinea pig's cage, but your dust pan is missing. Tools available: a cereal box, a magazine, packing tape, and a rubber spatula. The problem is, the guinea pig's cage is densely packed with waste. How do you clean the cage using these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal cage-clean: the packed waste is scraped out and carried off.",
+  "The cereal box, cut open and flattened into a scoop (modifyForm), works as a dust pan; the rubber spatula scrapes the packed waste onto it.",
+  "The magazine is too floppy for packed waste, the closed box catches nothing, and the spatula alone just pushes it around."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup cereal-box)",
+  "(modifyForm cereal-box)",
+  "(pickup spatula)",
+  "(moveTo cage)",
+  "(dab spatula waste)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A flattened cereal box makes a dust pan; the spatula scrapes the waste."
+ ]
+}

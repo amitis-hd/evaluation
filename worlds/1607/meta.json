@@ -1,0 +1,23 @@
+{
+ "id": "1607",
+ "prompt": "You need to send a hand-written letter using faded blue paper, but your renowned-brand ink pen has exhausted all its ink. You only have a single twisted paperclip, a pastel pink pencil, a slow-burning candle, a ballpoint pen without ink, a bent plastic ruler, and a hand-cranked sharpener. However, the soft colored pencil fails to produce any dark marks. How do you make the written letter legible amidst these conditions?",
+ "source": "claude",
+ "assumptions": [
+  "Goal letter-legible.",
+  "Write the letter pressing hard with the empty ballpoint (or the candle, in wax), then shade over the page with the pink pencil: the indented (or waxed) letters stay blue against the pink.",
+  "The pink pencil alone is too faint (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup pen)",
+  "(dab pen paper)",
+  "(putdown pen)",
+  "(pickup colored-pencil)",
+  "(dab colored-pencil paper)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "Indent with the empty pen, then shade with the pencil."
+ ]
+}

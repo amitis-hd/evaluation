@@ -1,0 +1,24 @@
+{
+ "id": "1818",
+ "prompt": "In the middle of your trip, you realize you forgot to bring an anchor. You have a cooler made of strong, durable plastic that's already filled with food and drinks, a beach towel that's slightly oversized, a pair of sunglasses with polarized lens, an 8ft nylon rope that's slightly frayed along certain areas, a heavy iron pot with several small holes at the base, and a bag of uneven-sized stones. The distance from the boat to the water bed is about 12ft. How can you create a makeshift anchor?",
+ "source": "claude",
+ "assumptions": [
+  "Goal anchored: a weight on the bottom, tied to the boat.",
+  "Twist the oversized towel into a rope (twist) and knot it to the nylon rope to make a line over 12 ft, tie the line to the iron pot (fill it with stones for more weight) and lower it over the side.",
+  "The 8 ft rope alone does not reach the bottom (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup towel)",
+  "(twist towel)",
+  "(pickup rope)",
+  "(wrapAround rope towel)",
+  "(putdown towel)",
+  "(wrapAround rope pot)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The twisted towel extends the rope to the pot."
+ ]
+}

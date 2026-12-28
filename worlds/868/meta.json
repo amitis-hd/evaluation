@@ -1,0 +1,25 @@
+{
+ "id": "868",
+ "prompt": "The garage door won't completely close because there's a small but solid plastic object stuck in the track. It's too far down to reach and you are sure it's damaging the door. How can you get it out with a magnet, a coat hanger, a feather duster, a rubber duck, rope, and a yard stick? But remember, the object stuck is plastic, making the magnet ineffective. The garage door won't completely close because there's a small but solid plastic object stuck in the track. It's too far down to reach and you are sure it's damaging the door.",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the object is out of the track.",
+  "Straighten the coat hanger with a small hook bent at its end (modifyForm): it reaches down the track, hooks the object, and pulls it out.",
+  "It is plastic, so the magnet does nothing (as stated); the yardstick reaches it but cannot grip it, and pushing does not free something wedged; the duster is too soft."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup hanger)",
+  "(modifyForm hanger)",
+  "(moveTo track)",
+  "(insertObjectIntoGap hanger track)",
+  "(extendArm right-arm)",
+  "(hook hanger stuck-object)",
+  "(retractArm right-arm)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A straightened hanger with a hooked end pulls the object out."
+ ]
+}

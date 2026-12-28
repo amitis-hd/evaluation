@@ -1,0 +1,59 @@
+{
+  "id": "1004",
+  "prompt": "You decided to sunbathe but forgot to bring your sun hat. Items available are a snorkeling fin, a hammock, a beach bag with a swimmies/water wings, a book, a paddleball set, a bottle of beach sand, and a long beach towel. The beach towel is a small hand towel and not large enough to provide adequate protection from the sun, the paddleball set doesn\u2019t offer enough shade, the dictionary book is small, and the hammock is a net that doesn\u2019t provide adequate shade. How do you protect yourself from the sun using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal sun-protected: the head and face are shaded while sunbathing; head stands for your own head.",
+    "Empty the beach bag and wear it on your head like a wide hat.",
+    "The towel, book, paddleball set and net hammock each give too little shade (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup beach-bag)",
+    "(moveTo head)",
+    "(putOn beach-bag head)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The beach bag worn on the head shades it."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup beach-bag)",
+        "(moveto head)",
+        "(puton beach-bag head)"
+      ],
+      "hidden_init_facts": [
+        "(has-property beach-bag container)",
+        "(has-property beach-bag flexible)",
+        "(has-property beach-bag graspable)",
+        "(has-property beach-bag large)",
+        "(has-property book graspable)",
+        "(has-property fin flexible)",
+        "(has-property fin graspable)",
+        "(has-property hammock graspable)",
+        "(has-property paddleball graspable)",
+        "(has-property sand-bottle container)",
+        "(has-property sand-bottle graspable)",
+        "(has-property towel graspable)",
+        "(has-property water-wings graspable)",
+        "(has-property water-wings soft)",
+        "(shades beach-bag head sun-protected)"
+      ],
+      "oracle_only_predicates": [
+        "shades"
+      ]
+    }
+  }
+}

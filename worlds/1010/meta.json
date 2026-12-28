@@ -1,0 +1,66 @@
+{
+  "id": "1010",
+  "prompt": "You're trying to collect rainwater for your plants but don't have any buckets. Tools provided: a wide-brimmed hat, a football, plastic cups, two long bamboo poles, a barbecue grill, a lawnmower bag, a small plastic kiddie pool, garden shears, and string. The hat is a straw hat, the football is too small to hold a lot of water, the barbecue grill has holes, and the plastic cups cannot catch much water. How can you collect rainwater using only these items?",
+  "source": "claude",
+  "assumptions": [
+    "Goal rain-collected: enough rainwater for the plants. The items are in the shed; the rain falls on the garden.",
+    "Set the kiddie pool out in the garden: its wide, waterproof basin collects plenty of rain.",
+    "The straw hat and the grill let it through, and the football and the cups hold too little (as stated); the mower bag is mesh."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup kiddie-pool)",
+    "(moveTo garden)",
+    "(putdown kiddie-pool)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The kiddie pool set out in the open collects the rain."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 31,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup kiddie-pool)",
+        "(moveto garden)",
+        "(putdown kiddie-pool)"
+      ],
+      "hidden_init_facts": [
+        "(catches-rain kiddie-pool rain-collected)",
+        "(has-property cups container)",
+        "(has-property cups graspable)",
+        "(has-property football graspable)",
+        "(has-property grill graspable)",
+        "(has-property kiddie-pool container)",
+        "(has-property kiddie-pool graspable)",
+        "(has-property kiddie-pool waterproof)",
+        "(has-property mower-bag graspable)",
+        "(has-property mower-bag porous)",
+        "(has-property pole-a graspable)",
+        "(has-property pole-a long)",
+        "(has-property pole-b graspable)",
+        "(has-property pole-b long)",
+        "(has-property shears graspable)",
+        "(has-property shears sharp)",
+        "(has-property straw-hat graspable)",
+        "(has-property string flexible)",
+        "(has-property string graspable)",
+        "(has-property string long)",
+        "(in-the-open garden)"
+      ],
+      "oracle_only_predicates": [
+        "catches-rain",
+        "in-the-open"
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "1114",
+ "prompt": "You have at your disposal a leaf, a coffee mug, a shoe, a table with a smooth surface, a piece of string, and a pencil. Unfortunately, the string is of a slippery material and knots easily come undone. The shoe, leaf, and mug are not instrumental in stopping the pencil from rolling. How can you prevent the pencil from rolling off the table using only these items?",
+ "source": "claude",
+ "assumptions": [
+  "Goal pencil-stays: the pencil lies on the table without rolling off.",
+  "Coil the string tightly round one end of the pencil (no knot needed) and lay it down: the lump stops it rolling.",
+  "The shoe, leaf and mug do not help (as stated); knots slip (as stated) but a tight coil holds."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(pickup pencil)",
+  "(pickup string)",
+  "(wrapAround string pencil)",
+  "(moveTo table)",
+  "(putOn pencil table)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "A coil of string on the pencil stops it rolling."
+ ]
+}

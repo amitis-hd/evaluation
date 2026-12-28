@@ -1,0 +1,24 @@
+{
+ "id": "2170",
+ "prompt": "During a rainy picnic in the park, you realize the stack of paper plates has turned soggy and unusable. The only other eating utensils you have are several plastic cups with smooth edges filled with various beverages. You also brought a large, highly absorbent sponge, a multi-compartment cold box with good insulation, a pair of sharp, stainless steel scissors, and a large picnic blanket made of wool. However, emptying the cups could waste or mix the drinks. How would you go about eating your food given the situation?",
+ "source": "claude",
+ "assumptions": [
+  "Goal: the food is eaten from a clean surface, and the drinks are not wasted (broken).",
+  "Open the cold box and serve the food into its clean separate compartments (open, putOn), which work as divided plates; the lid sheds the rain.",
+  "The plates are soggy (as stated); emptying the cups wastes and mixes the drinks (as stated)."
+ ],
+ "solvable": true,
+ "unsolvable_reason": "",
+ "gold_plan": [
+  "(moveTo cold-box)",
+  "(open cold-box)",
+  "(moveTo park)",
+  "(pickup food)",
+  "(moveTo cold-box)",
+  "(putOn food cold-box)"
+ ],
+ "quality_checks": [],
+ "hidden_information": [
+  "The cold box's compartments are the plates."
+ ]
+}
