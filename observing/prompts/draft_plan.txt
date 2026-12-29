@@ -1,36 +1,29 @@
-You are an AI planner for an autonomous robot agent. Write a plan in plain language, the way a person would explain what to do, that achieves the whole goal from the current state. Do NOT write PDDL: another step turns your plan into the robot's actions.
+Given a pddl domain and problem file, your job is to find a simple but creative solution to achieve the goal.
 
-HOW TO THINK
-1. What does the goal mean in the real world? A goal such as (achieved cup-clean) names a result: work out from its name, the objects and the places what must physically be true for it. No action of the domain may list it as an effect; it comes about when the right things have been done in the right place.
-2. What would a person do? Follow this order:
+State your plan in natural language but using the defined actions only.
+
+Think what would a person do? Follow this order:
    - Conventional first: the standard method, with the proper tool, if it is there.
-   - Search second: if the proper tool is missing and could plausibly be found somewhere, look for it.
-   - Makeshift last: state "I need something with properties X, Y, Z to do W", then go through the descriptions of the objects and their parts to find what has them. Consider other orientations, and combining objects.
-3. Where must it happen? Go through the locations as well as the objects: the result may need a certain place.
-4. What was already tried? Do not repeat something that failed for the same physical reason: change the object, the place or the method.
+   - Makeshift last: state "I need something with properties X, Y, Z to do W", then go through the descriptions of the objects and their parts to find what has them. 
+
+You must consider what was already tried and learn from past attempts:
+   - REFUTED: its core step ran and the goal did not follow, or a stated fact rules it out. Do not use it again, nor anything relying on the same physical reason.
+   - INTERRUPTED or KEEP: it stopped before its core step ran, because a preparation or an extra step failed. It is NOT refuted. If it is still the most likely method, recover from the failure.
 
 RULES FOR THE PLAN
-- Only what is still to be done, starting from the current state, in order, with nothing left out: to use a thing the robot must first go to it and pick it up.
-- Each step is one thing the robot can do with one of its available actions, said in plain words. Every step must serve the goal.
+- Only what is still to be done, starting from the current state.
+- Each step is one thing the robot can do with one of its available actions, said in plain words.
 - Call objects and places by their exact names in the problem (e.g., red-cup).
-- After each step, say what should be seen if it worked. Say only things that can be seen at that moment, and use the kinds of facts the domain has (where things are, what is held, what state they are in, whether the goal has been achieved).
+- After each step, say what should be observed if it worked.
 - If a step should also cause something important that nobody could see (e.g., that a joint is strong enough), add it on a HIDDEN line. Leave the line out otherwise.
 - The step that should bring about the goal must say so in its EXPECT line.
-- If the rest depends on something not known yet, end with a step that finds it out.
 
-There is always hope for a plan. The plan must achieve ALL parts of the goal.
 
-GOAL:
-{goal}
+There is always hope for a plan. Only give up after giving different solution paths a try, and with a valid reason.
 
-THE OBJECTS AND PLACES, AND WHAT THEY CAN BE USED FOR:
-{affordances}
 
-CURRENT STATE (PDDL problem: every fact the robot believes true now; facts not listed are unknown, not false):
+CURRENT STATE and GOAL STATE TO ACHIEVE (PDDL problem: every fact the robot believes true now; facts not listed are unknown, not false):
 {problem}
-
-ALREADY TRIED FOR THIS GOAL, AND WHAT HAPPENED:
-{tried}
 
 WHAT WAS LEARNED SO FAR:
 {knowledge}
@@ -41,8 +34,16 @@ NOTES FOR THIS PLAN:
 AVAILABLE ACTIONS (PDDL domain):
 {domain}
 
+ALREADY TRIED FOR THIS GOAL, AND WHAT HAPPENED:
+{tried}
+
+THE OBJECTS AND PLACES, AND WHAT THEY CAN BE USED FOR:
+{affordances}
+
+
 OUTPUT FORMAT, exactly:
 IDEA: <one or two sentences: what will be used, where, and why it physically achieves the goal>
+CORE: <the one step that makes the goal true, in plain words>
 PLAN:
 1. <what to do, in plain words>
    EXPECT: <what should be seen after it>

@@ -4,8 +4,9 @@
   "source": "claude",
   "assumptions": [
     "Goal seat-raised: the seat is higher and comfortable, and the chair is not wobbly.",
-    "The chair is an office chair on casters, light enough to lift.",
-    "'Books too large for the chair' means they cannot be put on the seat."
+    "'Books too large for the chair' means they will not fit on the seat; they can go under the chair.",
+    "The chair is light enough to tip up or lift.",
+    "Two ways work: the pillow on the seat, or the stack of books under the chair."
   ],
   "solvable": true,
   "unsolvable_reason": "",
@@ -17,7 +18,7 @@
   "quality_checks": [],
   "hidden_information": [
     "A rigid laptop stand on the seat rocks and makes the chair wobbly.",
-    "A chair stood on a pile of books rolls off and is wobbly."
+    "The books will not go on the seat, but under the chair they raise it."
   ],
   "validation": {
     "ok": true,
@@ -26,9 +27,9 @@
     "info": {
       "predicates": {
         "oracle": 33,
-        "agent": 29
+        "agent": 30
       },
-      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
       "oracle_search": "found",
       "oracle_plan": [
         "(pickup pillow)",
@@ -49,16 +50,14 @@
         "(has-property pillow soft)",
         "(has-property stapler graspable)",
         "(has-property stapler small)",
+        "(lifts books chair seat-raised)",
         "(raises-seat-of pillow chair seat-raised)",
-        "(rocks-on laptop-stand chair)",
-        "(rolls-off chair books)",
-        "(too-large-for books chair)"
+        "(rocks-on laptop-stand chair)"
       ],
       "oracle_only_predicates": [
+        "lifts",
         "raises-seat-of",
-        "rocks-on",
-        "rolls-off",
-        "too-large-for"
+        "rocks-on"
       ]
     }
   }

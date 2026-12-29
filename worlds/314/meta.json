@@ -5,42 +5,39 @@
   "assumptions": [
     "Goal door-held-open: the door stays open, and the antique book is not damaged.",
     "The open door has a gap under it and a gap on the hinge side.",
-    "A small rigid object in the hinge-side gap stops the door closing; under the door the smooth stapler slides out.",
-    "Tape balled up (modifyForm) is compressible and grippy, so it works as a wedge in either gap; flat tape does not."
+    "A small rigid object wedged under the door (putUnder ... door, or inserted into the gap under it) or into the hinge-side gap stops the door closing: the mini stapler works in either.",
+    "Tape balled up (modifyForm) is compressible and grippy, so it works as a wedge in either gap; flat tape does not.",
+    "The book would also hold the door, but used as a stopper or wedge it is damaged (stated: it cannot be used as a door stopper)."
   ],
   "solvable": true,
   "unsolvable_reason": "",
   "gold_plan": [
     "(pickup stapler)",
-    "(moveTo door-hinge-gap)",
-    "(insertObjectIntoGap stapler door-hinge-gap)"
+    "(moveTo door)",
+    "(putUnder stapler door)"
   ],
   "quality_checks": [],
   "hidden_information": [
-    "The stapler slides out from under the door; it only holds in the hinge-side gap.",
+    "The stapler holds the door wedged under it or in the hinge-side gap.",
     "Tape only works as a wedge once balled up.",
     "Using the book as a stopper or wedge damages it."
   ],
   "validation": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "planner stopped (timeout); solvability confirmed by the gold plan instead"
+    ],
     "info": {
       "predicates": {
-        "oracle": 33,
-        "agent": 29
+        "oracle": 34,
+        "agent": 30
       },
       "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
-      "oracle_search": "found",
-      "oracle_plan": [
-        "(pickup book)",
-        "(connecttwoobjects book stapler)",
-        "(moveto door-hinge-gap)",
-        "(insertobjectintogap stapler door-hinge-gap)"
-      ],
+      "oracle_search": "timeout",
+      "oracle_plan": null,
       "hidden_init_facts": [
-        "(damaged-by book door)",
-        "(damaged-by book door-bottom-gap)",
+        "(gap-under door-bottom-gap door)",
         "(has-property book graspable)",
         "(has-property book heavy)",
         "(has-property door-bottom-gap has-gap)",
@@ -51,13 +48,14 @@
         "(has-property tape flexible)",
         "(has-property tape graspable)",
         "(holds-door-open book door-bottom-gap door-held-open)",
+        "(holds-door-open stapler door-bottom-gap door-held-open)",
         "(holds-door-open stapler door-hinge-gap door-held-open)",
         "(holds-when-wadded tape door-bottom-gap door-held-open)",
         "(holds-when-wadded tape door-hinge-gap door-held-open)",
         "(props-door book door door-held-open)"
       ],
       "oracle_only_predicates": [
-        "damaged-by",
+        "gap-under",
         "holds-door-open",
         "holds-when-wadded",
         "props-door"

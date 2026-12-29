@@ -12,8 +12,8 @@ For an object:
 * **Form & Purpose:** its overall 3D shape, structure, and what it is typically used for.
 * **Material & Qualities:** what it is made of (e.g., wood, plastic, metal) and its key characteristics (e.g., rigid, flexible, heavy, waterproof).
 * **Components & Sub-Properties:** its distinct parts (e.g., blade, head, bristles), each with its own shape, material and properties. Treat an object as a collection of parts, not only as one thing.
-* **Affordances:** what the whole object, and each part, can physically do given the available actions: hold, reach, cover, block, cut, pry, tie, support, absorb, ... Include unusual uses and other orientations, not only the conventional use.
-* **Limits:** only known, factual limitations (e.g., the problem says it is porous or too small).
+* **Affordances:** what the whole object, and each part, can physically do given the available actions: hold, reach, cover, block, cut, pry, tie, support, absorb, ... Include unusual uses and other orientations and arrangements (on top of, under, beside, inside, wrapped around), not only the conventional use.
+* **Limits:** only known, factual limitations (e.g., the problem says it is porous or too small). A limit rules out only the use it names: "too large to fit on X" rules out putting it on X, not putting it under or beside X. Facts marked "stated:" in the problem quote the task description: read them literally.
 
 For a location:
 * what kind of place it is, and what is normally true there (indoors or outdoors, open to the sky, wet, sunny, high, private, ...);

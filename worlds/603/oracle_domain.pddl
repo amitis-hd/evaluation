@@ -164,14 +164,19 @@
                (and (in-hand ?o right-hand) (not (free right-hand))))
              (forall (?e - entity) (when (placed-at ?o ?e) (and (not (placed-at ?o ?e)))))
              (forall (?b - physobj) (when (on ?o ?b) (and (not (on ?o ?b)))))
-             (forall (?c - physobj) (when (inside ?o ?c) (and (not (inside ?o ?c)))))))
+             (forall (?c - physobj) (when (inside ?o ?c) (and (not (inside ?o ?c)))))
+             (forall (?e - entity)
+               (when (and (actor-at ?o) (placed-at ?o ?e)) (and (actor-at ?e) (not (actor-at ?o)))))
+             (forall (?b - physobj)
+               (when (and (actor-at ?o) (on ?o ?b)) (and (actor-at ?b) (not (actor-at ?o)))))))
   (:action putdown
     :parameters (?o - physobj)
     :precondition (holding ?o)
     :effect (and
              (not (holding ?o))
              (forall (?h - hand) (when (in-hand ?o ?h) (and (not (in-hand ?o ?h)) (free ?h))))
-             (forall (?e - entity) (when (actor-at ?e) (and (placed-at ?o ?e))))))
+             (forall (?e - entity)
+               (when (and (actor-at ?e) (not (= ?e ?o))) (and (placed-at ?o ?e))))))
   (:action puton
     :parameters (?top - physobj ?bottom - physobj)
     :precondition (and
@@ -187,6 +192,28 @@
              (forall (?v - physobj)
                (forall (?g - goal)
                  (when (and (disguises ?top ?bottom ?g) (on ?v ?top) (has-property ?v precious))
+                   (and (achieved ?g)))))))
+  (:action putunder
+    :parameters (?under - physobj ?over - physobj)
+    :precondition (and
+                   (holding ?under)
+                   (actor-at ?over)
+                   (not (= ?under ?over))
+                   (not (has-property ?over heavy))
+                   (not (high ?over))
+                   (forall (?w - physobj) (not (part-of ?over ?w))))
+    :effect (and
+             (on ?over ?under)
+             (placed-at ?over ?under)
+             (not (holding ?under))
+             (forall (?h - hand)
+               (when (in-hand ?under ?h) (and (not (in-hand ?under ?h)) (free ?h))))
+             (forall (?e - entity)
+               (when (placed-at ?over ?e) (and (placed-at ?under ?e) (not (placed-at ?over ?e)))))
+             (forall (?b - physobj) (when (on ?over ?b) (and (on ?under ?b) (not (on ?over ?b)))))
+             (forall (?v - physobj)
+               (forall (?g - goal)
+                 (when (and (disguises ?over ?under ?g) (on ?v ?over) (has-property ?v precious))
                    (and (achieved ?g)))))))
   (:action extendarm
     :parameters (?a - arm)

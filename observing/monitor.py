@@ -54,6 +54,8 @@ def _read_test(agent, effect, text, errors) -> TestPlan | None:
             return None
     lines = parse_action_lines(body)
     if not lines:
+        if body.strip().strip("*`").strip().upper() in ("", "NONE", "(NONE)", "N/A"):
+            return TestPlan(effect, [], True, head.strip())     # no test can be made: untested, not asked again
         errors.append("no action lines after PLAN: write each action as (name arg ...) on its own line")
         return None
     steps = []

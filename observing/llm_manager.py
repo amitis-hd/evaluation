@@ -12,6 +12,7 @@ Reasoning models (e.g. Qwen3) may put their thinking in the answer: everything u
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import uuid
@@ -19,6 +20,7 @@ from enum import Enum
 from pathlib import Path
 
 PROMPTS = Path(__file__).parent / "prompts"
+SLOT = re.compile(r"\{([a-z_]+)\}")        # a {slot} placeholder (JSON examples such as {"tool": ...} do not match)
 
 
 class Function(Enum):
@@ -42,10 +44,16 @@ class LLMManager:
         self.answers: dict[str, str] = {}
         self.calls: dict[str, int] = {}
         self.events: list | None = None     # if set, every answer is appended to it (the event log)
+        self.used: dict[str, dict] = {}     # function -> the prompt file it was filled from, its hash, how often
+        self.unfilled: dict[str, list] = {} # function -> placeholders that no slot filled (should stay empty)
 
     def template(self, f: Function) -> str:
         if f not in self.templates:
-            self.templates[f] = (PROMPTS / f.value).read_text()
+            path = PROMPTS / f.value
+            text = path.read_text()
+            self.templates[f] = text
+            self.used[f.name] = {"file": f"prompts/{f.value}",
+                                 "sha256": hashlib.sha256(text.encode()).hexdigest()[:12], "calls": 0}
         return self.templates[f]
 
     @staticmethod
@@ -61,7 +69,14 @@ class LLMManager:
         prev = self.answers.get(thread) if thread else None
         if prev is not None and slots.get("feedback"):
             slots["feedback"] = "Your previous answer was:\n" + prev + "\n\n" + slots["feedback"]
-        prompt = self.fill(self.template(f), slots)
+        template = self.template(f)
+        prompt = self.fill(template, slots)
+        missing = sorted(set(SLOT.findall(template)) - set(slots))
+        if missing:                       # a placeholder the code does not fill would reach the LLM as "{name}"
+            self.unfilled[f.name] = missing
+            if self.events is not None:
+                self.events.append(f"[PROMPT WARNING] {f.value}: no value for {', '.join('{' + m + '}' for m in missing)}")
+        self.used[f.name]["calls"] += 1
         messages = []
         if self.background:
             messages.append({"role": "system", "content": self.background})
@@ -75,7 +90,8 @@ class LLMManager:
         tid = str(uuid.uuid4())
         self.answers[tid] = text
         if self.events is not None:
-            self.events.append(f"[LLM {f.name}] {text}")
+            u = self.used[f.name]
+            self.events.append(f"[LLM {f.name}] ({u['file']} @{u['sha256']}) {text}")
         return text, tid
 
     def call_json(self, f: Function, slots: dict, thread: str | None = None):

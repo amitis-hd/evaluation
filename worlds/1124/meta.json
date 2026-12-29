@@ -1,23 +1,72 @@
 {
- "id": "1124",
- "prompt": "You have a rubber eraser, a magnet, a paper clip, a ruler, a piece of paper, a can opener, a pencil sharpener, a short string, a pen, a highlighter, a pair of scissors, a coin, and a glue stick. How can you determine if the coin is made of a magnetic material without directly touching it with the magnet?",
- "source": "claude",
- "assumptions": [
-  "Goal coin-tested: it is known whether the coin is magnetic, without the magnet touching it (direct contact forfeits).",
-  "Lay the sheet of paper over the coin and bring the magnet down on the paper (dab): if the coin is magnetic it lifts or drags with the paper.",
-  "Touching the coin with the magnet directly breaks the rule."
- ],
- "solvable": true,
- "unsolvable_reason": "",
- "gold_plan": [
-  "(pickup magnet)",
-  "(pickup paper)",
-  "(moveTo coin)",
-  "(putOn paper coin)",
-  "(dab magnet paper)"
- ],
- "quality_checks": [],
- "hidden_information": [
-  "The magnet through the paper tests the coin."
- ]
+  "id": "1124",
+  "prompt": "You have a rubber eraser, a magnet, a paper clip, a ruler, a piece of paper, a can opener, a pencil sharpener, a short string, a pen, a highlighter, a pair of scissors, a coin, and a glue stick. How can you determine if the coin is made of a magnetic material without directly touching it with the magnet?",
+  "source": "claude",
+  "assumptions": [
+    "Goal coin-tested: it is known whether the coin is magnetic, without the magnet touching it (direct contact forfeits).",
+    "Lay the sheet of paper over the coin and bring the magnet down on the paper (dab): if the coin is magnetic it lifts or drags with the paper.",
+    "Touching the coin with the magnet directly breaks the rule."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup magnet)",
+    "(pickup paper)",
+    "(moveTo coin)",
+    "(putOn paper coin)",
+    "(dab magnet paper)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The magnet through the paper tests the coin."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 32,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup coin)",
+        "(pickup magnet)",
+        "(moveto eraser)",
+        "(putunder coin eraser)",
+        "(dab magnet eraser)"
+      ],
+      "hidden_init_facts": [
+        "(has-property can-opener graspable)",
+        "(has-property can-opener metal)",
+        "(has-property coin graspable)",
+        "(has-property coin metal)",
+        "(has-property coin small)",
+        "(has-property eraser graspable)",
+        "(has-property glue-stick graspable)",
+        "(has-property highlighter graspable)",
+        "(has-property magnet graspable)",
+        "(has-property paper flexible)",
+        "(has-property paper graspable)",
+        "(has-property paper thin)",
+        "(has-property paper-clip graspable)",
+        "(has-property paper-clip metal)",
+        "(has-property pen graspable)",
+        "(has-property ruler graspable)",
+        "(has-property scissors graspable)",
+        "(has-property scissors metal)",
+        "(has-property sharpener graspable)",
+        "(has-property string graspable)",
+        "(magnet-of magnet)",
+        "(test-goal coin coin-tested)"
+      ],
+      "oracle_only_predicates": [
+        "forfeit",
+        "magnet-of",
+        "test-goal"
+      ]
+    }
+  }
 }

@@ -9,7 +9,10 @@ Each world folder holds:
   meta.json            prompt, assumptions, solvable, gold plan, quality checks
 
 From these the script writes:
-  agent_domain.pddl    = shared/everyday_domain.pddl, identical for every problem
+  agent_domain.pddl    = shared/everyday_domain.pddl, plus the declaration of every oracle-only predicate
+                         that has a "; @stated" fact in oracle_problem.pddl (a restriction the scenario
+                         states, e.g. "the book cannot be used as a door stopper" -> (damaged-by book door)).
+                         Only the predicate is shown, with its comment; what it does stays in the oracle.
   oracle_domain.pddl   = shared domain + the refinements in oracle_ext.pddl
   agent_problem.pddl   = oracle_problem.pddl without hidden lines and unstated properties
 
@@ -63,6 +66,40 @@ def derive(text: str) -> str:
     return re.sub(r"(\S+)-oracle\b", r"\1-agent", "\n".join(out)) + "\n"
 
 
+def stated_predicates(ext_text: str, problem_text: str) -> list[str]:
+    """Declaration lines (with their comments) of the oracle-only predicates the scenario states a fact of."""
+    stated = {m.group(1).lower() for m in re.finditer(r"^\s*\((\S+)[^;]*;\s*@stated\b", problem_text, re.M)}
+    start = ext_text.find("(:predicates")
+    if start < 0:
+        return []
+    depth, end = 0, start
+    for end in range(start, len(ext_text)):                 # the end of the (:predicates ...) section
+        depth += {"(": 1, ")": -1}.get(ext_text[end], 0)
+        if depth == 0:
+            break
+    section = ext_text[start + len("(:predicates"):end + 1]
+    tail = ext_text[end + 1:].split("\n", 1)[0]              # the comment after its closing paren
+    shared = {n.lower() for n in re.findall(r"\(([^\s()]+)\s+\?", SHARED.read_text())}
+    ext_text = section + tail
+    out = []
+    for m in re.finditer(r"\(([^\s()]+)((?:\s+\?[^\s()]+(?:\s+-\s+[^\s()]+)?)+)\)\)?[ \t]*(;[^\n]*)?", ext_text):
+        name = m.group(1).lower()
+        if name in stated and name not in shared and not any(l.split(";")[0].strip().startswith("(" + name + " ") for l in out):
+            out.append(f"    ({m.group(1)}{m.group(2)})" + (f"   {m.group(3)}" if m.group(3) else ""))
+    return out
+
+
+def with_predicates(domain_text: str, decls: list[str]) -> str:
+    """domain_text with decls added at the end of its (:predicates ...) section."""
+    if not decls:
+        return domain_text
+    lines = domain_text.splitlines()
+    start = next(i for i, l in enumerate(lines) if "(:predicates" in l)
+    end = next(i for i in range(start + 1, len(lines)) if lines[i].strip() == ")")
+    block = ["    ; --- stated in the scenario for this problem (what they do is not modelled for the agent)"] + decls
+    return "\n".join(lines[:end] + block + lines[end:]) + "\n"
+
+
 def fmt(e, indent=0, width=100) -> str:
     """Pretty-print an s-expression."""
     flat = P.to_str(e)
@@ -80,6 +117,28 @@ def fmt(e, indent=0, width=100) -> str:
     return "(" + "\n".join(pad + fmt(x, indent + 2, width) for x in e) + ")"
 
 
+def _rename(e, mapping):
+    if isinstance(e, list):
+        return [_rename(x, mapping) for x in e]
+    return mapping.get(e, e)
+
+
+def mirror_put_under(refines: dict):
+    """(putUnder ?under ?over) ends in the same arrangement as (putOn ?over ?under): ?over rests on ?under.
+    So every task-specific rule a world gives putOn (a placement it forbids, a goal it achieves, a thing it
+    breaks) is given to putUnder too, with ?top -> ?over and ?bottom -> ?under. A world can still add its
+    own (:refine putUnder ...); both apply."""
+    r = refines.get("puton")                 # the parser lowercases names
+    if not r:
+        return
+    if ":replace-effect" in r:
+        raise P.PDDLError("a :replace-effect on putOn cannot be mirrored onto putUnder; refine putUnder by hand")
+    m = {k: _rename(v, {"?top": "?over", "?bottom": "?under"}) for k, v in r.items()}
+    own = refines.setdefault("putunder", {})
+    for k, v in m.items():
+        own[k] = ["and", own[k], v] if k in own else v
+
+
 def merge(shared_text: str, ext_text: str) -> str:
     dom = P.parse_sexpr(shared_text)
     ext = P.parse_sexpr(ext_text)
@@ -94,6 +153,7 @@ def merge(shared_text: str, ext_text: str) -> str:
             refines[sec[1]] = {body[i]: body[i + 1] for i in range(0, len(body) - 1, 2)}
         else:
             raise P.PDDLError(f"unknown extension section {sec[0]}")
+    mirror_put_under(refines)
     names = set()
     for sec in dom[2:]:
         if sec[0] == ":predicates":
@@ -144,7 +204,8 @@ def build(d: Path) -> dict:
     shared = SHARED.read_text()
     if (d / "oracle_ext.pddl").exists():
         (d / "oracle_domain.pddl").write_text(merge(shared, (d / "oracle_ext.pddl").read_text()))
-        (d / "agent_domain.pddl").write_text(derive(shared))
+        decls = stated_predicates((d / "oracle_ext.pddl").read_text(), (d / "oracle_problem.pddl").read_text())
+        (d / "agent_domain.pddl").write_text(with_predicates(derive(shared), decls))
     else:  # older format: hand-written oracle domain with @hidden / ;@agent markers
         src = (d / "oracle_domain.pddl").read_text()
         out = []

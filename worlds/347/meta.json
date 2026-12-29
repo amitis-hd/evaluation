@@ -30,7 +30,7 @@
         "oracle": 31,
         "agent": 29
       },
-      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
       "oracle_search": "found",
       "oracle_plan": [
         "(extendarm left-arm)",

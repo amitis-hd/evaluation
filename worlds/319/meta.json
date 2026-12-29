@@ -30,28 +30,17 @@
   "validation": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "planner stopped (timeout); solvability confirmed by the gold plan instead"
+    ],
     "info": {
       "predicates": {
         "oracle": 32,
         "agent": 29
       },
-      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
-      "oracle_search": "found",
-      "oracle_plan": [
-        "(moveto bookshelf)",
-        "(moveto printer)",
-        "(climbonobject printer)",
-        "(pickup ethernet-cable)",
-        "(pickup chair)",
-        "(climbdown printer)",
-        "(moveto bookshelf)",
-        "(connecttwoobjects chair bookshelf)",
-        "(throw )",
-        "(moveto chair)",
-        "(climbonobject chair)",
-        "(pickup files)"
-      ],
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "timeout",
+      "oracle_plan": null,
       "hidden_init_facts": [
         "(anchor bookshelf)",
         "(has-property bookshelf heavy)",

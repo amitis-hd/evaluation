@@ -28,12 +28,12 @@
         "oracle": 30,
         "agent": 29
       },
-      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
       "oracle_search": "found",
       "oracle_plan": [
-        "(pickup shoebox)",
+        "(pickup corkboard)",
         "(moveto web)",
-        "(throw )"
+        "(throw)"
       ],
       "hidden_init_facts": [
         "(clears corkboard web web-removed)",

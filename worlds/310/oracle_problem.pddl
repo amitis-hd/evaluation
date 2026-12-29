@@ -12,9 +12,10 @@
     (has-property stapler graspable) (has-property books graspable) (has-property pillow graspable) (has-property chair graspable)
     (has-property pillow soft) (has-property laptop-stand rigid) (has-property books heavy) (has-property paper-clips small) (has-property stapler small)
     (has-property books large)                   ; @stated "the books are too large for the chair"
-    (too-large-for books chair)                  ; @hidden
+    (has-property duct-tape weak)                ; @stated "the duct tape has lost its stickiness"
+    (too-large-for books chair)                  ; @stated "the books are too large for the chair"
     (raises-seat-of pillow chair seat-raised)    ; @hidden
     (rocks-on laptop-stand chair)                ; @hidden
-    (rolls-off chair books)                      ; @hidden
+    (lifts books chair seat-raised)              ; @hidden
   )
   (:goal (and (achieved seat-raised) (not (has-property chair wobbly)))))

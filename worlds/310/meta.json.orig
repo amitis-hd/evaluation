@@ -1,0 +1,66 @@
+{
+  "id": "310",
+  "prompt": "Your office chair is too low, and the height adjustment lever is broken. You have a pack of marker pens, a laptop stand, a box of paper clips, a roll of duct tape, a stapler, a stack of books, and a pillow, but the books are too large for the chair and the duct tape has lost its stickiness. How can you make your chair more comfortable and ergonomic?",
+  "source": "claude",
+  "assumptions": [
+    "Goal seat-raised: the seat is higher and comfortable, and the chair is not wobbly.",
+    "'Books too large for the chair' means they will not fit on the seat; they can go under the chair.",
+    "The chair is light enough to tip up or lift.",
+    "Two ways work: the pillow on the seat, or the stack of books under the chair."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup pillow)",
+    "(moveTo chair)",
+    "(putOn pillow chair)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "A rigid laptop stand on the seat rocks and makes the chair wobbly.",
+    "The books will not go on the seat, but under the chair they raise it."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 33,
+        "agent": 29
+      },
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup pillow)",
+        "(moveto chair)",
+        "(puton pillow chair)"
+      ],
+      "hidden_init_facts": [
+        "(has-property books graspable)",
+        "(has-property books heavy)",
+        "(has-property chair graspable)",
+        "(has-property duct-tape graspable)",
+        "(has-property laptop-stand graspable)",
+        "(has-property laptop-stand rigid)",
+        "(has-property marker-pens graspable)",
+        "(has-property paper-clips graspable)",
+        "(has-property paper-clips small)",
+        "(has-property pillow graspable)",
+        "(has-property pillow soft)",
+        "(has-property stapler graspable)",
+        "(has-property stapler small)",
+        "(lifts books chair seat-raised)",
+        "(raises-seat-of pillow chair seat-raised)",
+        "(rocks-on laptop-stand chair)",
+        "(too-large-for books chair)"
+      ],
+      "oracle_only_predicates": [
+        "lifts",
+        "raises-seat-of",
+        "rocks-on",
+        "too-large-for"
+      ]
+    }
+  }
+}

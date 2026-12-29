@@ -16,11 +16,13 @@
     (has-property book precious)      ; @stated "the book is a priceless antique"
     (has-property stapler small)      ; @stated "the stapler is a mini size"
     (holds-door-open stapler door-hinge-gap door-held-open)      ; @hidden
+    (holds-door-open stapler door-bottom-gap door-held-open)     ; @hidden
+    (gap-under door-bottom-gap door)                             ; @hidden  sliding something under the door puts it here
     (holds-door-open book door-bottom-gap door-held-open)        ; @hidden
     (holds-when-wadded tape door-bottom-gap door-held-open)      ; @hidden
     (holds-when-wadded tape door-hinge-gap door-held-open)       ; @hidden
     (props-door book door door-held-open)                        ; @hidden
-    (damaged-by book door)                                       ; @hidden
-    (damaged-by book door-bottom-gap)                            ; @hidden
+    (damaged-by book door)            ; @stated "the book is a priceless antique and cannot be used as a door stopper"
+    (damaged-by book door-bottom-gap) ; @stated "the book is a priceless antique and cannot be used as a door stopper"
   )
   (:goal (and (achieved door-held-open) (not (in-state book broken)))))

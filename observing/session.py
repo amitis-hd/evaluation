@@ -61,6 +61,8 @@ class Session:
         self.report = None
         self.history: list[str] = []
         self.tried: list[str] = []    # the plans run for this goal and how each ended
+        self.idea = ""                # the IDEA and CORE lines of the plan being run (the method)
+        self.core = ""
 
     # -------------------------------------------------------------------- what it is about
     def own_goal_literals(self) -> list[str]:
@@ -101,6 +103,8 @@ class Agent:
         self.state_history: dict[str, list[str]] = {}
         self.affordances = ""
         self.tried_steps: set = set()     # (state, action) pairs run so far
+        self.impossible: dict = {}        # subgoal states found impossible -> the record of why
+        self.never_run: set = set()       # steps known to be impossible, already in working memory
         self.seen_objects: dict = {}
         self.stats = {"recoveries": 0, "checks": 0, "check_mismatches": 0, "tests": 0, "tests_refuted": 0,
                       "looks": 0, "subgoals": 0, "plans": 0, "steps_run": 0}
@@ -247,7 +251,7 @@ class Agent:
                        + ([why] if why else []), "goal")
             elif outcome == "continue":
                 continues += 1
-                s.tried.append("; ".join(x.text() for x in steps) + " -> done, the goal not reached yet")
+                s.tried.append(self.method_text(s, steps) + " -> done, the goal not reached yet")
                 if continues > self.cfg["continue_planning"]:
                     s.log("too many continue_planning replans")
                     return False
@@ -256,7 +260,7 @@ class Agent:
                 continue
             # a failure that needs recovery (s.report is set)
             if steps:
-                s.tried.append("; ".join(x.text() for x in steps) + " -> " + s.report.summary())
+                s.tried.append(self.method_text(s, steps) + " -> " + s.report.summary())
             goal_recoveries += 1
             if s.parent is None and self.cfg["root_until_budget"]:
                 calls = self.fb.calls_left if self.fb is not None else None
@@ -286,7 +290,8 @@ class Agent:
                 ok = yield from self.achieve(child)
                 s.world = child.world.live_ancestor()
                 if not ok:
-                    gather(self, s, f"subgoal {P.to_str(step.goal)}", child.history[-3:], "subgoal", i)
+                    gather(self, s, f"subgoal {P.to_str(step.goal)}", [self.record_subgoal_failure(s, child)],
+                           "subgoal", i)
                     return "failed"
             elif isinstance(step, LookStep):
                 yield from self.look(step.obj, step.question, f"plan step {i} of goal {s.gid}")
@@ -308,6 +313,42 @@ class Agent:
                     s.log("approved " + ", ".join(f"W{w.id}" for w in approved))
             i += 1
         return "done"
+
+    def record_subgoal_failure(self, parent: Session, child: Session) -> str:
+        """Documents why a subgoal failed, from what the framework knows: what the domain and the robot's knowledge
+        prove, what recovery concluded (its own words, marked as such), and the methods tried. A subgoal shown or
+        concluded impossible is recorded as impossible: plans may not ask for it again. Returns the record."""
+        goal = P.to_str(child.goal)
+        proof = []
+        for c in conjuncts(child.goal):
+            if is_literal(c):
+                pos, atom = literal_parts(c)
+                if pos:
+                    proof += self.model.unreachable(atom)
+        gave_up = (child.next_setup or {}).get("give_up", "")
+        if proof:
+            status = "IMPOSSIBLE (shown from the domain and what the robot knows)"
+        elif gave_up:
+            status = "IMPOSSIBLE (concluded by recovery, not proven)"
+        else:
+            status = "FAILED (not shown impossible: the attempts ran out)"
+        parts = [f"subgoal {goal}: {status}."]
+        if proof:
+            parts.append("Why: " + "; ".join(proof) + ".")
+        if gave_up:
+            parts.append("Recovery's reason: " + gave_up)
+        if child.tried:
+            parts.append("Methods tried: " + " || ".join(child.tried[-4:]))
+        if parent is not None:
+            parts.append(f"This rules out only the ways to {P.to_str(parent.goal)} that need {goal}; it does not "
+                         f"show that {P.to_str(parent.goal)} is impossible.")
+        record = " ".join(parts)
+        if proof or gave_up:
+            self.impossible[goal] = record
+        self.memory.lesson(P.to_str(parent.goal) if parent else goal, f"subgoal {goal} failed", record,
+                           {x.replace("(not ", "").strip("()").split()[0] for x in child.own_goal_literals()})
+        child.log("recorded: " + record)
+        return record
 
     def step_failed(self, s: Session, i: int, step: ActStep, message: str, executed: bool):
         """The failure report for a failed action: diagnosed if it ran, since nothing the robot knew was in the way."""
@@ -352,6 +393,7 @@ class Agent:
                                      "step in another way. Change the idea only if the problem makes it impossible. "
                                      "Give the whole corrected plan.")
                 continue
+            s.idea, s.core = line_after(words, "IDEA:"), line_after(words, "CORE:")
             s.log("plan: " + "; ".join(x.text() for x in steps))
             return steps
         s.log("no valid plan was found: " + slots["feedback"].replace("\n", " "))
@@ -361,7 +403,7 @@ class Agent:
         """The plan in words as steps: the LLM answers with JSON calls, the framework calls its functions. Raises
         CannotExpress if that does not work out."""
         tools = PlanTools(self.model, words, s.goal_literals(), self.tried_steps if s.parent is None else None,
-                          s.depth < self.cfg["max_depth"], self.cfg["look"])
+                          s.depth < self.cfg["max_depth"], self.cfg["look"], self.impossible)
         slots = {"goal": P.to_str(s.goal), "plan": words, "functions": tools.describe(),
                  "domain": self.model.domain_pddl(), "problem": self.model.problem_pddl(s.goal), "feedback": ""}
         errors = []
@@ -369,9 +411,18 @@ class Agent:
             tools.lenient = n == self.cfg["call_attempts"] - 1       # better tried than thrown away
             js, _, _ = self.llm.call_json(Function.MAKE_TOOL_CALLS, slots)
             errors = tools.receive(js) or tools.run()
+            for call, why in tools.never_run.items():          # remembered, so later plans do not try it again
+                if call not in self.never_run:
+                    self.never_run.add(call)
+                    self.memory.lesson(P.to_str(s.goal), "refused while planning",
+                                       f"{call} can never run: it needs {why}, known to be false, and no action "
+                                       "makes that true", {call.strip("()").split()[0]})
             if not errors:
                 if tools.dropped:
                     s.log("expected facts the domain does not have, left out: " + ", ".join(tools.dropped))
+                if tools.dropped_hidden:
+                    self.stats["hidden_dropped"] = self.stats.get("hidden_dropped", 0) + len(tools.dropped_hidden)
+                    s.log("hidden effects for steps with no HIDDEN line, not tested: " + "; ".join(tools.dropped_hidden))
                 return tools.steps
             s.log("calls refused: " + "; ".join(errors))
             slots["feedback"] = "The calls so far:\n" + (tools.render() or "(none)") + "\n\nProblems:\n- " \
@@ -381,6 +432,15 @@ class Agent:
                                          'call itself to add one before it). To drop a call, use {"call": <number>, "tool": '
                                          '"remove"}.')
         raise CannotExpress("it could not be turned into valid actions: " + "; ".join(errors))
+
+    @staticmethod
+    def method_text(s: Session, steps) -> str:
+        """An entry of ALREADY TRIED: the method (idea and core) and the steps that carried it out."""
+        head = f"idea: {s.idea}" if s.idea else ""
+        if s.core:
+            head += f" (core: {s.core})"
+        plan = "; ".join(x.text() for x in steps)
+        return f"{head} | steps: {plan}" if head else plan
 
     def guidance(self, s: Session, setup) -> str:
         """What the last recovery said, and for a subgoal what it is for."""
@@ -495,6 +555,9 @@ class Agent:
         if not plan.needed:
             s.log(f"test of {effect!r}: not needed (observable)")
             return "confirmed"
+        if not plan.steps:
+            s.log(f"no test for {effect!r}: the test design gave no steps")
+            return "untested"
         test = Session(self, s.goal, parent=s)
         test.log(f"test of {effect!r}: " + "; ".join(st.call() + (" -> FAILURE" if f else "") for st, f in plan.steps))
         outcome = "confirmed"
@@ -602,6 +665,17 @@ class Agent:
         out = dict(self.stats)
         out.update(self.memory.stats)
         out.update({f"llm_{k.lower()}": v for k, v in self.llm.calls.items()})
+        out["prompt_files"] = dict(self.llm.used)            # which template file each call was filled from
+        out["prompt_unfilled_slots"] = dict(self.llm.unfilled)
         if self.cfg["event_log"]:
             out["events"] = list(self.events)
         return out
+
+
+def line_after(text: str, label: str) -> str:
+    """The rest of the first line starting with label (e.g. "IDEA:"), "" if there is none."""
+    for ln in text.splitlines():
+        t = ln.strip().lstrip("*").strip()
+        if t.upper().startswith(label):
+            return t[len(label):].strip().strip("*").strip()
+    return ""

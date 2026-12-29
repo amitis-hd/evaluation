@@ -356,12 +356,15 @@ class World:
 
 # --------------------------------------------------------------------------- writing
 
-def write_problem(name: str, domain_name: str, objects: dict[str, str], atoms, goal) -> str:
+def write_problem(name: str, domain_name: str, objects: dict[str, str], atoms, goal,
+                  notes: dict | None = None) -> str:
+    """notes: atom -> comment, written after that atom (e.g. the scenario's words for a stated fact)."""
     by_type: dict[str, list[str]] = {}
     for o, t in sorted(objects.items()):
         by_type.setdefault(t, []).append(o)
     objs = "\n    ".join(" ".join(os) + " - " + t for t, os in by_type.items())
-    init = "\n    ".join(atom_str(a) for a in sorted(atoms))
+    notes = notes or {}
+    init = "\n    ".join(atom_str(a) + (f"    ; {notes[a]}" if a in notes else "") for a in sorted(atoms))
     return (f"(define (problem {name})\n  (:domain {domain_name})\n"
             f"  (:objects\n    {objs})\n  (:init\n    {init})\n"
             f"  (:goal {to_str(goal) if goal else '(and)'}))\n")

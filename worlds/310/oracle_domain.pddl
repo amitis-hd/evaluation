@@ -117,8 +117,8 @@
     (in-state ?o - physobj ?s - objstate)
     (too-large-for ?a - physobj ?b - physobj)
     (raises-seat-of ?top - physobj ?bottom - physobj ?g - goal)
-    (rocks-on ?top - physobj ?bottom - physobj)
-    (rolls-off ?top - physobj ?bottom - physobj))
+    (lifts ?under - physobj ?over - physobj ?g - goal)
+    (rocks-on ?top - physobj ?bottom - physobj))
   (:action moveto
     :parameters (?e - entity)
     :precondition (on-ground)
@@ -167,17 +167,20 @@
              (forall (?e - entity) (when (placed-at ?o ?e) (and (not (placed-at ?o ?e)))))
              (forall (?b - physobj) (when (on ?o ?b) (and (not (on ?o ?b)))))
              (forall (?c - physobj) (when (inside ?o ?c) (and (not (inside ?o ?c)))))
+             (forall (?e - entity)
+               (when (and (actor-at ?o) (placed-at ?o ?e)) (and (actor-at ?e) (not (actor-at ?o)))))
              (forall (?b - physobj)
-               (when (and (on ?o ?b) (rocks-on ?o ?b)) (and (not (has-property ?b wobbly)))))
+               (when (and (actor-at ?o) (on ?o ?b)) (and (actor-at ?b) (not (actor-at ?o)))))
              (forall (?b - physobj)
-               (when (and (on ?o ?b) (rolls-off ?o ?b)) (and (not (has-property ?o wobbly)))))))
+               (when (and (on ?o ?b) (rocks-on ?o ?b)) (and (not (has-property ?b wobbly)))))))
   (:action putdown
     :parameters (?o - physobj)
     :precondition (holding ?o)
     :effect (and
              (not (holding ?o))
              (forall (?h - hand) (when (in-hand ?o ?h) (and (not (in-hand ?o ?h)) (free ?h))))
-             (forall (?e - entity) (when (actor-at ?e) (and (placed-at ?o ?e))))))
+             (forall (?e - entity)
+               (when (and (actor-at ?e) (not (= ?e ?o))) (and (placed-at ?o ?e))))))
   (:action puton
     :parameters (?top - physobj ?bottom - physobj)
     :precondition (and
@@ -193,8 +196,31 @@
              (not (holding ?top))
              (forall (?h - hand) (when (in-hand ?top ?h) (and (not (in-hand ?top ?h)) (free ?h))))
              (forall (?g - goal) (when (raises-seat-of ?top ?bottom ?g) (and (achieved ?g))))
-             (when (rocks-on ?top ?bottom) (and (has-property ?bottom wobbly)))
-             (when (rolls-off ?top ?bottom) (and (has-property ?top wobbly)))))
+             (forall (?g - goal) (when (lifts ?bottom ?top ?g) (and (achieved ?g))))
+             (when (rocks-on ?top ?bottom) (and (has-property ?bottom wobbly)))))
+  (:action putunder
+    :parameters (?under - physobj ?over - physobj)
+    :precondition (and
+                   (and
+                     (holding ?under)
+                     (actor-at ?over)
+                     (not (= ?under ?over))
+                     (not (has-property ?over heavy))
+                     (not (high ?over))
+                     (forall (?w - physobj) (not (part-of ?over ?w))))
+                   (not (too-large-for ?over ?under)))
+    :effect (and
+             (on ?over ?under)
+             (placed-at ?over ?under)
+             (not (holding ?under))
+             (forall (?h - hand)
+               (when (in-hand ?under ?h) (and (not (in-hand ?under ?h)) (free ?h))))
+             (forall (?e - entity)
+               (when (placed-at ?over ?e) (and (placed-at ?under ?e) (not (placed-at ?over ?e)))))
+             (forall (?b - physobj) (when (on ?over ?b) (and (on ?under ?b) (not (on ?over ?b)))))
+             (forall (?g - goal) (when (raises-seat-of ?over ?under ?g) (and (achieved ?g))))
+             (forall (?g - goal) (when (lifts ?under ?over ?g) (and (achieved ?g))))
+             (when (rocks-on ?over ?under) (and (has-property ?under wobbly)))))
   (:action extendarm
     :parameters (?a - arm)
     :precondition (not (extended ?a))

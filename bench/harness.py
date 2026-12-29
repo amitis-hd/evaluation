@@ -31,6 +31,26 @@ def action_pddl(act: P.Action) -> str:
             f"  :effect {P.to_str(act.eff) if act.eff else '()'})")
 
 
+def stated_notes(problem_text: str) -> dict:
+    """atom -> 'stated: "..."' for every fact on a line of the agent problem marked ; @stated "quote".
+    The state files the harness writes after each step keep these words next to the fact for as long as the
+    fact stays true, so a framework sees the scenario's own constraint (e.g. "the books are too large for the
+    chair") throughout the episode, not only in the first problem file."""
+    import re
+    notes = {}
+    for line in problem_text.splitlines():
+        code, sep, comment = line.partition(";")
+        m = re.search(r"@stated\s+(.*)", comment) if sep else None
+        if not m:
+            continue
+        for a in re.findall(r"\([^()]*\)", code):
+            try:
+                notes[P.parse_atom(a)] = "stated: " + m.group(1).strip()
+            except P.PDDLError:
+                pass
+    return notes
+
+
 def _flatten_and(f) -> list:
     if not f:
         return []
@@ -78,6 +98,7 @@ class Episode:
         self.allow_action_inspection = allow_action_inspection
 
         self.state = self.oracle.initial_state()
+        self.notes = stated_notes(texts["agent_problem.pddl"])   # the scenario's words, kept in every state file
         self.hidden = {a for a in self.oracle.problem.init - self.agent.problem.init if self._in_vocab(a)}
         self.trace: list[dict] = []
         self.s = {  # statistics
@@ -97,7 +118,7 @@ class Episode:
 
     def state_pddl(self) -> str:
         p = self.agent.problem
-        return P.write_problem(p.name, p.domain_name, p.objects, self.visible(), p.goal)
+        return P.write_problem(p.name, p.domain_name, p.objects, self.visible(), p.goal, notes=self.notes)
 
     def _explain_failure(self, name, r: P.StepResult) -> tuple[str, bool]:
         """Returns (message, any_hidden_cause)."""

@@ -1,24 +1,72 @@
 {
- "id": "1092",
- "prompt": "You are hanging posters on your wall with a long roll of wallpaper that doesn't fit on your table. You do have tongs, two dining chairs, a cutting board, a broom, weights, rubber bands, and a hamper. However, the chairs are too distant to support the broom. How can you set up a makeshift place to cut the wallpaper?",
- "source": "claude",
- "assumptions": [
-  "Goal cutting-place: a firm, long surface to unroll and cut the wallpaper on.",
-  "Carry the far chair over and set it right against the other, lay the cutting board across their seats to cut on, and unroll the paper along both (the weights hold the ends).",
-  "With the chairs apart the broom cannot bridge them (as stated)."
- ],
- "solvable": true,
- "unsolvable_reason": "",
- "gold_plan": [
-  "(pickup cutting-board)",
-  "(moveTo far-corner)",
-  "(pickup chair-b)",
-  "(moveTo chair-a)",
-  "(putdown chair-b)",
-  "(putOn cutting-board chair-a)"
- ],
- "quality_checks": [],
- "hidden_information": [
-  "The chairs pushed together with the cutting board on them make the cutting place."
- ]
+  "id": "1092",
+  "prompt": "You are hanging posters on your wall with a long roll of wallpaper that doesn't fit on your table. You do have tongs, two dining chairs, a cutting board, a broom, weights, rubber bands, and a hamper. However, the chairs are too distant to support the broom. How can you set up a makeshift place to cut the wallpaper?",
+  "source": "claude",
+  "assumptions": [
+    "Goal cutting-place: a firm, long surface to unroll and cut the wallpaper on.",
+    "Carry the far chair over and set it right against the other, lay the cutting board across their seats to cut on, and unroll the paper along both (the weights hold the ends).",
+    "With the chairs apart the broom cannot bridge them (as stated)."
+  ],
+  "solvable": true,
+  "unsolvable_reason": "",
+  "gold_plan": [
+    "(pickup cutting-board)",
+    "(moveTo far-corner)",
+    "(pickup chair-b)",
+    "(moveTo chair-a)",
+    "(putdown chair-b)",
+    "(putOn cutting-board chair-a)"
+  ],
+  "quality_checks": [],
+  "hidden_information": [
+    "The chairs pushed together with the cutting board on them make the cutting place."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "predicates": {
+        "oracle": 30,
+        "agent": 29
+      },
+      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "oracle_search": "found",
+      "oracle_plan": [
+        "(pickup chair-a)",
+        "(moveto chair-b)",
+        "(putunder chair-a chair-b)",
+        "(moveto cutting-board)",
+        "(moveto chair-a)",
+        "(pickup chair-a)",
+        "(pickup chair-b)",
+        "(putdown chair-b)",
+        "(moveto cutting-board)",
+        "(putunder chair-a cutting-board)"
+      ],
+      "hidden_init_facts": [
+        "(cut-surface cutting-board chair-a chair-b cutting-place)",
+        "(has-property broom graspable)",
+        "(has-property broom long)",
+        "(has-property chair-a graspable)",
+        "(has-property chair-a supports-weight)",
+        "(has-property chair-b graspable)",
+        "(has-property chair-b supports-weight)",
+        "(has-property cutting-board graspable)",
+        "(has-property cutting-board large)",
+        "(has-property cutting-board rigid)",
+        "(has-property hamper graspable)",
+        "(has-property rubber-bands graspable)",
+        "(has-property tongs graspable)",
+        "(has-property wallpaper flexible)",
+        "(has-property wallpaper graspable)",
+        "(has-property wallpaper long)",
+        "(has-property weights graspable)",
+        "(has-property weights heavy)"
+      ],
+      "oracle_only_predicates": [
+        "cut-surface"
+      ]
+    }
+  }
 }

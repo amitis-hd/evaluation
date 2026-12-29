@@ -60,6 +60,20 @@ class AlreadyTried(CannotExpress):
     """The plan only repeats what did not work: this one does need another idea."""
 
 
+def hidden_steps(words: str) -> set[int]:
+    """The numbers of the plan steps in words that have a HIDDEN line with something in it."""
+    out, current = set(), None
+    for line in (words or "").splitlines():
+        m = re.match(r"^\W*(?:step\s+)?(\d+)\W*[.):]", line, re.I)
+        if m:
+            current = int(m.group(1))
+            continue
+        h = re.match(r"^\W*hidden\W*:\s*(.*)$", line, re.I)
+        if h and current is not None and h.group(1).strip().strip("*").strip():
+            out.add(current)
+    return out
+
+
 def word_steps(words: str) -> list[int]:
     """The step numbers of a plan in words ('1. Pick up the cup.')."""
     return list(dict.fromkeys(int(m) for m in re.findall(r"(?m)^\W*(?:step\s+)?(\d+)\W*[.):]", words or "", re.I)))
@@ -67,8 +81,10 @@ def word_steps(words: str) -> list[int]:
 
 class PlanTools:
     def __init__(self, model: Model, words: str, goals: set, tried: set | None = None, allow_reach: bool = True,
-                 allow_look: bool = True):
+                 allow_look: bool = True, impossible: dict | None = None):
         self.model, self.words, self.goals = model, words, goals
+        self.impossible = impossible or {}    # states recorded as impossible (a failed subgoal) -> the record
+        self.never_run: dict = {}             # steps refused because they can never run -> why
         self.tried = tried or set()           # (state, action) pairs already run; None or empty: no repeat check
         self.allow_reach, self.allow_look = allow_reach, allow_look
         self.numbers = word_steps(words)
@@ -83,6 +99,8 @@ class PlanTools:
         self.warned: set = set()              # objects already questioned
         self.lenient = False                  # accept actions that do not seem possible yet (the last answer)
         self.dropped: list[str] = []          # expected facts that are not facts of the domain
+        self.hidden_numbers = hidden_steps(words)   # plan steps with a HIDDEN line: only these get hidden effects
+        self.dropped_hidden: list[str] = []   # hidden effects given for steps without one (not tested)
         self._reset()
 
     def _reset(self):
@@ -189,10 +207,12 @@ class PlanTools:
         if not errs:
             errs = [f"it can never run: it needs {x}, which is known to be false and no action can make true"
                     for x in self.model.impossible(name, args)]
+            if errs:
+                self.never_run[f"({name} {' '.join(args)})"] = "; ".join(self.model.impossible(name, args))
         if errs:
             raise Refused(errs)
         pre, eff = self.model.step_literals(name, args)
-        self.steps.append(ActStep(name, args, pre, eff, expect=self._expect(expect), hidden=_texts(hidden)))
+        self.steps.append(ActStep(name, args, pre, eff, expect=self._expect(expect), hidden=self._hidden(step, hidden)))
 
     def reach_state(self, step, state, expect=None, hidden=None):
         e = parse_formula(str(state))
@@ -202,9 +222,19 @@ class PlanTools:
             errs = self._strangers([x for c in parts if is_literal(c) for x in literal_parts(c)[1][1:]])
             if any(is_literal(c) and lit_str(*literal_parts(c)) in self.goals for c in parts):
                 errs.append("this state is the goal itself: give the actions that bring it about")
+        if not errs:
+            text = P.to_str(e)
+            if text in self.impossible:
+                errs.append(f"this state was already found impossible: {self.impossible[text]}")
+            for c in parts:
+                pos, atom = literal_parts(c) if is_literal(c) else (False, None)
+                why = self.model.unreachable(atom) if pos else []
+                if why:
+                    errs.append(f"{P.atom_str(atom)} can never be reached: " + "; ".join(why)
+                                + ". Use a method that does not need it")
         if errs:
             raise Refused(errs)
-        self.steps.append(GoalStep(e, expect=self._expect(expect), hidden=_texts(hidden)))
+        self.steps.append(GoalStep(e, expect=self._expect(expect), hidden=self._hidden(step, hidden)))
 
     def look(self, step, object, question):                                  # noqa: A002 (the name the LLM uses)
         obj = str(object).strip().lower()
@@ -242,8 +272,11 @@ class PlanTools:
                 if not self.lenient and self.calls[self.origin[k] - 1].get("keep") is not True:
                     names = set(st.args) | {x for c in blocked for x in c.replace("(", " ").replace(")", " ").split()}
                     now = [P.atom_str(a) for a in sorted(m.changing_state()) if set(a[1:]) & names]
+                    hint = "".join(f" {c} is made true by (moveTo {c[len('(actor-at '):-1]})."
+                                   for c in blocked if c.startswith("(actor-at ") and c.count("(") == 1)
                     errs.append(f"call {self.origin[k]}: {st.call()} cannot run at that point: "
-                                f"{', '.join(blocked)} does not hold (true then: {' '.join(now) or 'nothing'}). Add the missing action before it. Only if "
+                                f"{', '.join(blocked)} does not hold (true then: {' '.join(now) or 'nothing'})."
+                                f"{hint} Add the missing action before it. Only if "
                                 "an earlier step makes it hold in a way the domain does not list, give the call "
                                 'again with "keep": true')
                 break
@@ -273,6 +306,15 @@ class PlanTools:
             out.append(f"the plan never mentions {n}. If this only prepares a step of the plan, keep the call as it "
                        "is; if it replaces something the plan names, use what the plan names")
         return out
+
+    def _hidden(self, step, hidden) -> list[str]:
+        """Hidden effects of a call, only if its step in the plan in words has a HIDDEN line: anything else (often
+        the step's own text) has nothing to test, and testing it costs LLM calls."""
+        texts = _texts(hidden)
+        if texts and not set(_numbers(step)) & self.hidden_numbers:
+            self.dropped_hidden += texts
+            return []
+        return texts
 
     def _expect(self, expect) -> list:
         out = read_expect(self.model, expect)

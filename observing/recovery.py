@@ -274,6 +274,24 @@ class GiveUp(Tool):
         return Result.ok("giving up")
 
 
+DECISIONS = ("REPAIR", "DROP_STEP", "RETHINK")
+ROLES = ("core", "support", "extra", "none")
+METHOD_STATUS = {"REPAIR": "INTERRUPTED", "DROP_STEP": "INTERRUPTED", "RETHINK": "REFUTED"}
+
+
+def decision_guidance(decision: str, core: str, explanation: str) -> str:
+    """What the next plan is told about the method, from the recovery's decision."""
+    core = core or "the step that makes the goal true"
+    if decision == "REPAIR":
+        return (f"KEEP THE METHOD (core: {core}). Repair only what failed: {explanation} "
+                "Keep the other steps that served the core; do not add new precautions.")
+    if decision == "DROP_STEP":
+        return (f"KEEP THE METHOD (core: {core}). Leave out the step that failed and every other step that "
+                "neither prepares nor is the core.")
+    return (f"THE METHOD IS REFUTED (core: {core}): {explanation} Use a different method; reconsider first any "
+            "earlier method marked INTERRUPTED.")
+
+
 def default_tools() -> list[Tool]:
     return [EditModel(), RevertEdits(), UpdateBelief(), Look(), Lesson(), Replan(), GiveUp()]
 
@@ -315,11 +333,19 @@ class RecoveryManager:
             js, _, thread = agent.llm.call_json(Function.CHOOSE_TOOLS, slots, thread)
             errs, picked = [], []
             if not isinstance(js, dict):
-                errs.append('expected one JSON object with "explanation" and "tools"')
+                errs.append('expected one JSON object with "decision", "core", "failed_step_role", "explanation" '
+                            'and "tools"')
             else:
                 why = str(js.get("explanation", "") or "").strip()
                 if not why:
                     errs.append('"explanation" is required')
+                decision = str(js.get("decision", "") or "").strip().upper().replace(" ", "_")
+                if decision not in DECISIONS:
+                    errs.append(f'"decision" must be one of {", ".join(DECISIONS)}')
+                role = str(js.get("failed_step_role", "") or "none").strip().lower()
+                if role not in ROLES:
+                    errs.append(f'"failed_step_role" must be one of {", ".join(ROLES)}')
+                core = str(js.get("core", "") or "").strip()
                 names = js.get("tools")
                 if not isinstance(names, list):
                     errs.append('"tools" must be a list of tool names (empty for none)')
@@ -336,7 +362,12 @@ class RecoveryManager:
             feedback = "Your answer was rejected:\n- " + "\n- ".join(errs)
         if chosen is None:
             return self._finish(session, report, "", [], "no valid tool choice from the LLM")
-        session.log(f"recovery: {explanation} -> {[t.name for t in chosen]}")
+        status = METHOD_STATUS[decision]
+        agent.stats["decision_" + decision.lower()] = agent.stats.get("decision_" + decision.lower(), 0) + 1
+        if session.tried and "[method:" not in session.tried[-1]:
+            session.tried[-1] += f"  [method: {status}; failed step was {role}]"
+        session.log(f"recovery: {decision} (failed step: {role}; core: {core or '?'}): {explanation} "
+                    f"-> {[t.name for t in chosen]}")
 
         ctx = Context(agent, session, report, explanation)
         for tool in chosen:
@@ -367,7 +398,17 @@ class RecoveryManager:
             ctx.results.append(f"{tool.name}: {result.message}")
             if result.status == "failed":
                 return self._finish(session, report, explanation, ctx.results, f"{tool.name} failed")
+        self._steer(session, decision_guidance(decision, core, explanation))
         return self._finish(session, report, explanation, ctx.results, "done")
+
+    @staticmethod
+    def _steer(session, line: str):
+        """Puts the decision in front of whatever the tools left for the next plan (giving up is left alone)."""
+        setup = session.next_setup or {}
+        if setup.get("give_up"):
+            return
+        g = setup.get("guidance", "")
+        session.next_setup = {**setup, "guidance": line + ("\n" + g if g else "")}
 
     def _finish(self, session, report, explanation, results, ended) -> Outcome:
         self.agent.memory.add_recovery("goal", report.summary(), explanation, list(results), ended)

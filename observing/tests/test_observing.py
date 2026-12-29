@@ -202,7 +202,8 @@ def test_reach_state_and_hidden():
     calls = [{"tool": "reach_state", "args": {"step": 1, "state": "(holding kiddie-pool)"}},
              act(2, "moveTo", "garden", hidden=["the ground is firm"]), act(3, "putdown", "kiddie-pool")]
     child = ("1. Pick up the kiddie-pool.", json.dumps([act(1, "pickup", "kiddie-pool")]))
-    r, llm = episode([(GARDEN[0], json.dumps(calls)), child])
+    words = GARDEN[0].replace("   EXPECT: at the garden.", "   EXPECT: at the garden.\n   HIDDEN: the ground is firm.")
+    r, llm = episode([(words, json.dumps(calls)), child])
     assert r["end_reason"] == "goal_reached", r["end_reason"]
     assert kinds(llm).count("DESIGN_TEST") == 1 and kinds(llm).count("DESCRIBE_OBJECTS") == 1
 
@@ -220,6 +221,115 @@ def test_expectations():
         act(2, "moveTo", "garden", expect={GOAL: True})]))])
     learn = [t for k, t in llm.prompts if k == "LEARN_FROM_MISMATCH"]
     assert learn and "rain-collected" in learn[0] and "(moveto garden)" in learn[0]    # step 1's slips are not failures
+
+
+def test_prompt_files_used_and_filled():
+    r, llm = episode([GRILL, GARDEN])
+    st = r["framework_stats"]
+    used = st["prompt_files"]
+    for name in ("DESCRIBE_OBJECTS", "DRAFT_PLAN", "MAKE_TOOL_CALLS", "CHOOSE_TOOLS"):
+        assert used[name]["file"] == "prompts/" + Function[name].value and used[name]["calls"] > 0, used
+    assert st["prompt_unfilled_slots"] == {}, st["prompt_unfilled_slots"]
+    assert not any(e.startswith("[PROMPT WARNING]") for e in st["events"])
+    assert any(e.startswith("[LLM DRAFT_PLAN] (prompts/draft_plan.txt @") for e in st["events"])
+    plan_prompt = [t for k, t in llm.prompts if k == "DRAFT_PLAN"][0]
+    assert "EVERY STEP MUST EARN ITS PLACE" in plan_prompt and "CORE:" in plan_prompt
+    assert "REPAIR" in [t for k, t in llm.prompts if k == "CHOOSE_TOOLS"][0]
+
+
+def test_decision_marks_method_and_steers():
+    grill = ("IDEA: put it on the grill.\nCORE: put the kiddie-pool on the grill.\n" + GRILL[0].split("\n", 1)[1],
+             GRILL[1])
+    keep = json.dumps({"decision": "REPAIR", "core": "put the kiddie-pool on the grill", "failed_step_role": "support",
+                       "explanation": "the robot must be at the grill first", "tools": []})
+    r, llm = episode([grill, GARDEN], CHOOSE_TOOLS=keep)
+    assert r["end_reason"] == "goal_reached", r["end_reason"]
+    second = [t for k, t in llm.prompts if k == "DRAFT_PLAN"][1]
+    assert "[method: INTERRUPTED; failed step was support]" in second, second
+    assert "core: put the kiddie-pool on the grill" in second
+    assert "KEEP THE METHOD" in second
+    assert r["framework_stats"]["decision_repair"] == 1
+
+
+def test_bad_decision_is_asked_again():
+    bad = json.dumps({"decision": "MAYBE", "explanation": "x", "tools": []})
+    good = json.dumps({"decision": "RETHINK", "core": "c", "failed_step_role": "core", "explanation": "x", "tools": []})
+    r, llm = episode([GRILL, GARDEN], CHOOSE_TOOLS=[bad, good])
+    second = [t for k, t in llm.prompts if k == "CHOOSE_TOOLS"][1]
+    assert '"decision" must be one of' in second
+    assert r["framework_stats"]["decision_rethink"] == 1
+
+
+def test_actor_at_refusal_names_the_move():
+    m = agent_model("310")
+    m.observed(("actor-at", "chair"), False)                    # as in the run: observed before the step
+    words = "IDEA: books under the chair.\nPLAN:\n1. Pick up the books.\n2. Put the books under the chair."
+    t = PlanTools(m, words, set())
+    errs = t.receive([act(1, "pickup", "books"), act(2, "putUnder", "books", "chair"),
+                      {"tool": "submit_plan", "args": {}}]) or t.run()
+    assert any("(actor-at chair) is made true by (moveTo chair)" in e for e in errs), errs
+
+
+def test_hidden_only_where_the_plan_says_hidden():
+    words = ("IDEA: x\nPLAN:\n1. Pick up the kiddie-pool.\n   EXPECT: held.\n2. Go to the garden.\n"
+             "   EXPECT: there.\n   HIDDEN: the pool is level.\n3. Set it down.\n   EXPECT: rain-collected.")
+    t = PlanTools(agent_model("1010"), words, {GOAL})
+    calls = [act(1, "pickup", "kiddie-pool", hidden=["Pick up the kiddie-pool."]),
+             act(2, "moveTo", "garden", hidden=["the pool is level."]),
+             act(3, "putdown", "kiddie-pool", expect={GOAL: True}, hidden=["Set it down."])]
+    assert not t.receive(calls) and not t.run(), t.run()
+    assert [s.hidden for s in t.steps] == [[], ["the pool is level."], []], [s.hidden for s in t.steps]
+    assert t.dropped_hidden == ["Pick up the kiddie-pool.", "Set it down."]
+
+
+def test_no_design_test_without_hidden_line():
+    calls = json.loads(GARDEN[1])
+    for c in calls:
+        if c["tool"] == "act":
+            c["args"]["hidden"] = ["restating the step"]
+    r, llm = episode([(GARDEN[0], json.dumps(calls))])
+    assert r["end_reason"] == "goal_reached"
+    assert "DESIGN_TEST" not in kinds(llm), kinds(llm)
+    assert r["framework_stats"]["hidden_dropped"] == 3
+
+
+def test_empty_test_plan_is_not_asked_again():
+    words = GARDEN[0].replace("   EXPECT: at the garden.", "   EXPECT: at the garden.\n   HIDDEN: the pool is level.")
+    calls = json.loads(GARDEN[1])
+    calls[1]["args"]["hidden"] = ["the pool is level."]
+    r, llm = episode([(words, json.dumps(calls))], DESIGN_TEST="1. Intended outcome ...\n4. No test is possible.\n\nPLAN")
+    assert r["end_reason"] == "goal_reached"
+    assert kinds(llm).count("DESIGN_TEST") == 1, kinds(llm)
+
+
+def test_impossible_subgoal_is_refused_and_recorded():
+    m = agent_model("328")
+    m.observed(("has-property", "shoebox", "supports-weight"), False)
+    t = PlanTools(m, "1. Go to the shoebox.\n2. Stand on the shoebox.", {"(achieved web-removed)"})
+    errs = t.receive([act(1, "moveTo", "shoebox"),
+                      {"tool": "reach_state", "args": {"step": 2, "state": "(standing-on shoebox)"}}]) or t.run()
+    assert errs and "can never be reached" in errs[0] and "supports-weight" in errs[0], errs
+    assert not m.unreachable(("standing-on", "lathe")) and not m.unreachable(("achieved", "web-removed"))
+
+    from types import SimpleNamespace
+    from observing.session import Agent, Session
+    texts, _ = world("328")
+    agent = Agent(FakeLLM({}), SimpleNamespace(domain_pddl=texts["agent_domain.pddl"],
+                                               problem_pddl=texts["agent_problem.pddl"]))
+    agent.model.observed(("has-property", "shoebox", "supports-weight"), False)
+    root = Session(agent, agent.model.goal)
+    child = Session(agent, ["standing-on", "shoebox"], parent=root)
+    child.tried.append("idea: climb the shoebox | steps: (climbonobject shoebox) -> refused")
+    record = agent.record_subgoal_failure(root, child)
+    assert "IMPOSSIBLE (shown" in record and "supports-weight" in record and "does not show" in record, record
+    assert "(standing-on shoebox)" in agent.impossible
+    assert any("IMPOSSIBLE" in x for x in agent.memory.relevant({"standing-on"}))
+    t = PlanTools(agent.model, "1. Stand on the shoebox.", set(), impossible=agent.impossible)
+    errs = t.receive([{"tool": "reach_state", "args": {"step": 1, "state": "(standing-on shoebox)"}}]) or t.run()
+    assert errs and "already found impossible" in " ".join(errs), errs
+    other = Session(agent, ["standing-on", "lathe"], parent=root)
+    record = agent.record_subgoal_failure(root, other)
+    assert record.startswith("subgoal (standing-on lathe): FAILED (not shown") and "(standing-on lathe)" not in agent.impossible
 
 
 if __name__ == "__main__":

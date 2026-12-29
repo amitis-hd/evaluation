@@ -26,30 +26,17 @@
   "validation": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "planner stopped (timeout); solvability confirmed by the gold plan instead"
+    ],
     "info": {
       "predicates": {
         "oracle": 30,
         "agent": 29
       },
-      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
-      "oracle_search": "found",
-      "oracle_plan": [
-        "(extendarm right-arm)",
-        "(pickup stick)",
-        "(moveto bookcase)",
-        "(moveto cat)",
-        "(hook stick cat)",
-        "(moveto laser-pointer)",
-        "(pickup laser-pointer)",
-        "(throw )",
-        "(moveto bookcase)",
-        "(moveto stool)",
-        "(retractarm right-arm)",
-        "(climbonobject stool)",
-        "(pickup cat)",
-        "(climbdown stool)"
-      ],
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
+      "oracle_search": "timeout",
+      "oracle_plan": null,
       "hidden_init_facts": [
         "(has-property backpack container)",
         "(has-property backpack graspable)",

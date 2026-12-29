@@ -33,17 +33,16 @@
         "oracle": 32,
         "agent": 29
       },
-      "planner": "fast-downward lama-first (FF heuristic + landmarks)",
+      "planner": "metric-ff -s 0 (/home/amitis/Downloads/Metric-FF-v2.1/ff)",
       "oracle_search": "found",
       "oracle_plan": [
-        "(pickup bottle)",
-        "(dab bottle tank)",
-        "(pickup coffee-filters)",
-        "(wraparound coffee-filters funnel)",
-        "(throw )",
-        "(pickup bottle)",
+        "(pickup stockings)",
+        "(moveto funnel)",
+        "(puton stockings funnel)",
         "(pickup funnel)",
+        "(pickup bottle)",
         "(moveto tank)",
+        "(dab bottle tank)",
         "(puton funnel tank)",
         "(pour bottle funnel)"
       ],

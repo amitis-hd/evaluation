@@ -258,6 +258,28 @@ class Model:
                     out.append(P.atom_str(atom))
         return out
 
+    def unreachable(self, atom: tuple) -> list[str]:
+        """Why a fact can never become true, from what the robot knows: it does not hold (known false, or not known
+        to be true), and every action of the domain that can make it true can never run. [] if that is not shown."""
+        atom = tuple(atom)
+        now = self.known_value(atom)
+        if now is True or (now is None and atom in self.belief()):
+            return []
+        reasons = [] if now is False else [f"{P.atom_str(atom)} is not known to be true now, and"]
+        for act in self.domain().actions.values():
+            for binding in _adders(act, atom):
+                if binding is None:                      # it adds the fact in a way that cannot be checked here
+                    return []
+                args = [binding[v] for v, _ in act.params]
+                why = self.impossible(act.name, args)
+                if not why:
+                    return []
+                reasons.append(f"({act.name} {' '.join(args)}) needs {', '.join(why)}, known to be false, "
+                               "and no action makes that true")
+        if len(reasons) == (0 if now is False else 1):
+            return []          # no action of the domain makes it: the domain does not say how it comes about
+        return reasons
+
     def added_predicates(self) -> set:
         """The predicates some action's effect can make true."""
         out = set()
@@ -450,6 +472,38 @@ class Model:
 
     def changed(self):
         self._domain = None
+
+
+def _adders(act, atom) -> list:
+    """How an action's effect can add atom: a binding of all its parameters for each place it does, or None for
+    a place where it may add it with arguments that are not its parameters (under forall)."""
+    params = {v for v, _ in act.params}
+    out = []
+
+    def walk(e, bound_elsewhere):
+        if not isinstance(e, list) or not e:
+            return
+        if e[0] == "and":
+            for x in e[1:]:
+                walk(x, bound_elsewhere)
+        elif e[0] == "when":
+            walk(e[2], bound_elsewhere)
+        elif e[0] == "forall":
+            walk(e[2], True)
+        elif e[0] != "not" and e[0] == atom[0] and len(e) == len(atom):
+            b = {}
+            for x, a in zip(e[1:], atom[1:]):
+                if isinstance(x, str) and x.startswith("?"):
+                    if x not in params or b.get(x, a) != a:
+                        if x not in params:
+                            out.append(None)
+                        return
+                    b[x] = a
+                elif x != a:
+                    return
+            out.append(b if set(b) == params else None)
+    walk(act.eff, False)
+    return out
 
 
 def _substitute(f, b):
