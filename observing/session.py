@@ -19,12 +19,14 @@ Continue, Observe, ...) and receives the harness's feedback.
 from __future__ import annotations
 
 import itertools
+import os
 
 from bench import pddl as P
 from bench.agent_utils import KNOWLEDGE_NOTE
 from bench.protocol import Continue, Done, GiveUp, Observation, Observe, Plan, Unsolvable
 
 from . import monitor
+from .compact import Entries, clip, facts_line, false_facts, one_line, plain
 from .llm_manager import Function, LLMManager
 from .memory import Config, WorkingMemory
 from .model import Model, conjuncts, is_literal, lit_str, literal_parts
@@ -44,8 +46,16 @@ DEFAULTS = {
     "min_calls_left": 3,           # stop before the harness's call budget runs out
     "root_until_budget": True,     # the root goal keeps recovering until the budget is spent; it stops after
                                    # goal_recoveries recoveries in a row that tried nothing in the world
+    # the model's context window (input and output together), and how much of it is kept free for the answer. Raise
+    # answer_tokens for a model that thinks before it answers. Also set by OBSERVING_CONTEXT_TOKENS and
+    # OBSERVING_ANSWER_TOKENS in the environment.
+    "context_tokens": int(os.environ.get("OBSERVING_CONTEXT_TOKENS", 8192)),
+    "answer_tokens": int(os.environ.get("OBSERVING_ANSWER_TOKENS", 2000)),
     "event_log": True,             # session events and every LLM answer, in framework_stats["events"]
 }
+
+
+ATTEMPT_TOKENS, EVENT_TOKENS = 170, 45       # the most room one attempt, one event takes in a prompt
 
 
 class Session:
@@ -92,7 +102,7 @@ class Agent:
         self.cfg = {**DEFAULTS, **(config or {})}
         self.task = task
         self.model = Model(task.domain_pddl, task.problem_pddl)
-        self.llm = LLMManager(llm, KNOWLEDGE_NOTE)
+        self.llm = LLMManager(llm, KNOWLEDGE_NOTE, self.cfg["context_tokens"], self.cfg["answer_tokens"])
         self.memory = WorkingMemory(self.model, Config(knowledge_limit=self.cfg["knowledge_limit"]))
         self.recovery = RecoveryManager(self)
         self.fb = None
@@ -101,6 +111,7 @@ class Agent:
             self.llm.events = self.events
         self.executed: list[str] = []
         self.state_history: dict[str, list[str]] = {}
+        self.checked_at: dict[str, int] = {}       # fact -> the number of the check that looked at it last
         self.affordances = ""
         self.tried_steps: set = set()     # (state, action) pairs run so far
         self.impossible: dict = {}        # subgoal states found impossible -> the record of why
@@ -181,7 +192,7 @@ class Agent:
             self.stats["blocked_by_model"] = self.stats.get("blocked_by_model", 0) + 1
             self.executed.append(f"{step.call()}: not executed (its preconditions are known to be false)")
             return False, (f"not executed: the robot knows these preconditions of {step.call()} do not hold: "
-                           + ", ".join(blocked)), False
+                           + ", ".join(plain(c) for c in blocked)), False
         step.predicted = self.model.predicted(step.name, step.args)
         step.belief_before = self.model.belief()
         step.before = {a: self.model.known_value(a) for a, _ in step.expect}
@@ -260,7 +271,7 @@ class Agent:
                 continue
             # a failure that needs recovery (s.report is set)
             if steps:
-                s.tried.append(self.method_text(s, steps) + " -> " + s.report.summary())
+                s.tried.append(self.method_text(s, steps) + " -> " + s.report.summary(brief=True))
             goal_recoveries += 1
             if s.parent is None and self.cfg["root_until_budget"]:
                 calls = self.fb.calls_left if self.fb is not None else None
@@ -338,7 +349,7 @@ class Agent:
         if gave_up:
             parts.append("Recovery's reason: " + gave_up)
         if child.tried:
-            parts.append("Methods tried: " + " || ".join(child.tried[-4:]))
+            parts.append("Methods tried: " + " || ".join(clip(one_line(x), 40, True) for x in child.tried[-4:]))
         if parent is not None:
             parts.append(f"This rules out only the ways to {P.to_str(parent.goal)} that need {goal}; it does not "
                          f"show that {P.to_str(parent.goal)} is impossible.")
@@ -356,10 +367,10 @@ class Agent:
                for p, a in step.pre]
         if executed:
             diagnosis = self.diagnose(s, step, message)
-            info = ("Diagnosis of the failure:\n" + diagnosis) if diagnosis else ""
+            info = ("Diagnosis of the failure:\n" + clip(diagnosis, 350)) if diagnosis else ""
         else:
             info = "the step was not executed: the robot knows some of its preconditions are false"
-        gather(self, s, step.call(), [message] if message else [], "step", i, info=info, expected_actual=exp)
+        gather(self, s, step.call(), [plain(message)] if message else [], "step", i, info=info, expected_actual=exp)
 
     # ================================================================================== planning
     def make_plan(self, s: Session):
@@ -370,9 +381,10 @@ class Agent:
             s.log("the goal already holds")
             return []
         self.stats["plans"] += 1
-        slots = {"goal": P.to_str(s.goal), "affordances": self.affordances, "domain": self.model.domain_pddl(),
+        slots = {"goal": P.to_str(s.goal), "affordances": self.affordance_entries(), "domain": self.model.domain_pddl(),
                  "problem": self.model.problem_pddl(s.goal), "knowledge": self.knowledge_text(s),
-                 "tried": "\n".join("- " + x for x in s.tried) or "(nothing yet)",
+                 "tried": Entries(["- " + clip(one_line(x), ATTEMPT_TOKENS, True) for x in s.tried], "(nothing yet)",
+                                  least=35, middle=True),
                  "guidance": self.guidance(s, setup), "feedback": ""}
         thread = None
         for _ in range(self.cfg["plan_attempts"]):
@@ -436,21 +448,34 @@ class Agent:
     @staticmethod
     def method_text(s: Session, steps) -> str:
         """An entry of ALREADY TRIED: the method (idea and core) and the steps that carried it out."""
-        head = f"idea: {s.idea}" if s.idea else ""
+        head = f"idea: {clip(s.idea, 45)}" if s.idea else ""
         if s.core:
-            head += f" (core: {s.core})"
+            head += f" (core: {clip(s.core, 25)})"
         plan = "; ".join(x.text() for x in steps)
         return f"{head} | steps: {plan}" if head else plan
 
-    def guidance(self, s: Session, setup) -> str:
+    def guidance(self, s: Session, setup) -> Entries:
         """What the last recovery said, and for a subgoal what it is for."""
         out = [(setup or {}).get("guidance", "")]
         if s.parent is not None:
             out.append("This is a small part of a larger goal: " + P.to_str(self.model.goal)
                        + ". Do only what this part needs.")
-        return "\n".join(x for x in out if x) or "(none)"
+        return Entries(out, drop=False)
 
-    def knowledge_text(self, s: Session) -> str:
+    def affordance_entries(self) -> Entries:
+        """The descriptions of the objects and places, one entry each: when room is short all of them get shorter,
+        none is left out."""
+        entries = []
+        for ln in self.affordances.splitlines():
+            if not ln.strip():
+                continue
+            if ln.lstrip().startswith(("- **", "* **", "**")) or not entries:
+                entries.append(ln.strip())
+            else:
+                entries[-1] += " " + ln.strip()              # a description that goes on on the next line
+        return Entries(entries, drop=False)
+
+    def knowledge_text(self, s: Session) -> Entries:
         names = set()
         for st in s.steps:
             if isinstance(st, ActStep):
@@ -459,7 +484,7 @@ class Agent:
                 names.add(a[0])
         for lit in s.goal_literals():
             names.add(lit.replace("(not ", "").strip("()").split()[0])
-        return "\n".join(self.memory.relevant(names)) or "(nothing yet)"
+        return Entries(self.memory.relevant(names), "(nothing yet)")
 
     # ================================================================================== checks
     def check(self, s: Session, i: int):
@@ -523,9 +548,12 @@ class Agent:
 
     def _record(self, key, entry):
         self.state_history.setdefault(key, []).append(entry)
+        self.checked_at[key] = self.stats["checks"]
 
     def checked_history(self) -> list[str]:
-        return [k + ": " + "; ".join(h[-6:]) for k, h in list(self.state_history.items())[-15:]]
+        """The facts checked last, each with its newest checks."""
+        return [k + ": " + "; ".join(h[-2:]) for k, h in sorted(self.state_history.items(),
+                                                                key=lambda kh: self.checked_at.get(kh[0], 0))[-8:]]
 
     def verify_goal(self, s: Session):
         """Generator: (holds, unmet). Goal literals the belief does not know are observed first."""
@@ -606,20 +634,22 @@ class Agent:
         return text.strip()
 
     # ================================================================================== the user's reasoning prompts
-    def known_facts_text(self) -> str:
-        facts = [P.atom_str(a) for a in sorted(self.model.belief())]
-        false = [P.atom_str(a) + ": false" for a in sorted(self.model.observed_false)]
-        return "\n".join(facts + false) or "(nothing)"
+    def false_facts_text(self, s: Session) -> Entries:
+        """The facts observed to be false, those of the goal first. (The true ones are in the PDDL problem.)"""
+        goal = {literal_parts(c)[1] for c in conjuncts(s.goal) if is_literal(c)}
+        false = {a for a in self.model.observed_false if a not in self.model.visible}
+        false |= {a for a in goal if self.model.known_value(a) is False}
+        lines = false_facts(false & goal) + false_facts(false - goal)
+        return Entries(lines, "(none observed)", sep=" ", drop=False)
 
-    def history_text(self, s: Session) -> str:
-        lines = ["- " + x for x in s.recent(10)] + ["- " + x for x in self.memory.relevant(set())]
-        return "\n".join(lines) or "(nothing yet)"
+    def history_text(self, s: Session) -> Entries:
+        lines = ["- " + clip(one_line(x), EVENT_TOKENS) for x in s.recent(10)]
+        return Entries(["- " + x for x in self.memory.relevant(set())] + lines, "(nothing yet)")
 
     def diagnose(self, s: Session, step: ActStep, message: str) -> str:
         """Failure Diagnosis: possible reasons and workarounds for an action that ran and failed."""
-        before = getattr(step, "belief_before", None) or self.model.belief()
-        slots = {"goal": P.to_str(s.goal), "line": step.call(), "message": message or "(nothing)",
-                 "obs": "\n".join(P.atom_str(a) for a in sorted(before)), "domain": self.model.domain_pddl(),
+        slots = {"goal": P.to_str(s.goal), "line": step.call(), "message": plain(message) or "(nothing)",
+                 "obs": self.false_facts_text(s), "domain": self.model.domain_pddl(),
                  "problem": self.model.problem_pddl(s.goal)}
         text, _ = self.llm.call(Function.DIAGNOSE_FAILURE, slots)
         return text.strip()
@@ -633,8 +663,11 @@ class Agent:
         for key, exp, act in mismatches:
             lines.append(f"EXPECTED (WRONG): {key} = {exp}")
             lines.append(f"OBSERVED (REALITY): {key} = {act}")
-        slots = {"obs": "\n".join(P.atom_str(a) for a in sorted(before)), "line": step.text(),
-                 "goal": P.to_str(s.goal), "mismatches": "\n".join(lines), "new_obs": self.known_facts_text()}
+        now = self.model.belief()
+        changes = f"became true: {facts_line(now - before) or '(nothing)'}\nstopped being true: " \
+                  f"{facts_line(before - now) or '(nothing)'}"
+        slots = {"obs": facts_line(before), "line": step.text(), "goal": P.to_str(s.goal),
+                 "mismatches": "\n".join(lines), "changes": changes, "false": self.false_facts_text(s)}
         text, _ = self.llm.call(Function.LEARN_FROM_MISMATCH, slots)
         flags, rest = set(), []
         for ln in text.strip().splitlines():
@@ -648,22 +681,26 @@ class Agent:
             about = {k.strip("()").split()[0] for k, _, _ in mismatches if k.startswith("(")}
             if isinstance(step, ActStep):
                 about.add(step.name)
-            self.memory.lesson(P.to_str(s.goal), f"after {step.text()}: " + "; ".join(l for l in lines), learned, about)
+            self.memory.lesson(P.to_str(s.goal), f"after {step.text()}: " + "; ".join(
+                f"expected {k} = {e}, observed {a}" for k, e, a in mismatches), learned, about)
         if "NON OBSERVABLE" in flags:
             s.log("observational learning marked the expectation non-observable")
         return learned, "NO REPLAN NEEDED" not in flags
 
     def goal_verification(self, s: Session) -> str:
         """Goal Verification: what part of the goal is not achieved, in the LLM's words ('' if it answers DONE)."""
-        slots = {"goal": P.to_str(s.goal), "obs": self.known_facts_text(), "history": self.history_text(s)}
+        slots = {"goal": P.to_str(s.goal), "obs": facts_line(self.model.belief()),
+                 "false": self.false_facts_text(s), "history": self.history_text(s)}
         text, _ = self.llm.call(Function.VERIFY_GOAL, slots)
-        text = text.strip()
-        return "" if text.upper().startswith("DONE") else text
+        text = one_line(text)
+        return "" if text.upper().startswith("DONE") else clip(text, 60)
 
     # ================================================================================== report
     def report_stats(self) -> dict:
         out = dict(self.stats)
         out.update(self.memory.stats)
+        out["prompt_max_tokens"] = dict(self.llm.sizes)      # the longest prompt of each kind, in estimated tokens
+        out["prompts_shortened"] = dict(self.llm.shortened)
         out.update({f"llm_{k.lower()}": v for k, v in self.llm.calls.items()})
         out["prompt_files"] = dict(self.llm.used)            # which template file each call was filled from
         out["prompt_unfilled_slots"] = dict(self.llm.unfilled)

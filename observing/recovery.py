@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 
 from bench import pddl as P
 
+from .compact import Entries, clip, one_line
 from .llm_manager import Function
 from .memory import EDIT_FORMAT
 from .model import literal_parts
@@ -49,29 +50,38 @@ class FailureReport:
     monitored: list = field(default_factory=list)
     executed: list = field(default_factory=list)
 
-    def summary(self) -> str:
-        return f"{self.failed} failed" + (f": {'; '.join(self.reasons)}" if self.reasons else "")
+    def summary(self, brief: bool = False) -> str:
+        """What failed and why; brief: only the first reason (what was seen, without the LLM's comment on it)."""
+        reasons = self.reasons[:1] if brief and self.kind == "goal" else self.reasons
+        return f"{self.failed} failed" + (f": {'; '.join(reasons)}" if reasons else "")
 
-    def render(self) -> str:
-        out = [f"Goal: {self.goal}", f"What failed: {self.failed}",
-               "Failure reasons: " + ("; ".join(self.reasons) if self.reasons else "(none given)")]
+    def render(self, brief: bool = False) -> Entries:
+        """The report for a prompt, one entry per section; sections with nothing in them are left out. brief: what
+        failed and why, the plan and the edits, without the history (for writing one tool's input)."""
+        out = [f"Goal: {self.goal}\nWhat failed: {self.failed}\nFailure reasons: "
+               + (one_line("; ".join(self.reasons)) or "(none given)") + "\nFailed step: "
+               + ("not a step of the current plan" if self.failed_step < 0 else str(self.failed_step))]
 
         def section(title, lines):
-            out.append(f"\n{title}:")
-            out.extend("- " + l for l in lines) if lines else out.append("(none)")
-        section("Expected vs. what holds now", self.expected_actual)
-        out.append("Failed step: " + ("not a step of the current plan" if self.failed_step < 0 else str(self.failed_step)))
+            if lines:
+                out.append(f"{title}:\n" + "\n".join("- " + l for l in lines))
+        if self.expected_actual != self.reasons:
+            section("Expected vs. what holds now", self.expected_actual)
         if self.info:
             out.append("Note: " + self.info)
         section("Plan", self.plan)
-        section("Recent events", self.history)
         section("Model edits made for this goal", self.edits)
         section("Reverted now (the step they were meant to fix failed again)", self.reverted_now)
-        section("Earlier recoveries of this goal", self.recoveries)
-        section("Relevant knowledge", self.knowledge)
-        section("Steps executed last, in every subgoal (oldest first)", self.executed)
-        section("Checked facts and their history (oldest first)", self.monitored)
-        return "\n".join(out)
+        if not brief:
+            section("Earlier recoveries of this goal", self.recoveries[-4:])
+            section("Relevant knowledge", self.knowledge)
+            section("Recent events", self.history)
+            section("Steps executed last, in every subgoal (oldest first)", ["; ".join(self.executed)] if self.executed else [])
+            section("Checked facts and their history (oldest first)", self.monitored)
+        return Entries(out, sep="\n\n", drop=False)
+
+
+SHOWN_ELSEWHERE = ("plan: ", "failure: ", "recovery: ", "recovery ended")       # events the report has its own section for
 
 
 def gather(agent, session, failed: str, reasons: list, kind: str, failed_step: int = -1, info: str = "",
@@ -87,7 +97,7 @@ def gather(agent, session, failed: str, reasons: list, kind: str, failed_step: i
     report = FailureReport(
         goal=P.to_str(session.goal), failed=failed, reasons=list(reasons),
         expected_actual=expected_actual or [], failed_step=failed_step, kind=kind, info=info, plan=plan,
-        history=session.recent(10), edits=[w.render() for w in mem.worlds],
+        history=[clip(one_line(h), 45) for h in session.recent(10) if not h.startswith(SHOWN_ELSEWHERE)][-6:], edits=[w.render() for w in mem.worlds],
         reverted_now=[w.render() for w in reverted], recoveries=mem.recoveries[-agent.cfg["knowledge_limit"]:],
         knowledge=mem.relevant(names), monitored=agent.checked_history(),
         executed=agent.executed[-12:])
@@ -373,8 +383,8 @@ class RecoveryManager:
         for tool in chosen:
             agent.stats["tool_" + tool.name] = agent.stats.get("tool_" + tool.name, 0) + 1
             inp_slots = {"tool": tool.name, "description": tool.description, "format": tool.input_format,
-                         "explanation": explanation, "afterwards": AFTERWARDS, "report": report.render(),
-                         "previous": "\n".join(ctx.results) or "(none)"}
+                         "explanation": clip(explanation, 200), "afterwards": AFTERWARDS, "report": report.render(brief=True),
+                         "previous": Entries(ctx.results)}
             fb, result, thread = "", None, None
             for _ in range(agent.cfg["llm_attempts"]):
                 inp_slots["feedback"] = fb
@@ -407,7 +417,7 @@ class RecoveryManager:
         setup = session.next_setup or {}
         if setup.get("give_up"):
             return
-        g = setup.get("guidance", "")
+        g = "\n".join(x for x in setup.get("guidance", "").splitlines() if x.strip() and x.strip() not in line)
         session.next_setup = {**setup, "guidance": line + ("\n" + g if g else "")}
 
     def _finish(self, session, report, explanation, results, ended) -> Outcome:
