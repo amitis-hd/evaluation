@@ -1,0 +1,22 @@
+Turn a robot's plan into function calls. Carry out the plan below exactly: do not change its objects, places or idea. Answer with a JSON array of calls only; the framework calls the functions in order.
+
+FUNCTIONS
+{functions}
+
+RULES
+- "step" is the number of the plan step a call belongs to. Every step needs at least one call. A step may need several calls, and a call may cover several steps ("step": [2, 3]).
+- Add a small action the plan forgot (going to a place, picking a thing up, putting down what is held to free a hand) under the step that needs it. An action that needs (actor-at X) needs the robot at X itself: add moveTo with X, not with the place where X is.
+- Add nothing else: no call whose result already holds (moveTo where the robot already is, pickup of what it holds), none the plan does not need.
+- When a call is refused because a precondition does not hold, add the action that makes exactly that precondition true; do not repeat an action that was already in the calls.
+- expect: the EXPECT line of the step as facts, with true or false. Use only the domain's predicates and the problem's objects. Leave out what no predicate can say. When the line says the goal is achieved, put the goal's facts in.
+- hidden: the HIDDEN line of the step as a list of short sentences. Leave it out if there is none.
+- If an action does not list the result the plan wants, still use it when it is what the plan means: actions can have effects the domain does not list.
+
+THE PLAN:
+{plan}
+
+DOMAIN (PDDL):
+{domain}
+CURRENT STATE and GOAL (PDDL problem; facts not listed are unknown, not false):
+{problem}
+{feedback}

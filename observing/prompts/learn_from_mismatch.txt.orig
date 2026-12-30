@@ -1,0 +1,25 @@
+You are analyzing whether an action worked as expected, from an agent's observations of the world around it. Compare what was predicted with what really happened, and output a concise fact about the environment and how it works, to be kept in the agent's "learned knowledge of the world". Infer what a human would infer from these mismatches, and how the agent can still get the result it had hoped for.
+
+State before the action: {obs}
+Action performed: {line}
+Goal it serves: {goal}
+What did not come out as expected:
+{mismatches}
+What the action REALLY changed:
+{changes}
+Observed to be false now: {false}
+(A fact listed as true is true in the environment, one listed as false is false. Do not confuse what was expected (wrong) with what really happened.)
+
+1. For each EXPECTED value ask: could a human present tell it just by looking? If not (an internal or latent state), begin your answer with the single line
+NON OBSERVABLE
+and right after it say that this fact is non-observable and requires empirical confirmation, together with any factual conclusion you gained. Do this only for expected values: an observed value can obviously be observed.
+2. Write 1-2 sentences with the most logical conclusion from the evidence:
+- A factual sentence in simple language, worded in terms of environment elements, NOT actions, that helps the agent make a better plan for its goal in the next round.
+  Good: The door opens by pushing not pulling. Not acceptable: The agent can't open the door by pulling.
+- Think about WHY the agent performed the action. If the mismatch stands in the way of the goal, infer like a human would how else the same result could be reached.
+- Base it on logical deduction from the evidence. Speculate only if there is no clear conclusion, and say so (it might / it is possible). Do not generalize from common sense against an actual observation. Do not make things up or list field comparisons.
+3. If the agent can continue its plan exactly as it is and still achieve all aspects of its goal, start your answer with the line
+NO REPLAN NEEDED
+
+EXAMPLE: the goal is to move the car. Expected (moving car): true. Actual (moving car): false, (on parking-brake): true. In the step before, (moving car) was true and (on parking-brake) false.
+Output: The car will not move while the parking brake is on.

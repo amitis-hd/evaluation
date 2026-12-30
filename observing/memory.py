@@ -17,12 +17,9 @@ from dataclasses import dataclass, field
 
 from bench import pddl as P
 
-from .compact import clip, one_line, plain
 from .model import ActionEdit, Model, conjuncts, literal_parts, parse_formula, to_pddl
 
 NAME = re.compile(r"[A-Za-z_][\w-]*")
-NEGATIONS = {"not", "no", "never", "cannot", "without"}
-LESSON_TOKENS, TRIGGER_TOKENS, OBSERVED_TOKENS = 130, 45, 70       # the most room one entry takes in a prompt
 
 
 @dataclass
@@ -287,44 +284,22 @@ class WorkingMemory:
 
     # -------------------------------------------------------------------- recoveries, lessons, observations
     def add_recovery(self, mode, failure, explanation, tools, outcome):
-        self.recoveries.append(f"[{mode}] {clip(one_line(failure), 50)} -> {clip(one_line(explanation), 80)}"
-                               + (f" | tools: {', '.join(str(t).split(':')[0] for t in tools)}" if tools else "")
+        self.recoveries.append(f"[{mode}] {failure} -> {explanation}" + (f" | tools: {tools}" if tools else "")
                                + f" | {outcome}")
 
     def lesson(self, goal_text: str, trigger: str, text: str, about):
-        """Saves a lesson. If it says the same as an earlier one, it takes its place and counts how often it was seen."""
-        text, times = one_line(plain(text)), 1
-        for old in self.lessons:
-            if old["goal"] == goal_text and self._same(old["text"], text):
-                times = old["times"] + 1
-                self.lessons.remove(old)
-                break
-        self.lessons.append({"goal": goal_text, "trigger": one_line(plain(trigger)), "text": text,
-                             "about": set(about), "times": times})
+        self.lessons.append({"goal": goal_text, "trigger": trigger, "text": text, "about": set(about)})
         self.stats["lessons"] += 1
-
-    def _same(self, a: str, b: str) -> bool:
-        """Whether two lessons say the same: about the same things and steps, both or neither negated, and most words
-        of the shorter one in the other."""
-        def parts(t):
-            words = set(NAME.findall(t.lower()))
-            steps = {" ".join(m.split()) for m in re.findall(r"\([^()]*\)", t.lower())
-                     if m.strip("()").split()[:1] and m.strip("()").split()[0] in self.model.base.actions}
-            return words & set(self.model.objects), steps, bool(words & NEGATIONS), {w for w in words if len(w) > 3}
-        (oa, sa, na, wa), (ob, sb, nb, wb) = parts(a), parts(b)
-        return (oa, sa, na) == (ob, sb, nb) and len(wa & wb) >= 0.7 * max(1, min(len(wa), len(wb)))
 
     def observe(self, text: str):
         if text and text.strip():
-            self.observations.append(one_line(text))
+            self.observations.append(text.strip())
 
     def relevant(self, names) -> list[str]:
         """Lines for prompts: every lesson, the newest observations, then edits (approved first, then applied, then
         reverted) that touch these names."""
-        out = [f"[lesson] {clip(l['text'], LESSON_TOKENS)}" + (f" (seen {l['times']} times)" if l["times"] > 1 else "")
-               + f" (because: {clip(l['trigger'], TRIGGER_TOKENS)})" for l in self.lessons]
-        out += ["[observed] " + clip(o, OBSERVED_TOKENS)
-                for o in self.observations[-self.config.observations_in_prompts:]]
+        out = [f"[lesson] {l['text']} (because: {l['trigger']})" for l in self.lessons]
+        out += ["[observed] " + o for o in self.observations[-self.config.observations_in_prompts:]]
         wanted = set(names)
         order = {"APPROVED": 0, "APPLIED": 1, "REVERTED": 2}
         room = max(0, self.config.knowledge_limit - len(out))

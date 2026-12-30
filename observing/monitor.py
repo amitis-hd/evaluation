@@ -24,7 +24,7 @@ class TestPlan:
 def design_test(agent, session, effect: str, after_step: str = "", mismatches: str = "") -> TestPlan | None:
     slots = {"line": after_step or "(no step yet)", "goal": P.to_str(session.goal),
              "mismatches": mismatches or f'none observed; the intended effect "{effect}" cannot be observed directly',
-             "obs": agent.false_facts_text(session), "problem": agent.model.problem_pddl(session.goal),
+             "obs": agent.known_facts_text(), "problem": agent.model.problem_pddl(session.goal),
              "domain": agent.model.domain_pddl()}
     feedback, thread = "", None
     for _ in range(agent.cfg["llm_attempts"]):

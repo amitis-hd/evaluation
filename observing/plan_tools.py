@@ -20,7 +20,6 @@ import re
 
 from bench import pddl as P
 
-from .compact import plain
 from .model import Model, conjuncts, is_literal, lit_str, literal_parts, parse_formula
 from .steps import ActStep, ContinuePlanning, GoalStep, LookStep, read_expect
 
@@ -192,7 +191,7 @@ class PlanTools:
 
     def render(self) -> str:
         import json
-        return "\n".join(f"call {i}: {json.dumps(c, separators=(',', ':'))}" for i, c in enumerate(self.calls, 1))
+        return "\n".join(f"call {i}: {json.dumps(c)}" for i, c in enumerate(self.calls, 1))
 
     # ------------------------------------------------------------------------------- the functions
     def act(self, step, action, objects=(), expect=None, hidden=None):
@@ -276,8 +275,7 @@ class PlanTools:
                     hint = "".join(f" {c} is made true by (moveTo {c[len('(actor-at '):-1]})."
                                    for c in blocked if c.startswith("(actor-at ") and c.count("(") == 1)
                     errs.append(f"call {self.origin[k]}: {st.call()} cannot run at that point: "
-                                f"{', '.join(plain(c) for c in blocked)} does not hold "
-                                f"(true then: {' '.join(now) or 'nothing'})."
+                                f"{', '.join(blocked)} does not hold (true then: {' '.join(now) or 'nothing'})."
                                 f"{hint} Add the missing action before it. Only if "
                                 "an earlier step makes it hold in a way the domain does not list, give the call "
                                 'again with "keep": true')

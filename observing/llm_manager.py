@@ -8,10 +8,6 @@ PDDL domain and problem, as the user message. The scenario is never given in nat
 retry: when the feedback slot is not empty and thread names an earlier answer, that answer is put in front of the
 feedback, so the LLM sees what it is correcting.
 
-Every prompt is made to fit the model's context window (context_tokens, input and output together, less answer_tokens
-kept free for the answer). Slots given as compact.Entries are shortened, the long ones first; the domain,
-the current state, the goal and the instructions never are. What was shortened is in the event log.
-
 Reasoning models (e.g. Qwen3) may put their thinking in the answer: everything up to the last </think> is cut.
 """
 from __future__ import annotations
@@ -22,8 +18,6 @@ import re
 import uuid
 from enum import Enum
 from pathlib import Path
-
-from .compact import Entries, clip, count
 
 PROMPTS = Path(__file__).parent / "prompts"
 SLOT = re.compile(r"\{([a-z_]+)\}")        # a {slot} placeholder (JSON examples such as {"tool": ...} do not match)
@@ -42,20 +36,10 @@ class Function(Enum):
     VERIFY_GOAL = "verify_goal.txt"                    # Goal Verification
 
 
-TOO_LONG = re.compile(r"context.{0,20}(length|window|size)|maximum context|too long|too many tokens|"
-                      r"reduce the length|exceed\w* .{0,40}(token|context)", re.I)
-OVERHEAD = 40            # tokens the chat format adds around the messages
-PREVIOUS = 500           # tokens of the previous answer shown on a retry
-
-
 class LLMManager:
-    def __init__(self, llm, background: str = "", context_tokens: int = 8192, answer_tokens: int = 2000):
+    def __init__(self, llm, background: str = ""):
         self.llm = llm
         self.background = background
-        self.limit = context_tokens - answer_tokens - OVERHEAD - count(background)       # for the filled template
-        self.scale = 1.0                    # real tokens per counted token, corrected from what the LLM reports
-        self.sizes: dict[str, int] = {}     # function -> its longest prompt so far, in (estimated) tokens
-        self.shortened: dict[str, int] = {}
         self.templates: dict[Function, str] = {}
         self.answers: dict[str, str] = {}
         self.calls: dict[str, int] = {}
@@ -83,35 +67,22 @@ class LLMManager:
         """(answer text, thread id)."""
         slots = dict(slots)
         prev = self.answers.get(thread) if thread else None
-        if slots.get("feedback"):
-            before = "Your previous answer was:\n" + clip(prev, PREVIOUS, True) if prev is not None else ""
-            slots["feedback"] = Entries([before, slots["feedback"]], sep="\n\n", middle=True, drop=False)
+        if prev is not None and slots.get("feedback"):
+            slots["feedback"] = "Your previous answer was:\n" + prev + "\n\n" + slots["feedback"]
         template = self.template(f)
-        prompt = self.fit(f, template, slots, self.limit)
+        prompt = self.fill(template, slots)
         missing = sorted(set(SLOT.findall(template)) - set(slots))
         if missing:                       # a placeholder the code does not fill would reach the LLM as "{name}"
             self.unfilled[f.name] = missing
             if self.events is not None:
                 self.events.append(f"[PROMPT WARNING] {f.value}: no value for {', '.join('{' + m + '}' for m in missing)}")
         self.used[f.name]["calls"] += 1
+        messages = []
+        if self.background:
+            messages.append({"role": "system", "content": self.background})
+        messages.append({"role": "user", "content": prompt})
         self.calls[f.name] = self.calls.get(f.name, 0) + 1
-        limit = self.limit
-        for attempt in range(4):
-            before = (getattr(self.llm, "calls", None), getattr(self.llm, "prompt_tokens", None))
-            messages = [{"role": "system", "content": self.background}] if self.background else []
-            messages.append({"role": "user", "content": prompt})
-            try:
-                text = self.llm.chat(messages) or ""
-                break
-            except Exception as e:
-                if attempt == 3 or not TOO_LONG.search(str(e)):
-                    raise
-                limit = int(min(limit, self.size(prompt)) * 0.8)        # the model counts more than we do: shorter
-                if self.events is not None:
-                    self.events.append(f"[PROMPT TOO LONG] {f.name}: asked again with at most {limit} tokens")
-                prompt = self.fit(f, template, slots, limit)
-        self._calibrate(before, count(self.background) + count(prompt))
-        self.sizes[f.name] = max(self.sizes.get(f.name, 0), self.size(prompt) + count(self.background))
+        text = self.llm.chat(messages) or ""
         end = text.rfind("</think>")
         if end >= 0:
             text = text[end + len("</think>"):]
@@ -122,46 +93,6 @@ class LLMManager:
             u = self.used[f.name]
             self.events.append(f"[LLM {f.name}] ({u['file']} @{u['sha256']}) {text}")
         return text, tid
-
-    def size(self, text: str) -> int:
-        return int(count(text) * self.scale)
-
-    def fit(self, f: Function, template: str, slots: dict, limit: int) -> str:
-        """The filled template in at most limit tokens. If it is longer, the slots that may be shortened share the room
-        that the rest leaves: short ones stay whole, the long ones get equal parts."""
-        full = self.fill(template, slots)
-        if self.size(full) <= limit:
-            return full
-        flexible = {k: v for k, v in slots.items() if isinstance(v, Entries) and "{" + k + "}" in template}
-        room = limit - self.size(self.fill(template, {**slots, **{k: "" for k in flexible}}))
-        prompt, cut = full, {}
-        for _ in range(4):
-            left, cut = max(room, 0), {}
-            for i, (n, k) in enumerate(sorted((self.size(str(v)), k) for k, v in flexible.items())):
-                share = max(30, left // (len(flexible) - i))
-                if n > share:
-                    cut[k] = flexible[k].cut(int(share / self.scale))
-                left -= min(n, share)
-            prompt = self.fill(template, {**slots, **cut})
-            over = self.size(prompt) - limit
-            if over <= 0 or not cut:
-                break
-            room -= over + 5                    # the cut entries came out a little longer than their share
-        self.shortened[f.name] = self.shortened.get(f.name, 0) + 1
-        if self.events is not None:
-            self.events.append(f"[PROMPT SHORTENED] {f.name}: about {self.size(prompt)} of {limit} tokens; " + (", ".join(
-                f"{k} {self.size(str(slots[k]))} -> {self.size(str(v))}" for k, v in cut.items()) or "nothing to shorten"))
-        return prompt
-
-    def _calibrate(self, before, counted: int):
-        """Corrects the count with the number of prompt tokens the LLM reported for this call, if it did (it only
-        ever makes prompts shorter)."""
-        calls, tokens = before
-        if calls is None or tokens is None or self.llm.calls != calls + 1:
-            return
-        real = self.llm.prompt_tokens - tokens
-        if real > 0:
-            self.scale = min(2.0, max(self.scale, real / counted))
 
     def call_json(self, f: Function, slots: dict, thread: str | None = None):
         """(parsed JSON or None, raw text, thread id)."""

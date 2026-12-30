@@ -15,8 +15,6 @@ from dataclasses import dataclass, field
 
 from bench import pddl as P
 
-from . import compact
-
 # --------------------------------------------------------------------------------------------- literals
 
 
@@ -133,7 +131,6 @@ class Model:
         self.objects.update(self.problem0.objects)
         self.descriptions = _descriptions(domain_text)
         self.header = _header(domain_text)
-        self.names = {n.lower(): n for n in re.findall(r"\(:action\s+([^\s)]+)", domain_text, re.I)}
         self.edits: dict[str, ActionEdit] = {}
         self.visible: frozenset = frozenset(self.problem0.init)
         self.asserted: set = set()
@@ -142,7 +139,6 @@ class Model:
         self.revealed: set = set()
         self.revealed_objects: set = set()
         self._domain = None
-        self._domain_text = None             # (domain, its text for prompts)
 
     # -------------------------------------------------------------------- state
     def update_visible(self, problem_text: str):
@@ -352,16 +348,26 @@ class Model:
         return P.World(self.domain(), prob)
 
     def domain_pddl(self) -> str:
-        """The whole domain as the robot models it now, in few tokens (for prompts)."""
+        """The domain as the robot models it now, each action under its description (for prompts)."""
+        if not self.edits:
+            return self.domain_text0
         d = self.domain()
-        if self._domain_text is None or self._domain_text[0] is not d:
-            self._domain_text = (d, compact.domain_text(d, self.header, self.names, self.descriptions))
-        return self._domain_text[1]
+        parts = [self.header]
+        for act in d.actions.values():
+            if act.name in self.descriptions:
+                parts.append(f"  ; {self.descriptions[act.name]}")
+            params = " ".join(f"{v} - {t}" for v, t in act.params)
+            pre = P.to_str(act.pre) if act.pre else "()"
+            eff = P.to_str(act.eff) if act.eff else "()"
+            parts.append(f"  (:action {act.name}\n    :parameters ({params})\n    :precondition {pre}\n"
+                         f"    :effect {eff})\n")
+        return "\n".join(parts) + ")\n"
 
     def problem_pddl(self, goal=None) -> str:
         """The problem as the robot believes it now (for prompts)."""
-        return compact.problem_text(self.problem0.name, self.problem0.domain_name, self.problem0.objects,
-                                    self.belief(), self.goal if goal is None else goal)
+        g = self.goal if goal is None else goal
+        return P.write_problem(self.problem0.name, self.problem0.domain_name, self.problem0.objects,
+                               self.belief(), g)
 
     # -------------------------------------------------------------------- vocabulary checks
     def check_atom(self, atom: tuple, variables: dict | None = None) -> list[str]:
@@ -524,17 +530,20 @@ def _bound_literals(f, b) -> list:
 
 
 def _descriptions(text: str) -> dict:
-    """The comment lines right above each '(:action name' line, joined."""
-    out, lines = {}, []
+    """'; "?actor moves to ..."' comments right above '(:action name' lines."""
+    out, last = {}, None
     for line in text.splitlines():
         s = line.strip()
-        m = re.match(r"\(:action\s+([^\s)]+)", s, re.I)
         if s.startswith(";"):
-            lines.append(s.lstrip(";").strip())
-        else:
-            if m and lines:
-                out[m.group(1).lower()] = " ".join(" ".join(lines).replace("?actor ", "").replace('"', "").split())
-            lines = []
+            last = s.lstrip(";").strip()
+            continue
+        m = re.match(r"\(:action\s+([^\s)]+)", s, re.I)
+        if m and last:
+            out[m.group(1).lower()] = last
+        if s:
+            last = None if not m else last
+            if m:
+                last = None
     return out
 
 

@@ -1,0 +1,9 @@
+You were given a goal {goal} and now have come to the end of your plan. Your job is to assess if ALL ASPECTS OF THIS GOAL have been achieved or proven to be impossible. Check your current observations for all observable effects, and your history for evidence that the non-observable effects of ALL ELEMENTS of the goal were checked and confirmed.
+
+True now: {obs}
+Observed to be false: {false}
+
+History:
+{history}
+
+If a part of the goal has not been achieved or confirmed, say which part and why, in one or two sentences. Otherwise, return DONE (all caps).
