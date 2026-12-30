@@ -1,5 +1,6 @@
 """Checks of the framework that need no LLM: its pieces, and whole episodes in the real harness with a scripted LLM.
 Run from the benchmark folder:  python -m observing.tests.test_observing"""
+import itertools
 import json
 import sys
 from pathlib import Path
@@ -7,10 +8,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from bench import pddl as P                                                  # noqa: E402
 from bench.agent_utils import task_text                                      # noqa: E402
 from bench.harness import Episode                                            # noqa: E402
 from bench.protocol import Task                                              # noqa: E402
 from frameworks.observing import Framework                                   # noqa: E402
+from observing import compact as C                                            # noqa: E402
 from observing.llm_manager import PROMPTS, Function                          # noqa: E402
 from observing.model import Model                                            # noqa: E402
 from observing.plan_tools import CannotExpress, PlanTools, word_steps        # noqa: E402
@@ -233,7 +236,7 @@ def test_prompt_files_used_and_filled():
     assert not any(e.startswith("[PROMPT WARNING]") for e in st["events"])
     assert any(e.startswith("[LLM DRAFT_PLAN] (prompts/draft_plan.txt @") for e in st["events"])
     plan_prompt = [t for k, t in llm.prompts if k == "DRAFT_PLAN"][0]
-    assert "EVERY STEP MUST EARN ITS PLACE" in plan_prompt and "CORE:" in plan_prompt
+    assert "RULES FOR THE PLAN" in plan_prompt and "CORE:" in plan_prompt
     assert "REPAIR" in [t for k, t in llm.prompts if k == "CHOOSE_TOOLS"][0]
 
 
@@ -330,6 +333,157 @@ def test_impossible_subgoal_is_refused_and_recorded():
     other = Session(agent, ["standing-on", "lathe"], parent=root)
     record = agent.record_subgoal_failure(root, other)
     assert record.startswith("subgoal (standing-on lathe): FAILED (not shown") and "(standing-on lathe)" not in agent.impossible
+
+
+def _normal(e):
+    """A formula with nothing that only depends on how it is written: nested and/or flat, parts in order."""
+    if not isinstance(e, list) or not e:
+        return e
+    if e[0] in ("forall", "exists"):
+        def put(x, names):
+            return [put(y, names) for y in x] if isinstance(x, list) else names.get(x, x)
+        forms = []                                       # whatever the variables are called and listed in what order
+        for order in itertools.permutations(C._pairs(e[1])):
+            names = {v: f"?{i}{t}" for i, (v, t) in enumerate(order)}
+            forms.append([e[0], sorted(names.values()), _normal(put(e[2], names))])
+        return min(forms, key=str)
+    e = [_normal(x) for x in e]
+    if e[0] in ("and", "or"):
+        parts = []
+        for x in e[1:]:
+            parts += x[1:] if isinstance(x, list) and x and x[0] == e[0] else [x]
+        return [e[0]] + sorted(parts, key=str) if len(parts) > 1 else parts[0]
+    return e
+
+
+def _written_out(e, preds, default):
+    """Undoes the shorthand of compact.domain_text."""
+    if not isinstance(e, list) or not e:
+        return e
+    if e[0] == "frees-hand":
+        return C.FREED_ALL if e[1] == "*" else C._put(C.FREED, e[1])
+    if e[0] == "and":
+        parts = []
+        for x in e[1:]:
+            pair = next((p for p in C.PAIRS if isinstance(x, list) and x[0] == p[0]), None)
+            parts += [C._put(pair[1], x[1]), C._put(pair[2], x[1])] if pair else [x]
+        e = ["and"] + parts
+    if e[0] == "not" and "*" in e[1]:
+        atom, types, vs = list(e[1]), [t for _, t in preds[e[1][0]]], []
+        for i, x in enumerate(atom[1:]):
+            if x == "*":
+                atom[i + 1] = f"?s{i}"
+                vs += [f"?s{i}", "-", types[i]]
+        return ["forall", vs, ["when", atom, ["not", atom]]]
+    if e[0] in ("forall", "exists"):
+        vs = [x for v, t in C._pairs(e[1]) for x in (v, "-", t or default)]
+        return [e[0], vs, _written_out(e[2], preds, default)]
+    return [_written_out(x, preds, default) for x in e]
+
+
+def test_short_domain_says_the_same():
+    m = agent_model("1010")
+    text, d = m.domain_pddl(), m.domain()
+    assert C.count(text) < 0.8 * C.count(m.domain_text0)
+    assert "physobj" in text.split("How to read it: ")[1].split(".")[0]
+    e = P.parse_sexpr("\n".join(ln.split(" ; ")[0] for ln in text.splitlines() if not ln.startswith(";")))
+    acts = {x[1]: x for x in e if isinstance(x, list) and x[0] == ":action"}
+    assert set(acts) == set(d.actions)
+    for name, act in d.actions.items():
+        part = dict(zip(acts[name][2::2], acts[name][3::2]))
+        params = [(v, t or "physobj") for v, t in C._pairs(part[":parameters"])]
+        assert params == [tuple(x) for x in act.params], name
+        for key, was in ((":precondition", act.pre), (":effect", act.eff)):
+            now = C.expand(_written_out(part[key], d.predicates, "physobj")) if key in part else None
+            if key == ":precondition" and len(params) > 1:           # said once for all actions
+                now = ["and", now] + [c for c in C._apart(act)]
+            assert _normal(now) == _normal(was), f"{name} {key}\n{now}\n{was}"
+    for p in d.predicates:
+        assert f"({p}" in text, p
+    for o in d.constants:
+        assert o in text, o
+
+
+def test_conditions_in_plain_words():
+    long = ("(or (actor-at hose) (exists (?e - entity) (and (actor-at ?e) (placed-at hose ?e))) "
+            "(exists (?b - physobj) (and (actor-at ?b) (on hose ?b))))")
+    text = C.plain(f"not met: {long}. Next.")
+    assert "the robot is at hose or at the place where hose lies" in text and text.endswith(". Next."), text
+    assert "(on hose ?b)" in text and C.plain("no (holding cup)") == "no (holding cup)"
+
+
+def test_entries_share_the_room():
+    e = C.Entries(["short"] + ["- **thing%d**: " % i + "word " * 200 for i in range(8)], drop=False)
+    cut = str(e.cut(300))
+    assert C.count(cut) < 360 and all(f"thing{i}" in cut for i in range(8)) and "short" in cut
+    old = str(C.Entries([f"attempt {i} " + "x y z " * 30 for i in range(30)]).cut(200))
+    assert "older left out" in old and "attempt 29" in old and "attempt 0 " not in old and C.count(old) < 260
+
+
+def test_prompts_fit_the_window():
+    """Long answers and many failures: every prompt leaves room for the answer, and nothing essential is cut."""
+    long = "It is a long description with many words that says little of use. " * 60
+    things = [o for o, t in agent_model("1010").problem0.objects.items() if t != "goal"]
+    r, llm = episode([GRILL], DESCRIBE_OBJECTS="\n".join(f"- **{o}**: {long}" for o in things),
+                     VERIFY_GOAL=long, LEARN_FROM_MISMATCH=long, DIAGNOSE_FAILURE=long,
+                     CHOOSE_TOOLS=json.dumps({"decision": "RETHINK", "core": long, "failed_step_role": "core",
+                                              "explanation": long, "tools": ["lesson", "replan"]}),
+                     TOOL_INPUT=json.dumps({"text": long, "guidance": long, "about": []}))
+    assert r["error"] is None, r["error"]
+    for kind, text in llm.prompts:
+        assert C.count(text) <= 8192 - 2000, (kind, C.count(text))
+        if kind == "DRAFT_PLAN":
+            assert all(f"**{o}**" in text for o in things) and "(goal (achieved" in text.replace(":", "")
+            assert text.count("(:action ") == len(agent_model("1010").domain().actions)
+
+
+def test_too_long_for_the_model_is_asked_again_shorter():
+    class Small(FakeLLM):
+        refused = 0
+
+        def chat(self, messages, json_mode=False):
+            if sum(C.count(m["content"]) for m in messages) > 5400:
+                self.refused += 1
+                raise RuntimeError("This model's maximum context length is 8193 tokens. However, you requested 9000")
+            return super().chat(messages)
+    from observing.llm_manager import LLMManager
+    llm = Small({"DRAFT_PLAN": "ok"})
+    slots = {"domain": "d " * 3000, "affordances": C.Entries(["- **a**: " + "word " * 4000], drop=False)}
+    text, _ = LLMManager(llm).call(Function.DRAFT_PLAN, slots)
+    assert text == "ok" and llm.refused >= 1
+
+
+def test_same_lesson_is_kept_once():
+    from observing.memory import WorkingMemory
+    mem = WorkingMemory(agent_model("1010"))
+    for t in ("Using the grill is not sufficient to collect rain; some additional condition is missing.",
+              "Using the grill is not sufficient to collect the rain, some other additional condition is needed.",
+              "The kiddie-pool is not sufficient to collect rain; some additional condition is missing.",
+              "(pickup grill) can never run: it is not graspable.", "(pickup shears) can never run: it is not graspable."):
+        mem.lesson("g", "t", t, [])
+    assert [x["times"] for x in mem.lessons] == [2, 1, 1, 1], mem.lessons
+
+
+
+def test_shorter_domain_and_problem():
+    m = agent_model("333")
+    d = m.domain_pddl()
+    for x in ("(takes-hand ?o)", "(actor-follows ?o)", "(frees-hand *)", "; go to a place or to an object"):
+        assert x in d, x
+    for x in ('"near ?o" means', "A tool assembly", "it can have others", "; moveTo: "):
+        assert x not in d, x
+    p = m.problem_pddl()
+    assert p.startswith(C.GROUPED) and "(placed-at {bowl, cards," in p and "(placed-at bracket curtain-rod)" in p, p
+    assert C.grouped_line([("free", "left-hand"), ("free", "right-hand")]) == "(free left-hand) (free right-hand)"
+
+
+def test_lesson_cause_said_once():
+    from observing.memory import WorkingMemory
+    mem = WorkingMemory(agent_model("1010"))
+    mem.lesson("(achieved g)", "(pickup cup) failed: too far", "cups must be near", [])
+    assert "(because: (pickup cup) failed: too far)" in mem.relevant(set())[0]
+    shown = ["- idea: x | steps: (pickup cup) -> (pickup cup) failed: too far  [method: INTERRUPTED]"]
+    assert mem.relevant(set(), shown)[0] == "[lesson] cups must be near", mem.relevant(set(), shown)
 
 
 if __name__ == "__main__":

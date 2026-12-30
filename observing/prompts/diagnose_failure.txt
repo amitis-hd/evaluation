@@ -1,67 +1,26 @@
-You are a diagnostic expert helping a robot agent understand why an action failed. The robot has successfully executed all previous actions in its plan without any issues.
-Context:
-While executing the plan to achieve {goal}, the action {line} failed when performed at world state:
-{obs}
+You are a diagnostic expert helping a robot agent understand why an action failed. All previous actions of its plan worked.
+
+While executing the plan to achieve {goal}, the action {line} failed.
 The world reported: {message}
-CRITICAL: The robot's execution was PERFECT. The agent successfully performed the action exactly as intended. The plan was the issue. 
-The robot is aware of all the object in its world. It might be missing knowledge about their properties.
+CRITICAL: The robot's execution was PERFECT. It performed the action exactly as intended. The plan was the issue. The robot is aware of all the objects in its world. It might be missing knowledge about their properties.
 
+Current state (PDDL problem; facts not listed are unknown, not false):
+{problem}
+Observed to be false: {obs}
+Actions (PDDL domain):
+{domain}
+Your task: at most 4 possible reasons for the failure, each with a workaround plan, most likely first. Think systematically and creatively about:
+- Hidden object states: must the object be activated, prepared, configured or handled differently first? Does it depend on another object?
+- Environmental prerequisites: must something be moved, activated or arranged first? Is a sequence of actions needed rather than a single one?
+- Alternative methods: what completely different approach reaches the same goal? Could the object be manipulated through other objects, or other objects serve as tools? What would a human do?
+- Exploration: which place or object should be inspected, and which interaction could reveal a hidden feature or state?
 
-Your Task:
-Generate a list of possible failure reasons (atmost 4) and corresponding workaround plans, ordered by likelyhood. Think systematically and creatively about all possibilities.
-
-Think creatively about:
-
-Hidden Object States:
-
-Could the target object be require activation or alternatice manipulation?
-Are there hidden switches, buttons, or mechanisms on the object itself?
-Could the object need to be prepared or configured differently?
-Are there dependencies on other objects that must be satisfied first?
-
-Environmental Prerequisites:
-
-What preparation steps might be needed that aren't obvious?
-Could other objects need to be moved, activated, or arranged first?
-Are there sequences of actions required rather than single actions?
-Could environmental conditions need to be changed?
-
-Alternative Interaction Methods:
-
-What completely different approaches could achieve the same goal?
-Could the object be manipulated indirectly through other objects?
-Are there creative ways to use available objects as tools?
-What would a human do if the obvious approach didn't work?
-
-Systematic Exploration Strategies:
-
-How can the agent search the environment for missing pieces?
-What locations should be investigated for relevant objects?
-How can existing objects be inspected more thoroughly?
-What interactions could reveal hidden features or states?
-
-
-If the most probable cause is environmental failure with no viable workaround, respond with:
+If the most probable cause is environmental failure with no viable workaround, answer:
 FAILURE TO DIAGNOSE
 The reason why [specific explanation]
 
+Otherwise one line per reason, at most 60 words each, every workaround step mapped to an action of the domain:
+Reason 1: [most likely cause] Workaround subplan: [first step]; [second step]; [...]
+Reason 2: ...
 
-Available Resources
-
-Actions (PDDL domain): {domain}
-Current Belief State (PDDL problem; facts not listed are unknown, not false): {problem}
-
-Output Format
-Reason 1: [Most likely cause - typically environmental or interaction-related]
-Workaround subplan:
-[First action step in natural language, mapped to a domain action]
-[Second action step in natural language, mapped to a domain action]
-[Continue with all necessary steps...]
-Reason 2: [Second most likely cause]
-Workaround subplan:
-[Action steps...]
-[Continue for all reasons, ordered by likelihood, separated by blank lines]
-
-IMPORTANT: each reason and its workaround must stay on one line in the output for later processing
-
-Remember: The robot executed perfectly - DO NOT suggest repositioning, sensor recalibration, or re-executing the same action. Instead, think creatively about what's missing from the environment, what objects need to be found or created, what alternative approaches could work, and how to systematically explore and discover what's needed.
+Do NOT suggest repositioning, sensor recalibration, or re-executing the same action.
