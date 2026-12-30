@@ -210,20 +210,7 @@ class Model:
         if op == "imply":
             return self.value3(["or", ["not", f[1]], f[2]], b, unknown)
         if op in ("exists", "forall"):
-            w = getattr(self, "_w3", None) or self.world()
-            params, pending, vs, i = [], [], f[1], 0
-            while i < len(vs):
-                if vs[i] == "-" and i + 1 < len(vs):
-                    params += [(v, vs[i + 1]) for v in pending]
-                    pending, i = [], i + 2
-                else:
-                    pending.append(vs[i])
-                    i += 1
-            params += [(v, "object") for v in pending]
-            combos = [dict(b)]
-            for v, t in params:
-                combos = [{**c, v: o} for c in combos for o in w.objects_of(t)]
-            vals = [self.value3(f[2], c, unknown) for c in combos]
+            vals = [self.value3(f[2], c, unknown) for c in self._bindings(f, b)]
             if op == "exists":
                 return True if True in vals else (None if None in vals else False)
             return False if False in vals else (None if None in vals else True)
@@ -234,6 +221,52 @@ class Model:
         if v is None and unknown is not None:
             unknown.add(atom)
         return v
+
+    def _bindings(self, f, b) -> list[dict]:
+        """The bindings an (exists/forall (vars) body) ranges over, each extending b."""
+        w = getattr(self, "_w3", None) or self.world()
+        params, pending, vs, i = [], [], f[1], 0
+        while i < len(vs):
+            if vs[i] == "-" and i + 1 < len(vs):
+                params += [(v, vs[i + 1]) for v in pending]
+                pending, i = [], i + 2
+            else:
+                pending.append(vs[i])
+                i += 1
+        params += [(v, "object") for v in pending]
+        combos = [dict(b)]
+        for v, t in params:
+            combos = [{**c, v: o} for c in combos for o in w.objects_of(t)]
+        return combos
+
+    def needed3(self, f, b=None) -> tuple:
+        """(value3 of f, the unknown facts worth observing to settle it). Facts that cannot change the value are left
+        out (a part of an and that is already false makes the others moot); of the ways an or / exists could still be
+        true, only the one that needs the fewest facts observed is taken."""
+        b = b or {}
+        if not isinstance(f, list) or not f:
+            return True, set()
+        op = f[0]
+        if op == "imply":
+            return self.needed3(["or", ["not", f[1]], f[2]], b)
+        if op == "not":
+            v, s = self.needed3(f[1], b)
+            return (None if v is None else not v), s
+        if op in ("and", "or", "exists", "forall"):
+            parts = [self.needed3(x, b) for x in f[1:]] if op in ("and", "or") else \
+                [self.needed3(f[2], c) for c in self._bindings(f, b)]
+            settles = False if op in ("and", "forall") else True        # one part with this value settles it
+            if any(v is settles for v, _ in parts):
+                return settles, set()
+            open_ = [s for v, s in parts if v is None]
+            if not open_:
+                return not settles, set()
+            return None, (set().union(*open_) if settles is False else min(open_, key=len))
+        if op == "=":
+            return b.get(f[1], f[1]) == b.get(f[2], f[2]), set()
+        atom = tuple(b.get(x, x) for x in f)
+        v = self.known_value(atom)
+        return v, ({atom} if v is None else set())
 
     def blocked_by(self, name: str, args: list[str]) -> list[str]:
         """The preconditions of a step the robot knows to be false ([] if it may run: they hold, or depend on what
@@ -303,7 +336,8 @@ class Model:
         return out
 
     def unknown_in_precondition(self, name: str, args: list[str]) -> set:
-        """The facts not known that the step's unmet preconditions (by closed-world belief) depend on."""
+        """The facts not known that the step's unmet preconditions (by closed-world belief) depend on: for each, those
+        of the way it could hold that needs the fewest observed (needed3)."""
         act = self.domain().actions.get(name)
         if act is None:
             return set()
@@ -312,7 +346,7 @@ class Model:
         out = set()
         for c in conjuncts(act.pre):
             if not self._w3.holds(c, self.belief(), b):
-                self.value3(c, b, out)
+                out |= self.needed3(c, b)[1]
         return out
 
     def ground_precondition(self, name: str, args: list[str]):

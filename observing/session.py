@@ -52,7 +52,8 @@ DEFAULTS = {
     # OBSERVING_ANSWER_TOKENS in the environment.
     "context_tokens": int(os.environ.get("OBSERVING_CONTEXT_TOKENS", 8192)),
     "answer_tokens": int(os.environ.get("OBSERVING_ANSWER_TOKENS", 2000)),
-    "min_answer_tokens": 600,        # turning a plan into calls is not asked if the prompt leaves less for the answer
+    "min_answer_tokens": 600,
+    "precondition_rounds": 2,        # observations asked before a step whose preconditions depend on facts not known        # turning a plan into calls is not asked if the prompt leaves less for the answer
     "event_log": True,             # session events and every LLM answer, in framework_stats["events"]
 }
 
@@ -178,14 +179,21 @@ class Agent:
         """Generator: runs an action. Its preconditions are checked against belief first: facts never seen are
         observed (a call, not a step); a step known not to be able to run is not executed, and is skipped if what it
         would do already holds. Returns (ok, message, executed)."""
+        if step.name == "moveto" and step.args and self.model.known_value(("actor-at", step.args[0])) is True \
+                and self._changes_nothing(step):
+            s.log(f"{step.call()} skipped: the robot is there already")      # 4: a move that changes nothing
+            self.tried_steps.add((self.model.changing_state(), step.call()))     # it counts as tried from here
+            return True, "already holds", False
         blocked = self.model.blocked_by(step.name, step.args)
-        if not blocked:
-            unknown = self.model.unknown_in_precondition(step.name, step.args)
-            if unknown:
-                # it may fail on facts the robot has never seen: asking costs a call, a failed step a step and a call
-                yield from self.observe(sorted(P.atom_str(a) for a in unknown)[:40],
-                                        f"before {step.call()}: are its preconditions met?")
-                blocked = self.model.blocked_by(step.name, step.args)
+        for _ in range(self.cfg["precondition_rounds"]):
+            unknown = [] if blocked else self.model.unknown_in_precondition(step.name, step.args)
+            if not unknown:
+                break
+            # it may fail on facts the robot has never seen: asking costs a call, a failed step a step and a call.
+            # Each round asks what settles the cheapest way the preconditions could hold.
+            yield from self.observe(sorted(P.atom_str(a) for a in unknown)[:40],
+                                    f"before {step.call()}: are its preconditions met?")
+            blocked = self.model.blocked_by(step.name, step.args)
         if blocked:
             add, _ = self._effects(step)
             if add and all(a in self.model.belief() for a in add):
@@ -201,6 +209,14 @@ class Agent:
         self.tried_steps.add((self.model.changing_state(), step.call()))
         fb = yield from self.act(step, ahead, note)
         return fb.success, fb.message or "", True
+
+    def _changes_nothing(self, step: ActStep) -> bool:
+        """Whether the model predicts that the step changes no fact."""
+        pred = self.model.predicted(step.name, step.args)
+        if pred is None:
+            return False
+        belief = self.model.belief()
+        return pred[0] <= belief and not (pred[1] & belief)
 
     def _effects(self, step: ActStep):
         pred = self.model.predicted(step.name, step.args)
@@ -438,6 +454,10 @@ class Agent:
                     self.memory.lesson(P.to_str(s.goal), "refused while planning",
                                        f"{call} can never run: it needs {why}, known to be false, and no action "
                                        "makes that true", {call.strip("()").split()[0]})
+            never = [e for e in errors if "it can never run" in e]
+            if never:                    # no other calls can change that: the plan itself must change
+                s.log("calls refused: " + "; ".join(errors))
+                raise CannotExpress("; ".join(never))
             if not errors:
                 if tools.dropped:
                     s.log("expected facts the domain does not have, left out: " + ", ".join(tools.dropped))

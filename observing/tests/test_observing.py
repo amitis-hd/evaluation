@@ -531,6 +531,39 @@ def test_no_call_without_room_for_the_answer():
     assert LLM.calls == 1
 
 
+
+def test_edit_cannot_change_what_was_observed():
+    from observing.memory import check_edits
+    m = agent_model("333")
+    m.observed(("has-property", "bracket", "graspable"), False)
+    errs = check_edits(m, [{"op": "addFact", "fact": "(has-property bracket graspable)"}])
+    assert errs and "observed to be false" in errs[0], errs
+    assert not check_edits(m, [{"op": "addFact", "fact": "(has-property cards graspable)"}])
+
+
+def test_cheapest_way_to_settle_a_precondition():
+    from observing.model import parse_formula
+    m = agent_model("333")
+    f = parse_formula("(or (actor-at corkscrew) (exists (?b - physobj) (and (actor-at ?b) (on corkscrew ?b))))")
+    m._w3 = m.world()
+    old = set()
+    assert m.value3(f, {}, old) is None and len(old) > 20                   # every fact it depends on
+    assert m.needed3(f) == (None, {("actor-at", "corkscrew")})               # the cheapest way only
+    g = parse_formula("(and (actor-at bowl) (free left-hand) (not (free left-hand)))")
+    assert m.needed3(g) == (False, set())                                    # settled: nothing to ask
+
+
+def test_move_to_where_the_robot_is_is_skipped():
+    words = GARDEN[0].replace("PLAN:\n", "PLAN:\n0. Go to the shed.\n").replace("0. Go", "1. Go") \
+        .replace("\n1. Pick", "\n2. Pick").replace("\n2. Go to the garden", "\n3. Go to the garden") \
+        .replace("\n3. Set", "\n4. Set")
+    calls = [act(1, "moveTo", "shed")] + [dict(c, args={**c["args"], "step": c["args"]["step"] + 1})
+                                          for c in json.loads(GARDEN[1]) if c["tool"] == "act"] \
+        + [{"tool": "submit_plan", "args": {}}]
+    r, _ = episode([(words, json.dumps(calls))])
+    assert r["end_reason"] == "goal_reached" and "(moveto shed)" not in r["executed_plan"], r["executed_plan"]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

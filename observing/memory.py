@@ -110,6 +110,10 @@ def check_edits(model: Model, edits) -> list[str]:
                 if not pos:
                     errs.append(tag + "give the fact itself, not its negation")
                 errs += [tag + x for x in model.check_atom(atom)]
+                seen = model.known_value(atom) if model.is_known(atom) else None
+                if pos and seen is (op == "removeFact"):
+                    errs.append(tag + f"{P.atom_str(atom)} was observed to be {'true' if seen else 'false'}: an edit "
+                                      "cannot change what was observed")
             elif op in ("addPrecondition", "removePrecondition", "addEffect", "removeEffect"):
                 act = d.actions.get(str(e.get("action", "")).lower())
                 if act is None:
