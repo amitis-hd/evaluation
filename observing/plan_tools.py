@@ -20,7 +20,7 @@ import re
 
 from bench import pddl as P
 
-from .compact import plain
+from .compact import clip, count, plain
 from .model import Model, conjuncts, is_literal, lit_str, literal_parts, parse_formula
 from .steps import ActStep, ContinuePlanning, GoalStep, LookStep, read_expect
 
@@ -73,6 +73,31 @@ def hidden_steps(words: str) -> set[int]:
         if h and current is not None and h.group(1).strip().strip("*").strip():
             out.add(current)
     return out
+
+
+IDEA_TOKENS = 100        # the most room the IDEA and the CORE line of a plan take when it is turned into calls
+BARE_PLAN_TOKENS = 400   # an answer without PLAN: or CORE: is taken as the plan only up to this size
+PLAN_LINE = re.compile(r"(?m)^[\W_]*(PLAN|CORE)[\W_]*:")       # in capitals, as the output format has them
+
+
+def plan_part(words: str) -> str | None:
+    """What turning a plan into calls needs: the IDEA and CORE lines (shortened) and everything from the PLAN: line on
+    (from the CORE: line on if there is no PLAN: line). An answer with neither is the plan if it is short, and None if
+    it is long: that is reasoning, e.g. cut off before the plan, and numbered lines in reasoning are not plan steps."""
+    marks = {m.group(1): m for m in PLAN_LINE.finditer(words or "")}          # the last of each
+    m = marks.get("PLAN") or marks.get("CORE")
+    if m is None:
+        return words if count(words or "") <= BARE_PLAN_TOKENS else None
+    head = [f"{k}: {clip(v, IDEA_TOKENS)}" for k, v in (("IDEA", _after(words, "IDEA")), ("CORE", _after(words, "CORE")))
+            if v and (k == "IDEA" or m is marks.get("PLAN"))]
+    rest = words[m.start():]
+    return "\n".join(head + [rest.strip()])
+
+
+def _after(text: str, label: str) -> str:
+    """The rest of the first line that starts with label: ('' if none)."""
+    m = re.search(rf"(?im)^[\W_]*{label}[\W_]*:(.*)$", text or "")
+    return m.group(1).strip().strip("*").strip() if m else ""
 
 
 def word_steps(words: str) -> list[int]:

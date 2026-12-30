@@ -486,6 +486,51 @@ def test_lesson_cause_said_once():
     assert mem.relevant(set(), shown)[0] == "[lesson] cups must be near", mem.relevant(set(), shown)
 
 
+
+def test_plan_part_leaves_reasoning_out():
+    from observing.plan_tools import plan_part, word_steps
+    rambling = "IDEA: Let's see.\nPlan:\n1. Pickup bracket.\n2. hook it. Wait, that fails"
+    assert plan_part("IDEA: maybe the bracket. " + "Let's see. " * 200 + "\n1. Pickup bracket.\n2. Hook it.") is None
+    assert plan_part("1. Pick up the cup.\n2. Go.") == "1. Pick up the cup.\n2. Go."     # short, no header: a plan
+    words = ("IDEA: " + "think " * 400 + "\nCORE: wedge the cards\nPLAN:\n1. pickup cards\n   EXPECT: held\n"
+             "   HIDDEN: none\n2. fold cards")
+    part = plan_part(words)
+    assert part.startswith("IDEA: think") and "CORE: wedge the cards" in part and "HIDDEN: none" in part
+    assert C.count(part) < 200 and word_steps(part) == [1, 2]
+    assert word_steps(plan_part("IDEA: x\n**PLAN:**\n1. a\n2. b")) == [1, 2]
+    assert plan_part(rambling.replace("Let's see.", "Let's see. " * 200)) is None     # "Plan:" inside reasoning
+    assert word_steps(plan_part("**CORE:** x\n1. a\n2. b")) == [1, 2]   # no PLAN: line, steps after CORE:
+
+
+def test_json_objects_without_array():
+    from observing.llm_manager import extract_json
+    assert extract_json('{"a": 1}\n{"b": 2}') == [{"a": 1}, {"b": 2}]
+    assert extract_json('{"a": 1},\n{"b": 2}') == [{"a": 1}, {"b": 2}]
+    assert extract_json('[{"a": 1}, {"b": 2}, {"c":') == [{"a": 1}, {"b": 2}]
+    assert extract_json('{"a": 1}\n{"b": 2') == {"a": 1}
+    assert extract_json('[{"a": 1}]') == [{"a": 1}] and extract_json('{"a": {"b": 1}}') == {"a": {"b": 1}}
+
+
+def test_no_call_without_room_for_the_answer():
+    from observing.llm_manager import LLMManager, NoRoom
+
+    class LLM:
+        calls = 0
+
+        def chat(self, messages):
+            LLM.calls += 1
+            return "[]"
+    m = LLMManager(LLM(), context_tokens=8192, answer_tokens=2000)
+    slots = {"goal": "g", "plan": "x " * 20000, "functions": "", "domain": "", "problem": "", "feedback": ""}
+    try:
+        m.call(Function.MAKE_TOOL_CALLS, slots, min_answer=600)
+        assert False, "should not be asked"
+    except NoRoom:
+        assert LLM.calls == 0
+    m.call(Function.MAKE_TOOL_CALLS, {**slots, "plan": "1. a"}, min_answer=600)
+    assert LLM.calls == 1
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

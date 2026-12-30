@@ -30,7 +30,8 @@ from .compact import Entries, clip, facts_line, false_facts, one_line, plain
 from .llm_manager import Function, LLMManager
 from .memory import Config, WorkingMemory
 from .model import Model, conjuncts, is_literal, lit_str, literal_parts
-from .plan_tools import AlreadyTried, CannotExpress, PlanTools, word_steps
+from .llm_manager import NoRoom
+from .plan_tools import AlreadyTried, CannotExpress, PlanTools, plan_part, word_steps
 from .recovery import RecoveryManager, gather
 from .steps import ActStep, ContinuePlanning, GoalStep, LookStep
 
@@ -51,6 +52,7 @@ DEFAULTS = {
     # OBSERVING_ANSWER_TOKENS in the environment.
     "context_tokens": int(os.environ.get("OBSERVING_CONTEXT_TOKENS", 8192)),
     "answer_tokens": int(os.environ.get("OBSERVING_ANSWER_TOKENS", 2000)),
+    "min_answer_tokens": 600,        # turning a plan into calls is not asked if the prompt leaves less for the answer
     "event_log": True,             # session events and every LLM answer, in framework_stats["events"]
 }
 
@@ -389,11 +391,14 @@ class Agent:
         thread = None
         for _ in range(self.cfg["plan_attempts"]):
             words, thread = self.llm.call(Function.DRAFT_PLAN, slots, thread)
-            if not word_steps(words):
-                slots["feedback"] = "There are no numbered steps in your answer. Follow the output format."
+            part = plan_part(words)
+            if part is None or not word_steps(part):
+                s.log("the answer has no numbered steps after PLAN:")
+                slots["feedback"] = ("There are no numbered steps after PLAN: in your answer. Follow the output format: "
+                                     "IDEA and CORE in one or two sentences, then PLAN: and the numbered steps.")
                 continue
             try:
-                steps = self.tool_calls(s, words)
+                steps = self.tool_calls(s, part)
             except AlreadyTried as e:
                 s.log(f"the plan repeats what did not work: {e}")
                 slots["feedback"] = f"This plan cannot be used: {e}\nWrite a plan with a different idea."
@@ -421,7 +426,11 @@ class Agent:
         errors = []
         for n in range(self.cfg["call_attempts"]):
             tools.lenient = n == self.cfg["call_attempts"] - 1       # better tried than thrown away
-            js, _, _ = self.llm.call_json(Function.MAKE_TOOL_CALLS, slots)
+            try:
+                js, _, _ = self.llm.call_json(Function.MAKE_TOOL_CALLS, slots, min_answer=self.cfg["min_answer_tokens"])
+            except NoRoom as e:
+                raise CannotExpress(f"it is too long to be turned into actions ({e}): write it again shorter, "
+                                    "one short line for each step and each EXPECT")
             errors = tools.receive(js) or tools.run()
             for call, why in tools.never_run.items():          # remembered, so later plans do not try it again
                 if call not in self.never_run:

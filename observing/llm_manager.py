@@ -48,11 +48,16 @@ OVERHEAD = 40            # tokens the chat format adds around the messages
 PREVIOUS = 500           # tokens of the previous answer shown on a retry
 
 
+class NoRoom(Exception):
+    """The prompt, shortened as far as it can be, leaves less room for the answer than the call needs."""
+
+
 class LLMManager:
     def __init__(self, llm, background: str = "", context_tokens: int = 8192, answer_tokens: int = 2000):
         self.llm = llm
         self.background = background
         self.limit = context_tokens - answer_tokens - OVERHEAD - count(background)       # for the filled template
+        self.window = context_tokens - OVERHEAD - count(background)          # for the filled template and the answer
         self.scale = 1.0                    # real tokens per counted token, corrected from what the LLM reports
         self.sizes: dict[str, int] = {}     # function -> its longest prompt so far, in (estimated) tokens
         self.shortened: dict[str, int] = {}
@@ -79,8 +84,9 @@ class LLMManager:
             out = out.replace("{" + k + "}", "" if v is None else str(v))
         return out
 
-    def call(self, f: Function, slots: dict, thread: str | None = None) -> tuple[str, str]:
-        """(answer text, thread id)."""
+    def call(self, f: Function, slots: dict, thread: str | None = None, min_answer: int = 0) -> tuple[str, str]:
+        """(answer text, thread id). min_answer: raises NoRoom, without asking, if the prompt cannot be made short
+        enough to leave that many tokens for the answer (an answer cut off for lack of room is worse than none)."""
         slots = dict(slots)
         prev = self.answers.get(thread) if thread else None
         if slots.get("feedback"):
@@ -88,6 +94,11 @@ class LLMManager:
             slots["feedback"] = Entries([before, slots["feedback"]], sep="\n\n", middle=True, drop=False)
         template = self.template(f)
         prompt = self.fit(f, template, slots, self.limit)
+        if min_answer and self.window - self.size(prompt) < min_answer:
+            if self.events is not None:
+                self.events.append(f"[NO ROOM FOR ANSWER] {f.name}: the prompt is about {self.size(prompt)} tokens, "
+                                   f"{max(0, self.window - self.size(prompt))} would be left for the answer")
+            raise NoRoom(f"about {self.size(prompt)} tokens")
         missing = sorted(set(SLOT.findall(template)) - set(slots))
         if missing:                       # a placeholder the code does not fill would reach the LLM as "{name}"
             self.unfilled[f.name] = missing
@@ -163,9 +174,9 @@ class LLMManager:
         if real > 0:
             self.scale = min(2.0, max(self.scale, real / counted))
 
-    def call_json(self, f: Function, slots: dict, thread: str | None = None):
+    def call_json(self, f: Function, slots: dict, thread: str | None = None, min_answer: int = 0):
         """(parsed JSON or None, raw text, thread id)."""
-        text, tid = self.call(f, slots, thread)
+        text, tid = self.call(f, slots, thread, min_answer)
         return extract_json(text), text, tid
 
 
@@ -178,9 +189,28 @@ def extract_json(text: str):
         return None
     close = "}" if text[start] == "{" else "]"
     end = text.rfind(close)
-    if end <= start:
+    if end > start:
+        try:
+            return json.loads(text[start:end + 1])
+        except json.JSONDecodeError:
+            pass
+    objs = _objects(text, start + (text[start] == "["))       # {...} {...} or {...},{...}, or an array cut off
+    if not objs:
         return None
-    try:
-        return json.loads(text[start:end + 1])
-    except json.JSONDecodeError:
-        return None
+    return objs if len(objs) > 1 or text[start] == "[" else objs[0]
+
+
+def _objects(text: str, i: int) -> list:
+    """The JSON objects that follow one another from text[i] (separated by blanks or commas), up to the first that is
+    not complete."""
+    dec, out = json.JSONDecoder(), []
+    while True:
+        while i < len(text) and text[i] in " \t\r\n,":
+            i += 1
+        if i >= len(text) or text[i] != "{":
+            return out
+        try:
+            obj, i = dec.raw_decode(text, i)
+        except json.JSONDecodeError:
+            return out
+        out.append(obj)
